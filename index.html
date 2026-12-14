@@ -241,6 +241,14 @@
     .menu .mlist{min-width:200px}
     .link-box{flex-direction:column}
   }
+
+  .chip.f-Liberty{background:#e4eefa;color:#1f4f86}
+  .chip.f-Vanguard{background:#eceeef;color:#3d4647}
+  .chip.f-Martyrs{background:#fae6e3;color:#8a2c22}
+  .chip.f-Liberty em,.chip.f-Vanguard em,.chip.f-Martyrs em{color:inherit;opacity:.75}
+  .chip.hl{outline:2px solid var(--teal);outline-offset:-1px}
+  .urow.f-Liberty{background:#f3f7fc}.urow.f-Vanguard{background:#f6f7f7}.urow.f-Martyrs{background:#fcf2f0}
+  .urow{padding-left:10px;padding-right:10px;border-radius:8px}
 </style>
 </head>
 <body>
@@ -625,6 +633,14 @@ async function loadAll(){
   const mp = s.data.find(r => r.key === "max_players");
   if (mp) maxPlayers = Number(mp.value) || 180;
 }
+// most recent historical power: declared (profile save date) vs afuns max power (data date)
+function histPower(p){
+  if (!p) return { v: null };
+  const dd = p.updated_at ? p.updated_at.slice(0, 10) : null, st = p.stat;
+  if (st && st.max_power != null && (p.total_power == null || !dd || st.day > dd)) return { v: Number(st.max_power), d: st.day, src: "afuns" };
+  return { v: p.total_power, d: dd, src: "self" };
+}
+const srcTitle = h => h && h.d ? esc(fmtDate(h.d) + " · " + t(h.src === "self" ? "src_self" : "src_afuns")) : "";
 const unitName = id => (unitTypes.find(u => u.id === id) || {}).name || "?";
 const unitType = id => unitTypes.find(u => u.id === Number(id));
 const FACTIONS = ["Liberty", "Vanguard", "Martyrs"];
@@ -650,7 +666,7 @@ async function renderGameCard(el, gid, pid, title){
   const wk = new Date((klast || "2000-01-01") + "T12:00:00"); wk.setDate(wk.getDate() - 7);
   const kBase = [...kd].reverse().find(d => new Date(d + "T12:00:00") <= wk);
   const k7 = kBase != null ? kNow - kt[kBase] : null;
-  const hp = last && last.max_power ? last.max_power : (pl ? pl.total_power : null);
+  const hpo = pl ? histPower(pl) : { v: last && last.max_power }; const hp = hpo.v;
   const sub = [last && last.nick && last.nick !== title ? esc(last.nick) : "", gid ? "ID " + esc(gid) : ""].filter(Boolean).join(" · ");
   const srcLine = [mine ? `${t("th_kills")} : ${t("src_self")} ${fmtDate(mine.day)}` : "", last ? `afuns.cc ${fmtDate(last.day)}` : ""].filter(Boolean).join(" · ");
   el.innerHTML = `<div class="pcard">
@@ -697,7 +713,7 @@ async function renderPlayer(id){
   app.innerHTML = `<p style="margin:0 0 14px;display:flex;justify-content:space-between;align-items:center"><a href="#/" class="note">${t("back")}</a>${atok ? `<button class="btn sm" id="aedit">✎ ${t("adm_edit")}</button>` : ""}</p>
     <div id="gcard"></div>
     <div class="panel ulist"><h2>${t("gs_units")}${p.updated_at ? ` <span class="note" style="font-weight:400">· ${t("upd_by", { d: fmtDate(p.updated_at.slice(0, 10)), n: esc(p.updated_by || p.name) })}</span>` : ""}</h2>
-      ${p.units.map(u => `<div class="urow"><span>${esc(unitName(u.unit_type_id))}${facTag(u.faction)}</span><b>${fmt(u.power)}</b></div>`).join("")}
+      ${p.units.map(u => `<div class="urow f-${esc(u.faction || "")}"><span>${esc(unitName(u.unit_type_id))}${facTag(u.faction)}</span><b>${fmt(u.power)}</b></div>`).join("")}
       <div class="urow utot"><span>${t("th_total")} <span class="note">(${t("src_self")}${p.updated_at ? " · " + fmtDate(p.updated_at.slice(0, 10)) : ""})</span></span><b>${fmt(p.total_power)}</b></div>
     </div>`;
   renderGameCard(app.querySelector("#gcard"), p.game_id, p.id, p.name);
@@ -794,7 +810,7 @@ function drawRows(){
                  : sortKey === "count" ? p.units.length
                  : sortKey === "unit" ? unitPowerOf(p)
                  : sortKey === "kills" ? (p.latest ? Number(p.latest.kills) : null)
-                 : p.total_power;
+                 : histPower(p).v;
   rows.sort((a, b) => {
     const va = val(a), vb = val(b);
     if (va === null || va === undefined) return 1;
@@ -815,18 +831,18 @@ function drawRows(){
       <td class="rank hide-sm">${i + 1}</td>
       <td class="name"><a href="#/player/${esc(p.id)}">${esc(p.name)}</a></td>
       <td class="units"><div class="chips">${p.units.map(u =>
-        `<span class="chip ${(filterUnit || filterFac) && matchU(u) ? "hl" : ""}">${esc(unitName(u.unit_type_id))}${facTag(u.faction)}${u.power != null ? `<em>${fmt(u.power)}</em>` : ""}</span>`).join("")}</div></td>
+        `<span class="chip f-${esc(u.faction || "")} ${(filterUnit || filterFac) && matchU(u) ? "hl" : ""}">${esc(unitName(u.unit_type_id))}${facTag(u.faction)}${u.power != null ? `<em>${fmt(u.power)}</em>` : ""}</span>`).join("")}</div></td>
       ${filterUnit || filterFac ? `<td class="num">${fmt(unitPowerOf(p))}</td>` : ""}
       <td class="num" title="${p.latest ? esc(fmtDate(p.latest.day) + " · " + t(p.latest.src === "self" ? "src_self" : "src_afuns")) : ""}">${fmt(p.latest ? p.latest.kills : null)}</td>
-      <td class="num">${fmt(p.total_power)}</td>
+      <td class="num" title="${srcTitle(histPower(p))}">${fmt(histPower(p).v)}</td>
     </tr>`).join("");
 }
 
 /* ---------------- STATS ---------------- */
 const PALETTE = ["#1f9e9a","#101415","#7fcfcb","#4a5759","#b7e3e0","#0f5f5c","#9aa6a8","#2fc2bc","#d5dcdc","#3c8f8b","#6b7678","#c9ecea","#1b3a3a","#5fb3af","#e8eded"];
 function renderStats(){
-  const total = players.reduce((s, p) => s + (Number(p.total_power) || 0), 0);
-  const withPow = players.filter(p => p.total_power != null);
+  const total = players.reduce((s, p) => s + (Number(histPower(p).v) || 0), 0);
+  const withPow = players.filter(p => histPower(p).v != null);
   const avg = withPow.length ? Math.round(total / withPow.length) : null;
   const stats = unitTypes.map(u => {
     const ps = players.filter(p => p.units.some(x => x.unit_type_id === u.id));
@@ -1120,7 +1136,7 @@ async function renderAdmin(tokenFromUrl){
       <tbody>${list.length ? list.map(p => `<tr data-id="${esc(p.id)}">
         <td class="name"><a href="#/player/${esc(p.id)}">${esc(p.name)}</a>${p.admin_role ? `<span class="badge ${p.admin_role === "super" ? "super" : ""}">${t(p.admin_role === "super" ? "adm_super" : "adm_admin")}</span>` : ""}${p.blacklisted ? `<span class="badge red">${t("bl_flag")}</span>` : ""}</td>
         <td class="num">${fmt(pBy[p.id] && pBy[p.id].latest ? pBy[p.id].latest.kills : null)}</td>
-        <td class="num hide-sm">${fmt(p.total_power)}</td>
+        <td class="num hide-sm">${fmt(histPower(pBy[p.id]).v)}</td>
         <td style="width:50px;text-align:right"><details class="menu"><summary>⋯</summary><div class="mlist">
           <button data-a="edit">${t("adm_edit")}</button>
           <button data-a="link">${t("copy_link")}</button>
