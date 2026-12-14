@@ -740,14 +740,14 @@ async function renderAdmin(tokenFromUrl){
     <div class="panel" style="padding:6px 8px;overflow-x:auto"><table>
       <thead><tr><th>${t("th_player")}</th><th class="num">${t("th_total")}</th><th class="num">${t("th_actions")}</th></tr></thead>
       <tbody>${list.length ? list.map(p => `<tr data-id="${esc(p.id)}">
-        <td class="name">${esc(p.name)}${p.admin_role ? `<span class="badge">${t("adm_admin")}</span>` : ""}</td>
+        <td class="name">${esc(p.name)}${p.admin_role ? `<span class="badge ${p.admin_role === "super" ? "super" : ""}">${t(p.admin_role === "super" ? "adm_super" : "adm_admin")}</span>` : ""}</td>
         <td class="num">${fmt(p.total_power)}</td>
         <td><div class="acts">
           <button class="btn sm" data-a="link">${t("copy_link")}</button>
           <button class="btn sm" data-a="reset">${t("new_link")}</button>
-          ${isSuper ? (p.admin_role ? `<button class="btn sm" data-a="alink">${t("admin_link")}</button><button class="btn sm" data-a="unadmin">${t("remove_admin")}</button>`
+          ${p.admin_role === "super" ? "" : isSuper ? (p.admin_role ? `<button class="btn sm" data-a="alink">${t("admin_link")}</button><button class="btn sm" data-a="unadmin">${t("remove_admin")}</button>`
                                     : `<button class="btn sm" data-a="admin">${t("make_admin")}</button>`) : ""}
-          <button class="btn sm danger" data-a="del">${t("remove")}</button>
+          ${p.admin_role === "super" ? "" : `<button class="btn sm danger" data-a="del">${t("remove")}</button>`}
         </div></td></tr>`).join("") : `<tr><td colspan="3" class="empty">${t("no_players")}</td></tr>`}</tbody>
     </table></div>
     <p class="note" style="margin-top:14px">${t("adm_note")}</p>
