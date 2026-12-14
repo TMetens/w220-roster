@@ -262,7 +262,16 @@
   .gm a{font-weight:600;color:inherit;text-decoration:none;min-width:110px}
   .gm .chips{flex:1}
   .gm .btn.x{width:28px;height:28px;font-size:15px}
-  .gadmin{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.gadmin select{flex:1;min-width:160px}
+  .gadmin{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .gsg{margin-top:14px;background:#f6f8f8;border-radius:12px;padding:4px 12px}
+  .gsg summary{cursor:pointer;font-weight:600;font-size:13px;padding:8px 0;color:var(--teal,#1f9e9a)}
+  .gsg .gm:first-of-type{border-top:0}
+  .gh2 .chips{margin-top:6px}
+  .lbl{font-size:13px;font-weight:600;color:var(--muted,#5b6466);margin:14px 0 4px}
+  .upick{margin-bottom:10px}.upick small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted,#8a9294);margin-bottom:6px}
+  .upick div{display:flex;flex-wrap:wrap;gap:6px}
+  .upb{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 13px;font:inherit;font-size:13px;cursor:pointer;color:var(--text)}
+  .upb.on{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:600}.gadmin select{flex:1;min-width:160px}
   .tlist{display:flex;flex-direction:column;gap:16px}
   .tcard{display:flex;justify-content:space-between;gap:16px;text-decoration:none;color:inherit;margin:0 !important;transition:border-color .15s}
   .tcard:hover{border-color:var(--teal)}
@@ -318,7 +327,7 @@ const SUPABASE_ANON_KEY = "sb_publishable_hYMFA9kbn0HPd6CYlnkGUA_bCyyi-zn";
 const I18N = {
 en: { name:"English",
   city:"City",
-  nav_toc:"ToC", nav_groups:"Groups", toc_title:"Theatre of Conquest", toc_upcoming:"Upcoming", toc_live:"In progress", toc_done:"Finished", toc_none:"No ToC yet.", crit:"Requirements", crit_power:"Min. historical power", crit_kills:"Min. kills", crit_unit:"Unit", crit_unit_power:"Min. unit power", join_toc:"I'm in", leave_toc:"Withdraw", need_profile:"Create your profile to sign up.", signed:"Signed up", lineup:"Line-up", eligible:"OK", not_eligible:"Below requirements", toc_kills:"Kills during the ToC", opponent:"Opponent", result:"Result", grp_title:"Groups", grp_none:"No groups yet.", players_n:"{n} players", af_found:"Found in game:", af_none:"Not found on afuns.cc yet — check your ID.", candidates:"Sign-ups", toc_new:"New ToC", f_title:"Title", f_start:"Start", f_end:"End", f_note:"Note", del_btn:"Delete", grp_new:"New group", grp_focus:"Main unit (optional)", grp_add:"Add a player…", tab_log:"Log", al_title:"To check", al_stale:"not updated for {n} days", al_alliance:"in-game alliance: {a}", al_power:"declared {a} · game {b}", toc_add:"Add a player…", none_opt:"—", log_empty:"No action yet.", edit_btn:"Edit", log_remove_player:"removed player", log_new_link:"new edit link", log_make_admin:"made admin", log_remove_admin:"removed admin", log_blacklist_add:"blacklisted", log_blacklist_remove:"removed from blacklist", log_edit_profile:"edited profile", log_group_create:"created group", log_group_edit:"edited group", log_group_delete:"deleted group", log_group_add:"added to group", log_group_remove:"removed from group", log_toc_create:"created ToC", log_toc_edit:"edited ToC", log_toc_delete:"deleted ToC", log_toc_select:"selected for ToC", log_toc_unselect:"unselected from ToC",
+  nav_toc:"ToC", nav_groups:"Groups", toc_title:"Theatre of Conquest", toc_upcoming:"Upcoming", toc_live:"In progress", toc_done:"Finished", toc_none:"No ToC yet.", crit:"Requirements", crit_power:"Min. historical power", crit_kills:"Min. kills", crit_unit:"Unit", crit_unit_power:"Min. unit power", join_toc:"I'm in", leave_toc:"Withdraw", need_profile:"Create your profile to sign up.", signed:"Signed up", lineup:"Line-up", eligible:"OK", not_eligible:"Below requirements", toc_kills:"Kills during the ToC", opponent:"Opponent", result:"Result", grp_title:"Groups", grp_none:"No groups yet.", players_n:"{n} players", af_found:"Found in game:", af_none:"Not found on afuns.cc yet — check your ID.", candidates:"Sign-ups", toc_new:"New ToC", f_title:"Title", f_start:"Start", f_end:"End", f_note:"Note", del_btn:"Delete", grp_new:"New group", grp_focus:"Units", grp_name:"Group name", grp_units_hint:"Pick one or more units: the site suggests the players who have them.", grp_sugg:"Suggestions", grp_sugg_none:"No other player has these units.", grp_in:"already in {g}", grp_any:"All units", grp_add:"Add a player…", tab_log:"Log", al_title:"To check", al_stale:"not updated for {n} days", al_alliance:"in-game alliance: {a}", al_power:"declared {a} · game {b}", toc_add:"Add a player…", none_opt:"—", log_empty:"No action yet.", edit_btn:"Edit", log_remove_player:"removed player", log_new_link:"new edit link", log_make_admin:"made admin", log_remove_admin:"removed admin", log_blacklist_add:"blacklisted", log_blacklist_remove:"removed from blacklist", log_edit_profile:"edited profile", log_group_create:"created group", log_group_edit:"edited group", log_group_delete:"deleted group", log_group_add:"added to group", log_group_remove:"removed from group", log_toc_create:"created ToC", log_toc_edit:"edited ToC", log_toc_delete:"deleted ToC", log_toc_select:"selected for ToC", log_toc_unselect:"unselected from ToC",
   upd_by:"updated {d} by {n}",
   upd_on:"updated {d}",
   gs_prog:"Progress · 30 days", gs_week:"This week", gs_units:"Units",
@@ -356,7 +365,7 @@ en: { name:"English",
   err_name_len:"Name must be 2 to 30 characters.", err_name_taken:"This name is already taken.", err_full:"The roster is full.", err_link:"Invalid edit link.", err_too_many:"Too many units (max 30)." },
 fr: { name:"Français",
   city:"Ville",
-  nav_toc:"ToC", nav_groups:"Groupes", toc_title:"Théâtre de Conquête", toc_upcoming:"À venir", toc_live:"En cours", toc_done:"Terminée", toc_none:"Aucune ToC pour l'instant.", crit:"Critères", crit_power:"Puissance historique min.", crit_kills:"Kills min.", crit_unit:"Unité", crit_unit_power:"Puissance d'unité min.", join_toc:"Je participe", leave_toc:"Me retirer", need_profile:"Crée ton profil pour t'inscrire.", signed:"Inscrit", lineup:"Composition", eligible:"OK", not_eligible:"Sous les critères", toc_kills:"Kills pendant la ToC", opponent:"Adversaire", result:"Résultat", grp_title:"Groupes", grp_none:"Aucun groupe pour l'instant.", players_n:"{n} joueurs", af_found:"Trouvé en jeu :", af_none:"Pas encore trouvé sur afuns.cc — vérifie ton ID.", candidates:"Inscriptions", toc_new:"Nouvelle ToC", f_title:"Titre", f_start:"Début", f_end:"Fin", f_note:"Note", del_btn:"Supprimer", grp_new:"Nouveau groupe", grp_focus:"Unité principale (facultatif)", grp_add:"Ajouter un joueur…", tab_log:"Journal", al_title:"À vérifier", al_stale:"pas mis à jour depuis {n} jours", al_alliance:"alliance en jeu : {a}", al_power:"déclaré {a} · jeu {b}", toc_add:"Ajouter un joueur…", none_opt:"—", log_empty:"Aucune action pour l'instant.", edit_btn:"Modifier", log_remove_player:"a retiré le joueur", log_new_link:"nouveau lien profil", log_make_admin:"a nommé admin", log_remove_admin:"a retiré l'admin", log_blacklist_add:"a mis en liste noire", log_blacklist_remove:"a retiré de la liste noire", log_edit_profile:"a modifié le profil", log_group_create:"a créé le groupe", log_group_edit:"a modifié le groupe", log_group_delete:"a supprimé le groupe", log_group_add:"a ajouté au groupe", log_group_remove:"a retiré du groupe", log_toc_create:"a créé la ToC", log_toc_edit:"a modifié la ToC", log_toc_delete:"a supprimé la ToC", log_toc_select:"a sélectionné pour la ToC", log_toc_unselect:"a retiré de la ToC",
+  nav_toc:"ToC", nav_groups:"Groupes", toc_title:"Théâtre de Conquête", toc_upcoming:"À venir", toc_live:"En cours", toc_done:"Terminée", toc_none:"Aucune ToC pour l'instant.", crit:"Critères", crit_power:"Puissance historique min.", crit_kills:"Kills min.", crit_unit:"Unité", crit_unit_power:"Puissance d'unité min.", join_toc:"Je participe", leave_toc:"Me retirer", need_profile:"Crée ton profil pour t'inscrire.", signed:"Inscrit", lineup:"Composition", eligible:"OK", not_eligible:"Sous les critères", toc_kills:"Kills pendant la ToC", opponent:"Adversaire", result:"Résultat", grp_title:"Groupes", grp_none:"Aucun groupe pour l'instant.", players_n:"{n} joueurs", af_found:"Trouvé en jeu :", af_none:"Pas encore trouvé sur afuns.cc — vérifie ton ID.", candidates:"Inscriptions", toc_new:"Nouvelle ToC", f_title:"Titre", f_start:"Début", f_end:"Fin", f_note:"Note", del_btn:"Supprimer", grp_new:"Nouveau groupe", grp_focus:"Unités", grp_name:"Nom du groupe", grp_units_hint:"Choisis une ou plusieurs unités : le site propose les joueurs qui les jouent.", grp_sugg:"Suggestions", grp_sugg_none:"Aucun autre joueur ne joue ces unités.", grp_in:"déjà dans {g}", grp_any:"Toutes unités", grp_add:"Ajouter un joueur…", tab_log:"Journal", al_title:"À vérifier", al_stale:"pas mis à jour depuis {n} jours", al_alliance:"alliance en jeu : {a}", al_power:"déclaré {a} · jeu {b}", toc_add:"Ajouter un joueur…", none_opt:"—", log_empty:"Aucune action pour l'instant.", edit_btn:"Modifier", log_remove_player:"a retiré le joueur", log_new_link:"nouveau lien profil", log_make_admin:"a nommé admin", log_remove_admin:"a retiré l'admin", log_blacklist_add:"a mis en liste noire", log_blacklist_remove:"a retiré de la liste noire", log_edit_profile:"a modifié le profil", log_group_create:"a créé le groupe", log_group_edit:"a modifié le groupe", log_group_delete:"a supprimé le groupe", log_group_add:"a ajouté au groupe", log_group_remove:"a retiré du groupe", log_toc_create:"a créé la ToC", log_toc_edit:"a modifié la ToC", log_toc_delete:"a supprimé la ToC", log_toc_select:"a sélectionné pour la ToC", log_toc_unselect:"a retiré de la ToC",
   upd_by:"mis à jour le {d} par {n}",
   upd_on:"mis à jour le {d}",
   gs_prog:"Progression · 30 jours", gs_week:"Cette semaine", gs_units:"Unités",
@@ -768,42 +777,60 @@ async function renderGameCard(el, gid, pid, title){
 /* ---------------- GROUPS ---------------- */
 const isAdmin = () => !!store.get("w220_admin");
 function unitPowerOfType(p, typeId){ return p.units.filter(u => u.unit_type_id === typeId).reduce((a, u) => a + (Number(u.power) || 0), 0); }
+const grUnits = gr => (gr.units && gr.units.length ? gr.units : (gr.focus_unit ? [gr.focus_unit] : []));
+const grMatch = (p, gr) => { const us = grUnits(gr); return us.length ? p.units.filter(u => us.includes(u.unit_type_id)) : p.units; };
+const grVal = (p, gr) => grUnits(gr).length ? grMatch(p, gr).reduce((a, u) => a + (Number(u.power) || 0), 0) : Number(histPower(p).v) || 0;
 async function renderGroups(){
   const [g, gm] = await Promise.all([sb.from("groups").select("*").order("position"), sb.from("group_members").select("*")]);
   const groups = g.data || [], mem = gm.data || [], adm = isAdmin(), tok = store.get("w220_admin");
   const byId = {}; players.forEach(p => byId[p.id] = p);
-  const memberVal = (p, gr) => gr.focus_unit ? unitPowerOfType(p, gr.focus_unit) : Number(histPower(p).v) || 0;
+  const inGroups = pid => mem.filter(m => m.player_id === pid).map(m => (groups.find(x => x.id === m.group_id) || {}).name).filter(Boolean);
+  const chipsOf = (p, gr) => grMatch(p, gr).sort((a, b) => (Number(b.power) || 0) - (Number(a.power) || 0))
+    .map(u => `<span class="chip f-${esc(u.faction || "")}">${esc(unitName(u.unit_type_id))}${facTag(u.faction)}<em>${compact(u.power)}</em></span>`).join("");
   app.innerHTML = `<div class="ptitle"><h1>${t("grp_title")}</h1>${adm ? `<button class="btn gold" id="gnew">+ ${t("grp_new")}</button>` : ""}</div>
     <div id="gform"></div>
     ${groups.length ? `<div class="ggrid">${groups.map(gr => {
-      const ms = mem.filter(m => m.group_id === gr.id).map(m => byId[m.player_id]).filter(Boolean).sort((a, b) => memberVal(b, gr) - memberVal(a, gr));
-      const tot = ms.reduce((a, p) => a + memberVal(p, gr), 0);
+      const us = grUnits(gr);
+      const ms = mem.filter(m => m.group_id === gr.id).map(m => byId[m.player_id]).filter(Boolean).sort((a, b) => grVal(b, gr) - grVal(a, gr));
+      const tot = ms.reduce((a, p) => a + grVal(p, gr), 0);
+      const sg = adm ? players.filter(p => !ms.includes(p) && (!us.length || grMatch(p, gr).length)).sort((a, b) => grVal(b, gr) - grVal(a, gr)) : [];
       return `<div class="panel gcard2" data-g="${gr.id}">
-        <div class="gh2"><div><h2>${esc(gr.name)}</h2>${gr.focus_unit ? `<span class="chip">${esc(unitName(gr.focus_unit))}</span>` : ""}${gr.note ? `<div class="note" style="margin-top:6px">${esc(gr.note)}</div>` : ""}</div>
+        <div class="gh2"><div><h2>${esc(gr.name)}</h2><div class="chips">${us.length ? us.map(id => `<span class="chip">${esc(unitName(id))}</span>`).join("") : `<span class="chip">${t("grp_any")}</span>`}</div>${gr.note ? `<div class="note" style="margin-top:6px">${esc(gr.note)}</div>` : ""}</div>
           <div class="gtot"><small>${t("players_n", { n: ms.length })}</small><b>${compact(tot)}</b></div></div>
         ${ms.map(p => `<div class="gm"><a href="#/player/${esc(p.id)}">${esc(p.name)}</a>
-          <span class="chips">${p.units.filter(u => !gr.focus_unit || u.unit_type_id === gr.focus_unit).map(u => `<span class="chip f-${esc(u.faction || "")}">${gr.focus_unit ? "" : esc(unitName(u.unit_type_id))}${facTag(u.faction)}<em>${compact(u.power)}</em></span>`).join("")}</span>
+          <span class="chips">${chipsOf(p, gr)}</span>
           ${adm ? `<button class="btn x sm" data-rm="${esc(p.id)}">×</button>` : ""}</div>`).join("")}
-        ${adm ? `<div class="gadmin"><select data-add><option value="">${t("grp_add")}</option>${players.filter(p => !ms.includes(p)).sort((a, b) => memberVal(b, gr) - memberVal(a, gr)).map(p => `<option value="${esc(p.id)}">${esc(p.name)} · ${compact(memberVal(p, gr))}</option>`).join("")}</select>
+        ${adm ? `<details class="gsg" ${ms.length ? "" : "open"}><summary>${t("grp_sugg")} · ${sg.length}</summary>
+            ${sg.length ? sg.slice(0, 15).map(p => { const o = inGroups(p.id); return `<div class="gm"><a href="#/player/${esc(p.id)}">${esc(p.name)}</a>
+              <span class="chips">${chipsOf(p, gr)}${o.length ? `<span class="note"> · ${esc(t("grp_in", { g: o.join(", ") }))}</span>` : ""}</span>
+              <button class="btn sm" data-sg="${esc(p.id)}">+ ${t("add_btn")}</button></div>`; }).join("") : `<p class="note">${t("grp_sugg_none")}</p>`}
+          </details>
+          <div class="gadmin"><select data-add><option value="">${t("grp_add")}</option>${players.filter(p => !ms.includes(p)).sort((a, b) => a.name.localeCompare(b.name)).map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join("")}</select>
           <button class="btn sm" data-edit>${t("edit_btn")}</button><button class="btn sm danger" data-del>${t("del_btn")}</button></div>` : ""}
       </div>`; }).join("")}</div>` : `<div class="panel empty">${t("grp_none")}</div>`}`;
   if (!adm) return;
   const form = (gr) => {
-    const f = app.querySelector("#gform");
-    f.innerHTML = `<form class="panel" id="gf"><div class="row">
-      <label>${t("bl_name")}<input id="gn" maxlength="40" required value="${esc(gr ? gr.name : "")}"></label>
-      <label>${t("grp_focus")}<select id="gu"><option value="">${t("none_opt")}</option>${unitOptions(gr && gr.focus_unit)}</select></label></div>
-      <label>${t("f_note")}<input id="gno" maxlength="200" value="${esc(gr && gr.note || "")}"></label>
+    const f = app.querySelector("#gform"), sel = new Set(gr ? grUnits(gr) : []);
+    const cats = ["Land","Air","Naval"].concat([...new Set(unitTypes.map(x => x.category))].filter(c => !["Land","Air","Naval"].includes(c)));
+    f.innerHTML = `<form class="panel" id="gf">
+      <label>${t("grp_name")}<input id="gn" maxlength="40" required value="${esc(gr ? gr.name : "")}"></label>
+      <div class="lbl">${t("grp_focus")}</div><div class="note" style="margin:-2px 0 8px">${t("grp_units_hint")}</div>
+      ${cats.map(c => { const ts = unitTypes.filter(x => x.category === c); return ts.length ? `<div class="upick"><small>${esc(t("cat_" + c) === "cat_" + c ? c : t("cat_" + c))}</small><div>${ts.map(x =>
+        `<button type="button" class="upb${sel.has(x.id) ? " on" : ""}" data-u="${x.id}">${esc(x.name)}</button>`).join("")}</div></div>` : ""; }).join("")}
+      <label style="margin-top:14px">${t("f_note")}<input id="gno" maxlength="200" value="${esc(gr && gr.note || "")}"></label>
       <div class="actions" style="justify-content:flex-end"><button class="btn gold">${t("save")}</button></div></form>`;
+    f.querySelectorAll("[data-u]").forEach(b => b.onclick = () => { const id = Number(b.dataset.u); sel.has(id) ? sel.delete(id) : sel.add(id); b.classList.toggle("on", sel.has(id)); });
     f.querySelector("#gf").onsubmit = async e => { e.preventDefault();
-      const r = await sb.rpc("admin_group_save", { p_token: tok, p_id: gr ? gr.id : null, p_name: f.querySelector("#gn").value, p_focus: Number(f.querySelector("#gu").value) || null, p_note: f.querySelector("#gno").value });
+      const r = await sb.rpc("admin_group_save", { p_token: tok, p_id: gr ? gr.id : null, p_name: f.querySelector("#gn").value, p_units: [...sel], p_note: f.querySelector("#gno").value });
       if (r.error) return alertMsg(f, r.error.message); renderGroups(); };
     f.scrollIntoView({ behavior: "smooth" });
   };
   app.querySelector("#gnew").onclick = () => form(null);
   app.querySelectorAll(".gcard2").forEach(c => {
     const gr = groups.find(x => x.id === Number(c.dataset.g));
-    c.querySelector("[data-add]").onchange = async e => { if (!e.target.value) return; await sb.rpc("admin_group_member", { p_token: tok, p_group: gr.id, p_player: e.target.value, p_add: true }); renderGroups(); };
+    const add = async pid => { await sb.rpc("admin_group_member", { p_token: tok, p_group: gr.id, p_player: pid, p_add: true }); renderGroups(); };
+    c.querySelector("[data-add]").onchange = e => { if (e.target.value) add(e.target.value); };
+    c.querySelectorAll("[data-sg]").forEach(b => b.onclick = () => { b.disabled = true; add(b.dataset.sg); });
     c.querySelectorAll("[data-rm]").forEach(b => b.onclick = async () => { await sb.rpc("admin_group_member", { p_token: tok, p_group: gr.id, p_player: b.dataset.rm, p_add: false }); renderGroups(); });
     c.querySelector("[data-edit]").onclick = () => form(gr);
     c.querySelector("[data-del]").onclick = async e => { const b = e.target; if (b.dataset.confirm !== "1") { b.dataset.confirm = "1"; b.textContent = t("confirm_click"); return; }
