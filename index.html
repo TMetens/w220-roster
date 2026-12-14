@@ -71,12 +71,16 @@
   .pw-m{position:absolute;right:11px;top:11px;font-weight:700;color:var(--muted);pointer-events:none;font-size:14px}
   label .pw-m{top:17px}
   .pw-hint{display:block;font-size:12px;color:var(--teal2);font-weight:700;min-height:15px;margin-top:3px;text-transform:none;letter-spacing:0}
-  .unitrow{display:grid;grid-template-columns:1fr 140px 104px 160px 42px;gap:10px;margin-bottom:6px;align-items:start}
-  .stars{display:inline-flex;align-items:center;gap:1px;margin-left:5px;font-size:11px;font-weight:700;border-radius:6px;padding:1px 5px;line-height:16px}
-  .stars i{font-style:normal;font-size:11px}.stars b{font-weight:800;margin-left:2px;letter-spacing:-1px}
-  .stars.silver{color:#4b5b6e;background:#e8edf3}.stars.silver i{color:#8fa3bb}
-  .stars.gold{color:#8a5a00;background:#fff1c9}.stars.gold i{color:#e0a400}
-  .stars.blue{color:#0d4f9c;background:#dcecff}.stars.blue i{color:#2f8cff}
+  .unitrow{display:grid;grid-template-columns:1fr 140px 120px 160px 42px;gap:10px;margin-bottom:6px;align-items:start}
+  .stars{display:inline-flex;align-items:center;gap:0;margin-left:5px;background:#16191e;border-radius:5px;padding:2px 4px;vertical-align:middle}
+  .si{height:15px;width:auto;display:block}.si.ch{height:15px;margin-left:1px}
+  .u-starbtn{display:flex;align-items:center;justify-content:center;gap:0;height:42px;border:1px solid var(--line);border-radius:8px;background:#16191e;cursor:pointer;padding:0 8px;font:inherit}
+  .u-starbtn .si{height:16px}.u-starbtn .ph{color:#aab4b6;font-size:13px}
+  .starpop{grid-column:1 / -1;background:#16191e;border-radius:12px;padding:12px;margin-top:2px}
+  .sp-sec{margin-bottom:10px}.sp-sec small{display:block;color:#aab4b6;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+  .sp-sec>div{display:flex;flex-wrap:wrap;gap:6px}
+  .sp-o{display:flex;align-items:center;height:34px;min-width:44px;justify-content:center;padding:0 8px;background:#22262c;border:1px solid #2e333a;border-radius:8px;cursor:pointer;color:#cfd6d8;font:inherit;font-size:13px}
+  .sp-o .si{height:16px}.sp-o:hover{border-color:var(--teal)}.sp-o.on{border-color:var(--teal);box-shadow:0 0 0 2px rgba(31,158,154,.35)}
   .unitrow select:disabled{background:var(--panel2);color:var(--muted);opacity:1}
   .fac{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.5px;border-radius:4px;padding:1px 5px;margin-left:6px;color:#fff;vertical-align:1px}
   .fac.Liberty{background:#2f6fb5}.fac.Vanguard{background:#7a8587}.fac.Martyrs{background:#b03a2e}
@@ -153,8 +157,8 @@
   [dir=rtl] td.name{text-align:right}
   @media (max-width:640px){
     form .row{grid-template-columns:1fr}
-    .unitrow{grid-template-columns:1fr 104px 42px;grid-template-areas:"type type type" "fac stars x" "pw pw pw"}
-    .unitrow .u-type{grid-area:type}.unitrow .u-fac{grid-area:fac}.unitrow .u-stars{grid-area:stars}.unitrow .pw{grid-area:pw}.unitrow .btn.x{grid-area:x}
+    .unitrow{grid-template-columns:1fr 120px 42px;grid-template-areas:"type type type" "fac stars x" "pw pw pw"}
+    .unitrow .u-type{grid-area:type}.unitrow .u-fac{grid-area:fac}.unitrow .u-starbtn{grid-area:stars}.unitrow .starpop{grid-column:1 / -1;grid-row:4}.unitrow .pw{grid-area:pw}.unitrow .btn.x{grid-area:x}
     td.units,.units-h{display:none}
     .hide-sm{display:none}
   }
@@ -754,9 +758,12 @@ const unitType = id => unitTypes.find(u => u.id === Number(id));
 const FACTIONS = ["Liberty", "Vanguard", "Martyrs"];
 const starParts = v => { v = Number(v); if (!v || v < 10) return null; const tier = Math.floor(v / 10), ch = v % 10, k = tier > 10 ? "blue" : tier > 5 ? "gold" : "silver"; return { k, gold: k === "gold", n: tier - (k === "blue" ? 10 : k === "gold" ? 5 : 0), ch }; };
 const starLabel = v => { const p = starParts(v); return p ? "★".repeat(p.n) + (p.ch ? " " + "›".repeat(p.ch) : "") : ""; };
-const starTag = v => { const p = starParts(v); return p ? `<span class="stars ${p.k}" title="${esc(t("st_" + p.k) + " " + starLabel(v))}">${p.n}<i>★</i>${p.ch ? `<b>${"›".repeat(p.ch)}</b>` : ""}</span>` : ""; };
-const starOptions = sel => [["st_silver", 0], ["st_gold", 5], ["st_blue", 10]].map(([k, off]) => `<optgroup label="${esc(t(k))}">${[1,2,3,4,5].flatMap(n => [0,1,2].map(ch => { const v = (n + off) * 10 + ch;
-  return `<option value="${v}" ${Number(sel) === v ? "selected" : ""}>${off ? esc(t(off === 5 ? "st_gold" : "st_blue").split(" (")[0]) + " " : ""}${starLabel(v)}</option>`; })).join("")}</optgroup>`).join("");
+const STAR_IMG = { s: "img/stars/s.png", s1: "img/stars/s1.png", g: "img/stars/g.png", g1: "img/stars/g1.png", g2: "img/stars/g2.png", b: "img/stars/b.png", b1: "img/stars/b1.png", b2: "img/stars/b2.png" };
+const starIcons = v => { const p = starParts(v); if (!p) return ""; const c = p.k[0], im = k => `<img src="${STAR_IMG[k]}" alt="" class="si ${k.length > 1 ? "ch" : ""}">`;
+  return im(c).repeat(p.n) + (p.ch === 2 ? (STAR_IMG[c + "2"] ? im(c + "2") : im(c + "1") + im(c + "1")) : p.ch === 1 ? im(c + "1") : ""); };
+const starTag = v => { const p = starParts(v); return p ? `<span class="stars" title="${esc(t("st_" + p.k) + " " + starLabel(v))}">${starIcons(v)}</span>` : ""; };
+const starPicker = sel => `<div class="starpop" hidden>${[["st_silver", 0], ["st_gold", 5], ["st_blue", 10]].map(([k, off]) => `<div class="sp-sec"><small>${esc(t(k))}</small><div>${[1,2,3,4,5].flatMap(n => [0,1,2].map(ch => { const v = (n + off) * 10 + ch;
+  return `<button type="button" class="sp-o${Number(sel) === v ? " on" : ""}" data-v="${v}">${starIcons(v)}</button>`; })).join("")}</div></div>`).join("")}<button type="button" class="sp-o sp-none" data-v="">— ${esc(t("none_opt") === "—" ? "" : t("none_opt"))}</button></div>`;
 const facTag = f => f ? `<span class="fac ${esc(f)}" title="${esc(f)}">${esc(f[0])}</span>` : "";
 const unitOptions = sel => ["Land","Air","Naval"].concat([...new Set(unitTypes.map(t => t.category))].filter(c => !["Land","Air","Naval"].includes(c)))
   .map(c => { const ts = unitTypes.filter(t => t.category === c); return ts.length ? `<optgroup label="${esc(t("cat_" + c) === "cat_" + c ? c : t("cat_" + c))}">${ts.map(t =>
@@ -1186,9 +1193,11 @@ function unitRowHTML(u){
   return `<div class="unitrow">
     <select class="u-type" required><option value="">${t("unit_ph")}</option>${unitOptions(u && u.unit_type_id)}</select>
     <select class="u-fac" ${!ut || (ut.factions || []).length === 1 ? "disabled" : ""}>${factionOptions(u && u.unit_type_id, u && u.faction)}</select>
-    <select class="u-stars" title="${esc(t("stars"))}"><option value="">${esc(t("stars"))}</option>${starOptions(u && u.stars)}</select>
+    <input type="hidden" class="u-stars" value="${u && u.stars ? Number(u.stars) : ""}">
+    <button type="button" class="u-starbtn" title="${esc(t("stars"))}">${u && u.stars ? starIcons(u.stars) : `<span class="ph">${esc(t("stars"))}</span>`}</button>
     <div class="pw"><input class="u-power" inputmode="decimal" placeholder="${t("power_ph")}" value="${u && u.power != null ? toM(u.power) : ""}"><span class="pw-m">M</span><small class="pw-hint">${u && u.power != null ? "= " + fmt(u.power) : ""}</small></div>
     <button type="button" class="btn x" title="Remove">×</button>
+    ${starPicker(u && u.stars)}
   </div>`;
 }
 function renderForm(profile, token, asAdmin){
@@ -1242,6 +1251,15 @@ function renderForm(profile, token, asAdmin){
     if (unitsEl.children.length > 1) b.parentElement.remove(); else b.parentElement.querySelectorAll("select,input").forEach(i => i.value = "");
   });
   bindRows();
+  unitsEl.addEventListener("click", e => {
+    const btn = e.target.closest(".u-starbtn"), opt = e.target.closest(".sp-o");
+    if (btn) { const pop = btn.parentElement.querySelector(".starpop"); unitsEl.querySelectorAll(".starpop").forEach(x => { if (x !== pop) x.hidden = true; }); pop.hidden = !pop.hidden; return; }
+    if (opt) { const row = opt.closest(".unitrow"), v = opt.dataset.v;
+      row.querySelector(".u-stars").value = v;
+      row.querySelector(".u-starbtn").innerHTML = v ? starIcons(v) : `<span class="ph">${esc(t("stars"))}</span>`;
+      row.querySelectorAll(".sp-o").forEach(o => o.classList.toggle("on", o === opt && !!v));
+      row.querySelector(".starpop").hidden = true; }
+  });
   app.querySelector("#add").onclick = () => { unitsEl.insertAdjacentHTML("beforeend", unitRowHTML(null)); bindRows(); unitsEl.lastElementChild.querySelector("select").focus(); };
   const isPw = el => el.id === "total" || el.classList.contains("u-power");
   const hintOf = el => el.parentElement.querySelector(".pw-hint");
