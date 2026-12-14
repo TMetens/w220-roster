@@ -254,16 +254,23 @@
   .ptitle h1{margin:0 !important}
   .af-hint{display:block;margin-top:6px;font-size:12.5px;font-weight:600;text-transform:none;letter-spacing:0;min-height:16px}
   .af-hint.ok{color:var(--teal2)} .af-hint.none{color:var(--muted);font-weight:500}
-  .ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px}
+  .ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:20px;align-items:start}
+  .gcard2{min-width:0}
   .gcard2 h2{margin:0 0 6px}
   .gh2{display:flex;justify-content:space-between;gap:12px;margin-bottom:12px}
   .gtot{text-align:right}.gtot small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.8px;font-weight:600}.gtot b{font-size:22px}
-  .gm{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
-  .gm a{font-weight:600;color:inherit;text-decoration:none;min-width:110px}
-  .gm .chips{flex:1}
-  .gm .btn.x{width:28px;height:28px;font-size:15px}
-  .gadmin{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-  .gsg{margin-top:14px;background:#f6f8f8;border-radius:12px;padding:4px 12px}
+  .gm{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;column-gap:10px;row-gap:6px;padding:11px 0;border-top:1px solid var(--line)}
+  .gm>a{font-weight:600;color:inherit;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .gm .gv{font-weight:700;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .gm .chips{grid-column:1/-1}.gm .chips:empty{display:none}
+  .gm .chip{display:inline-flex;align-items:center;gap:5px}
+  .gm .gx{grid-column:1/-1;font-size:12px;color:var(--muted);margin-top:-2px}
+  .gm .btn{white-space:nowrap}
+  .gm .btn.x{width:30px;height:30px;padding:0;font-size:16px;line-height:1}
+  .gm .btn.add{background:var(--tealbg);border-color:transparent;color:var(--teal2)}
+  .gadmin{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;align-items:center}
+  .gbtns{display:flex;gap:8px;margin-left:auto}
+  .gsg{margin-top:14px;background:#f6f8f8;border-radius:12px;padding:4px 14px 6px}
   .gsg summary{cursor:pointer;font-weight:600;font-size:13px;padding:8px 0;color:var(--teal,#1f9e9a)}
   .gsg .gm:first-of-type{border-top:0}
   .gh2 .chips{margin-top:6px}
@@ -271,7 +278,7 @@
   .upick{margin-bottom:10px}.upick small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted,#8a9294);margin-bottom:6px}
   .upick div{display:flex;flex-wrap:wrap;gap:6px}
   .upb{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 13px;font:inherit;font-size:13px;cursor:pointer;color:var(--text)}
-  .upb.on{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:600}.gadmin select{flex:1;min-width:160px}
+  .upb.on{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:600}.gadmin select{flex:1 1 200px;min-width:0}
   .tlist{display:flex;flex-direction:column;gap:16px}
   .tcard{display:flex;justify-content:space-between;gap:16px;text-decoration:none;color:inherit;margin:0 !important;transition:border-color .15s}
   .tcard:hover{border-color:var(--teal)}
@@ -295,7 +302,7 @@
     #side nav a,#side .cta{padding:6px 4px;font-size:10px}
     .ggrid{grid-template-columns:1fr}
     .tcard{flex-direction:column}
-    .gm a{min-width:90px}
+    .gm .btn.add{padding:9px 14px}.gm .btn.x{width:36px;height:36px}.gbtns{margin-left:0;width:100%}.gbtns .btn{flex:1;padding:10px}
   }
 </style>
 </head>
@@ -785,8 +792,10 @@ async function renderGroups(){
   const groups = g.data || [], mem = gm.data || [], adm = isAdmin(), tok = store.get("w220_admin");
   const byId = {}; players.forEach(p => byId[p.id] = p);
   const inGroups = pid => mem.filter(m => m.player_id === pid).map(m => (groups.find(x => x.id === m.group_id) || {}).name).filter(Boolean);
-  const chipsOf = (p, gr) => grMatch(p, gr).sort((a, b) => (Number(b.power) || 0) - (Number(a.power) || 0))
-    .map(u => `<span class="chip f-${esc(u.faction || "")}">${esc(unitName(u.unit_type_id))}${facTag(u.faction)}<em>${compact(u.power)}</em></span>`).join("");
+  const chipsOf = (p, gr) => { const one = grUnits(gr).length === 1; return grMatch(p, gr).sort((a, b) => (Number(b.power) || 0) - (Number(a.power) || 0))
+    .map(u => `<span class="chip f-${esc(u.faction || "")}">${one ? "" : esc(unitName(u.unit_type_id))}${facTag(u.faction)}<em>${compact(u.power)}</em></span>`).join(""); };
+  const row = (p, gr, side, extra) => `<div class="gm"><a href="#/player/${esc(p.id)}">${esc(p.name)}</a><span class="gv">${compact(grVal(p, gr))}</span>${side || ""}
+    <div class="chips">${chipsOf(p, gr)}</div>${extra ? `<div class="gx">${extra}</div>` : ""}</div>`;
   app.innerHTML = `<div class="ptitle"><h1>${t("grp_title")}</h1>${adm ? `<button class="btn gold" id="gnew">+ ${t("grp_new")}</button>` : ""}</div>
     <div id="gform"></div>
     ${groups.length ? `<div class="ggrid">${groups.map(gr => {
@@ -797,16 +806,12 @@ async function renderGroups(){
       return `<div class="panel gcard2" data-g="${gr.id}">
         <div class="gh2"><div><h2>${esc(gr.name)}</h2><div class="chips">${us.length ? us.map(id => `<span class="chip">${esc(unitName(id))}</span>`).join("") : `<span class="chip">${t("grp_any")}</span>`}</div>${gr.note ? `<div class="note" style="margin-top:6px">${esc(gr.note)}</div>` : ""}</div>
           <div class="gtot"><small>${t("players_n", { n: ms.length })}</small><b>${compact(tot)}</b></div></div>
-        ${ms.map(p => `<div class="gm"><a href="#/player/${esc(p.id)}">${esc(p.name)}</a>
-          <span class="chips">${chipsOf(p, gr)}</span>
-          ${adm ? `<button class="btn x sm" data-rm="${esc(p.id)}">×</button>` : ""}</div>`).join("")}
+        ${ms.map(p => row(p, gr, adm ? `<button class="btn x sm" data-rm="${esc(p.id)}" title="${esc(t("del_btn"))}">×</button>` : "")).join("")}
         ${adm ? `<details class="gsg" ${ms.length ? "" : "open"}><summary>${t("grp_sugg")} · ${sg.length}</summary>
-            ${sg.length ? sg.slice(0, 15).map(p => { const o = inGroups(p.id); return `<div class="gm"><a href="#/player/${esc(p.id)}">${esc(p.name)}</a>
-              <span class="chips">${chipsOf(p, gr)}${o.length ? `<span class="note"> · ${esc(t("grp_in", { g: o.join(", ") }))}</span>` : ""}</span>
-              <button class="btn sm" data-sg="${esc(p.id)}">+ ${t("add_btn")}</button></div>`; }).join("") : `<p class="note">${t("grp_sugg_none")}</p>`}
+            ${sg.length ? sg.slice(0, 15).map(p => { const o = inGroups(p.id); return row(p, gr, `<button class="btn sm add" data-sg="${esc(p.id)}">+ ${t("add_btn")}</button>`, o.length ? esc(t("grp_in", { g: o.join(", ") })) : ""); }).join("") : `<p class="note">${t("grp_sugg_none")}</p>`}
           </details>
           <div class="gadmin"><select data-add><option value="">${t("grp_add")}</option>${players.filter(p => !ms.includes(p)).sort((a, b) => a.name.localeCompare(b.name)).map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join("")}</select>
-          <button class="btn sm" data-edit>${t("edit_btn")}</button><button class="btn sm danger" data-del>${t("del_btn")}</button></div>` : ""}
+          <div class="gbtns"><button class="btn sm" data-edit>${t("edit_btn")}</button><button class="btn sm danger" data-del>${t("del_btn")}</button></div></div>` : ""}
       </div>`; }).join("")}</div>` : `<div class="panel empty">${t("grp_none")}</div>`}`;
   if (!adm) return;
   const form = (gr) => {
