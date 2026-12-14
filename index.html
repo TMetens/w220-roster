@@ -74,13 +74,22 @@
   .unitrow{display:grid;grid-template-columns:1fr 140px 120px 160px 42px;gap:10px;margin-bottom:6px;align-items:start}
   .stars{display:inline-flex;align-items:center;gap:0;margin-left:5px;background:#16191e;border-radius:5px;padding:2px 4px;vertical-align:middle}
   .si{height:15px;width:auto;display:block}.si.ch{height:15px;margin-left:1px}
-  .u-starbtn{display:flex;align-items:center;justify-content:center;gap:0;height:42px;border:1px solid var(--line);border-radius:8px;background:#16191e;cursor:pointer;padding:0 8px;font:inherit}
-  .u-starbtn .si{height:16px}.u-starbtn .ph{color:#aab4b6;font-size:13px}
-  .starpop{grid-column:1 / -1;background:#16191e;border-radius:12px;padding:12px;margin-top:2px}
-  .sp-sec{margin-bottom:10px}.sp-sec small{display:block;color:#aab4b6;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
-  .sp-sec>div{display:flex;flex-wrap:wrap;gap:6px}
-  .sp-o{display:flex;align-items:center;height:34px;min-width:44px;justify-content:center;padding:0 8px;background:#22262c;border:1px solid #2e333a;border-radius:8px;cursor:pointer;color:#cfd6d8;font:inherit;font-size:13px}
-  .sp-o .si{height:16px}.sp-o:hover{border-color:var(--teal)}.sp-o.on{border-color:var(--teal);box-shadow:0 0 0 2px rgba(31,158,154,.35)}
+  .unitrow{position:relative}
+  .u-starbtn{display:flex;align-items:center;justify-content:space-between;gap:6px;height:42px;width:100%;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;padding:0 10px 0 8px;font:inherit;color:var(--text)}
+  .u-starbtn:hover,.u-starbtn.open{border-color:var(--teal)}
+  .u-starbtn .ph{color:var(--muted);font-size:14px;padding-left:4px}
+  .u-starbtn .stars{margin:0;padding:3px 6px}.u-starbtn .si{height:16px}
+  .u-starbtn:after{content:"";width:7px;height:7px;border-right:2px solid #8a9496;border-bottom:2px solid #8a9496;transform:rotate(45deg) translateY(-2px);flex:none}
+  .starpop{position:absolute;z-index:20;top:50px;width:440px;max-width:calc(100vw - 32px);background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 40px rgba(16,20,21,.16);padding:16px}
+  .sp-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .sp-sec small{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+  .sp-sec small:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--dot)}
+  .sp-sec>div{display:flex;flex-direction:column;gap:6px}
+  .sp-o{display:flex;align-items:center;justify-content:center;height:38px;padding:0 8px;background:#16191e;border:2px solid transparent;border-radius:10px;cursor:pointer;transition:transform .08s,border-color .12s}
+  .sp-o .si{height:17px}.sp-o:hover{border-color:#3d444c;transform:translateY(-1px)}
+  .sp-o.on{border-color:var(--teal);box-shadow:0 0 0 3px rgba(31,158,154,.25)}
+  .sp-foot{display:flex;justify-content:flex-end;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+  .sp-clear{background:none;border:0;color:var(--muted);font:inherit;font-size:13px;cursor:pointer;padding:4px 2px}.sp-clear:hover{color:var(--red)}
   .unitrow select:disabled{background:var(--panel2);color:var(--muted);opacity:1}
   .fac{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.5px;border-radius:4px;padding:1px 5px;margin-left:6px;color:#fff;vertical-align:1px}
   .fac.Liberty{background:#2f6fb5}.fac.Vanguard{background:#7a8587}.fac.Martyrs{background:#b03a2e}
@@ -158,7 +167,7 @@
   @media (max-width:640px){
     form .row{grid-template-columns:1fr}
     .unitrow{grid-template-columns:1fr 120px 42px;grid-template-areas:"type type type" "fac stars x" "pw pw pw"}
-    .unitrow .u-type{grid-area:type}.unitrow .u-fac{grid-area:fac}.unitrow .u-starbtn{grid-area:stars}.unitrow .starpop{grid-column:1 / -1;grid-row:4}.unitrow .pw{grid-area:pw}.unitrow .btn.x{grid-area:x}
+    .unitrow .u-type{grid-area:type}.unitrow .u-fac{grid-area:fac}.unitrow .u-starbtn{grid-area:stars}.unitrow .starpop{position:static;grid-column:1 / -1;grid-row:4;width:auto;max-width:none;padding:14px}.sp-cols{gap:10px}.sp-o{height:40px}.unitrow .pw{grid-area:pw}.unitrow .btn.x{grid-area:x}
     td.units,.units-h{display:none}
     .hide-sm{display:none}
   }
@@ -342,6 +351,7 @@ const SUPABASE_ANON_KEY = "sb_publishable_hYMFA9kbn0HPd6CYlnkGUA_bCyyi-zn";
 /* ========================================================= */
 const I18N = {
 en: { name:"English",
+  st_clear:"Remove stars",
   st_blue:"Blue (modern)",
   st_silver:"Silver", st_gold:"Gold",
   stars:"Stars",
@@ -383,6 +393,7 @@ en: { name:"English",
   me_note:"Not on the roster yet? <a href=\"#/join\">Join here</a>. Lost your link? Ask the admin.",
   err_name_len:"Name must be 2 to 30 characters.", err_name_taken:"This name is already taken.", err_full:"The roster is full.", err_link:"Invalid edit link.", err_too_many:"Too many units (max 30)." },
 fr: { name:"Français",
+  st_clear:"Retirer les étoiles",
   st_blue:"Bleu (moderne)",
   st_silver:"Argent", st_gold:"Or",
   stars:"Étoiles",
@@ -424,6 +435,7 @@ fr: { name:"Français",
   me_note:"Pas encore inscrit ? <a href=\"#/join\">Rejoins ici</a>. Lien perdu ? Demande à l'admin.",
   err_name_len:"Le pseudo doit faire entre 2 et 30 caractères.", err_name_taken:"Ce pseudo est déjà pris.", err_full:"L'alliance est complète.", err_link:"Lien invalide.", err_too_many:"Trop d'unités (30 max)." },
 es: { name:"Español",
+  st_clear:"Quitar estrellas",
   st_blue:"Azul (moderno)",
   st_silver:"Plata", st_gold:"Oro",
   stars:"Estrellas",
@@ -458,6 +470,7 @@ es: { name:"Español",
   me_note:"¿Aún no estás en la lista? <a href=\"#/join\">Únete aquí</a>. ¿Perdiste tu enlace? Pregunta al admin.",
   err_name_len:"El nombre debe tener entre 2 y 30 caracteres.", err_name_taken:"Este nombre ya está en uso.", err_full:"La alianza está completa.", err_link:"Enlace no válido.", err_too_many:"Demasiadas unidades (máx. 30)." },
 pl: { name:"Polski",
+  st_clear:"Usuń gwiazdki",
   st_blue:"Niebieskie (nowoczesne)",
   st_silver:"Srebrne", st_gold:"Złote",
   stars:"Gwiazdki",
@@ -492,6 +505,7 @@ pl: { name:"Polski",
   me_note:"Nie ma Cię jeszcze na liście? <a href=\"#/join\">Dołącz tutaj</a>. Zgubiłeś link? Zapytaj admina.",
   err_name_len:"Nazwa musi mieć od 2 do 30 znaków.", err_name_taken:"Ta nazwa jest już zajęta.", err_full:"Sojusz jest pełny.", err_link:"Nieprawidłowy link.", err_too_many:"Za dużo jednostek (maks. 30)." },
 ru: { name:"Русский",
+  st_clear:"Убрать звёзды",
   st_blue:"Синие (современные)",
   st_silver:"Серебро", st_gold:"Золото",
   stars:"Звёзды",
@@ -526,6 +540,7 @@ ru: { name:"Русский",
   me_note:"Ещё не в списке? <a href=\"#/join\">Вступить</a>. Потерял ссылку? Напиши админу.",
   err_name_len:"Имя должно содержать от 2 до 30 символов.", err_name_taken:"Это имя уже занято.", err_full:"Альянс заполнен.", err_link:"Недействительная ссылка.", err_too_many:"Слишком много отрядов (макс. 30)." },
 de: { name:"Deutsch",
+  st_clear:"Sterne entfernen",
   st_blue:"Blau (modern)",
   st_silver:"Silber", st_gold:"Gold",
   stars:"Sterne",
@@ -560,6 +575,7 @@ de: { name:"Deutsch",
   me_note:"Noch nicht auf der Liste? <a href=\"#/join\">Hier beitreten</a>. Link verloren? Frag den Admin.",
   err_name_len:"Der Name muss 2 bis 30 Zeichen lang sein.", err_name_taken:"Dieser Name ist bereits vergeben.", err_full:"Die Allianz ist voll.", err_link:"Ungültiger Link.", err_too_many:"Zu viele Einheiten (max. 30)." },
 tr: { name:"Türkçe",
+  st_clear:"Yıldızları kaldır",
   st_blue:"Mavi (modern)",
   st_silver:"Gümüş", st_gold:"Altın",
   stars:"Yıldız",
@@ -594,6 +610,7 @@ tr: { name:"Türkçe",
   me_note:"Henüz listede değil misin? <a href=\"#/join\">Buradan katıl</a>. Bağlantını mı kaybettin? Yöneticiye sor.",
   err_name_len:"İsim 2 ile 30 karakter arasında olmalı.", err_name_taken:"Bu isim zaten alınmış.", err_full:"İttifak dolu.", err_link:"Geçersiz bağlantı.", err_too_many:"Çok fazla birlik (en fazla 30)." },
 ar: { name:"العربية",
+  st_clear:"إزالة النجوم",
   st_blue:"أزرق (حديث)",
   st_silver:"فضي", st_gold:"ذهبي",
   stars:"النجوم",
@@ -628,6 +645,7 @@ ar: { name:"العربية",
   me_note:"لست في القائمة بعد؟ <a href=\"#/join\">انضم من هنا</a>. فقدت رابطك؟ اسأل المشرف.",
   err_name_len:"يجب أن يتكون الاسم من 2 إلى 30 حرفاً.", err_name_taken:"هذا الاسم مستخدم بالفعل.", err_full:"التحالف ممتلئ.", err_link:"رابط غير صالح.", err_too_many:"عدد كبير جداً من الوحدات (30 كحد أقصى)." },
 vi: { name:"Tiếng Việt",
+  st_clear:"Bỏ sao",
   st_blue:"Xanh (hiện đại)",
   st_silver:"Bạc", st_gold:"Vàng",
   stars:"Sao",
@@ -763,8 +781,10 @@ const starIcons = v => { const p = starParts(v); if (!p) return ""; const c = p.
   return im(c).repeat(p.n) + (p.ch === 2 ? (STAR_IMG[c + "2"] ? im(c + "2") : im(c + "1") + im(c + "1")) : p.ch === 1 ? im(c + "1") : ""); };
 const starTag = v => { const p = starParts(v); return p ? `<span class="stars" title="${esc(t("st_" + p.k) + " " + starLabel(v))}">${starIcons(v)}</span>` : ""; };
 const STAR_LEVELS = { st_silver: [40, 41, 42, 50, 51], st_gold: [60, 61, 62, 70, 71, 72], st_blue: [110, 111, 112, 120, 121, 122] };
-const starPicker = sel => `<div class="starpop" hidden>${Object.entries(STAR_LEVELS).map(([k, vs]) => `<div class="sp-sec"><small>${esc(t(k))}</small><div>${vs.map(v => {
-  return `<button type="button" class="sp-o${Number(sel) === v ? " on" : ""}" data-v="${v}">${starIcons(v)}</button>`; }).join("")}</div></div>`).join("")}<button type="button" class="sp-o sp-none" data-v="">— ${esc(t("none_opt") === "—" ? "" : t("none_opt"))}</button></div>`;
+const STAR_DOT = { st_silver: "#9fb0c4", st_gold: "#e0a400", st_blue: "#2f8cff" };
+const starPicker = sel => `<div class="starpop" hidden><div class="sp-cols">${Object.entries(STAR_LEVELS).map(([k, vs]) => `<div class="sp-sec" style="--dot:${STAR_DOT[k]}"><small>${esc(t(k).split(" (")[0])}</small><div>${vs.map(v =>
+  `<button type="button" class="sp-o${Number(sel) === v ? " on" : ""}" data-v="${v}" title="${esc(t(k) + " " + starLabel(v))}">${starIcons(v)}</button>`).join("")}</div></div>`).join("")}</div>
+  <div class="sp-foot"><button type="button" class="sp-clear sp-o-clear" data-v="">${esc(t("st_clear"))}</button></div></div>`;
 const facTag = f => f ? `<span class="fac ${esc(f)}" title="${esc(f)}">${esc(f[0])}</span>` : "";
 const unitOptions = sel => ["Land","Air","Naval"].concat([...new Set(unitTypes.map(t => t.category))].filter(c => !["Land","Air","Naval"].includes(c)))
   .map(c => { const ts = unitTypes.filter(t => t.category === c); return ts.length ? `<optgroup label="${esc(t("cat_" + c) === "cat_" + c ? c : t("cat_" + c))}">${ts.map(t =>
@@ -1195,7 +1215,7 @@ function unitRowHTML(u){
     <select class="u-type" required><option value="">${t("unit_ph")}</option>${unitOptions(u && u.unit_type_id)}</select>
     <select class="u-fac" ${!ut || (ut.factions || []).length === 1 ? "disabled" : ""}>${factionOptions(u && u.unit_type_id, u && u.faction)}</select>
     <input type="hidden" class="u-stars" value="${u && u.stars ? Number(u.stars) : ""}">
-    <button type="button" class="u-starbtn" title="${esc(t("stars"))}">${u && u.stars ? starIcons(u.stars) : `<span class="ph">${esc(t("stars"))}</span>`}</button>
+    <button type="button" class="u-starbtn" title="${esc(t("stars"))}">${u && u.stars ? starTag(u.stars) : `<span class="ph">${esc(t("stars"))}</span>`}</button>
     <div class="pw"><input class="u-power" inputmode="decimal" placeholder="${t("power_ph")}" value="${u && u.power != null ? toM(u.power) : ""}"><span class="pw-m">M</span><small class="pw-hint">${u && u.power != null ? "= " + fmt(u.power) : ""}</small></div>
     <button type="button" class="btn x" title="Remove">×</button>
     ${starPicker(u && u.stars)}
@@ -1252,15 +1272,21 @@ function renderForm(profile, token, asAdmin){
     if (unitsEl.children.length > 1) b.parentElement.remove(); else b.parentElement.querySelectorAll("select,input").forEach(i => i.value = "");
   });
   bindRows();
+  const closePops = except => unitsEl.querySelectorAll(".starpop").forEach(x => { if (x !== except) { x.hidden = true; x.parentElement.querySelector(".u-starbtn").classList.remove("open"); } });
   unitsEl.addEventListener("click", e => {
-    const btn = e.target.closest(".u-starbtn"), opt = e.target.closest(".sp-o");
-    if (btn) { const pop = btn.parentElement.querySelector(".starpop"); unitsEl.querySelectorAll(".starpop").forEach(x => { if (x !== pop) x.hidden = true; }); pop.hidden = !pop.hidden; return; }
+    const btn = e.target.closest(".u-starbtn"), opt = e.target.closest(".sp-o, .sp-o-clear");
+    if (btn) { const pop = btn.parentElement.querySelector(".starpop"); closePops(pop); pop.hidden = !pop.hidden; btn.classList.toggle("open", !pop.hidden);
+      if (!pop.hidden && innerWidth > 860) { const row = btn.parentElement, w = Math.min(440, row.clientWidth); pop.style.left = Math.max(0, Math.min(btn.offsetLeft + btn.offsetWidth / 2 - w / 2, row.clientWidth - w)) + "px"; pop.style.top = (btn.offsetTop + btn.offsetHeight + 8) + "px"; }
+      else { pop.style.left = pop.style.top = ""; }
+      return; }
     if (opt) { const row = opt.closest(".unitrow"), v = opt.dataset.v;
       row.querySelector(".u-stars").value = v;
-      row.querySelector(".u-starbtn").innerHTML = v ? starIcons(v) : `<span class="ph">${esc(t("stars"))}</span>`;
+      row.querySelector(".u-starbtn").innerHTML = v ? starTag(v) : `<span class="ph">${esc(t("stars"))}</span>`;
       row.querySelectorAll(".sp-o").forEach(o => o.classList.toggle("on", o === opt && !!v));
-      row.querySelector(".starpop").hidden = true; }
+      closePops(null); }
   });
+  document.addEventListener("click", e => { if (!e.target.closest(".unitrow")) closePops(null); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closePops(null); });
   app.querySelector("#add").onclick = () => { unitsEl.insertAdjacentHTML("beforeend", unitRowHTML(null)); bindRows(); unitsEl.lastElementChild.querySelector("select").focus(); };
   const isPw = el => el.id === "total" || el.classList.contains("u-power");
   const hintOf = el => el.parentElement.querySelector(".pw-hint");
