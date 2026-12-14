@@ -45,23 +45,38 @@ create table if not exists settings (
 insert into settings(key, value) values ('max_players', '180')
   on conflict (key) do nothing;
 
--- ---------- Starter unit types (edit them in Table Editor) -------------
+-- ---------- Factions & unit types --------------------------------------
+-- factions = camps allowed for this unit type (one camp = fixed automatically)
 
-insert into unit_types (name, sort_order) values
-  ('Main Battle Tank', 10),
-  ('Light Tank', 20),
-  ('Tank Destroyer', 30),
-  ('Super Heavy', 40),
-  ('Howitzer', 50),
-  ('Rocket Launcher', 60),
-  ('Anti-Tank Gun', 70),
-  ('Infantry', 80),
-  ('Fighter', 90),
-  ('Bomber', 100),
-  ('Destroyer', 110),
-  ('Submarine', 120),
-  ('Aircraft Carrier', 130)
-on conflict (name) do nothing;
+alter table unit_types   add column if not exists category text   not null default 'Land';
+alter table unit_types   add column if not exists factions text[] not null default '{Liberty,Vanguard,Martyrs}';
+alter table player_units add column if not exists faction  text;
+
+-- renames / removals from the first version
+update unit_types set name = 'Tank Hunter' where name = 'Tank Destroyer'
+  and not exists (select 1 from unit_types where name = 'Tank Hunter');
+delete from unit_types u where u.name = 'Destroyer'
+  and not exists (select 1 from player_units pu where pu.unit_type_id = u.id);
+
+insert into unit_types (name, category, factions, sort_order) values
+  ('Main Battle Tank',         'Land',  '{Liberty,Vanguard,Martyrs}', 10),
+  ('Light Tank',               'Land',  '{Liberty}',                  20),
+  ('Tank Hunter',              'Land',  '{Liberty,Vanguard,Martyrs}', 30),
+  ('Super Heavy',              'Land',  '{Vanguard}',                 40),
+  ('Howitzer',                 'Land',  '{Liberty,Martyrs}',          50),
+  ('Rocket Launcher',          'Land',  '{Martyrs}',                  60),
+  ('Anti-Tank Gun',            'Land',  '{Vanguard}',                 70),
+  ('Infantry',                 'Land',  '{Liberty,Vanguard,Martyrs}', 80),
+  ('Fighter',                  'Air',   '{Liberty,Vanguard,Martyrs}', 90),
+  ('Bomber',                   'Air',   '{Liberty,Vanguard,Martyrs}', 100),
+  ('Guided Missile Destroyer', 'Naval', '{Liberty}',                  110),
+  ('Aircraft Carrier',         'Naval', '{Liberty}',                  120),
+  ('Anti-Aircraft Destroyer',  'Naval', '{Vanguard}',                 130),
+  ('Anti-Submarine Frigate',   'Naval', '{Vanguard}',                 140),
+  ('Armored Destroyer',        'Naval', '{Martyrs}',                  150),
+  ('Submarine',                'Naval', '{Martyrs}',                  160)
+on conflict (name) do update
+  set category = excluded.category, factions = excluded.factions, sort_order = excluded.sort_order;
 
 -- ---------- Security: public can READ, never write directly -----------
 
@@ -82,11 +97,11 @@ create policy "public read" on settings     for select using (true);
 -- player_secrets: no policy at all = nobody can read it from the website
 
 -- ---------- Functions the website calls -------------------------------
--- p_units format: [{"unit_type_id": 1, "power": 123456}, ...]
+-- p_units format: [{"unit_type_id": 1, "faction": "Liberty", "power": 123456}, ...]
 
 create or replace function _save_units(p_player uuid, p_units jsonb)
 returns void language plpgsql security definer set search_path = public as $$
-declare u jsonb; i int := 0;
+declare u jsonb; i int := 0; t unit_types%rowtype; f text;
 begin
   if p_units is null or jsonb_typeof(p_units) <> 'array' or jsonb_array_length(p_units) = 0 then
     raise exception 'Add at least one unit';
@@ -96,11 +111,16 @@ begin
   end if;
   delete from player_units where player_id = p_player;
   for u in select * from jsonb_array_elements(p_units) loop
-    insert into player_units(player_id, unit_type_id, power, position)
-    values (p_player,
-            (u->>'unit_type_id')::int,
-            nullif(u->>'power','')::bigint,
-            i);
+    select * into t from unit_types where id = (u->>'unit_type_id')::int;
+    if t.id is null then raise exception 'Unknown unit type'; end if;
+    f := nullif(u->>'faction', '');
+    if array_length(t.factions, 1) = 1 then
+      f := t.factions[1];
+    elsif f is null or not (f = any(t.factions)) then
+      raise exception 'Choose a faction for %', t.name;
+    end if;
+    insert into player_units(player_id, unit_type_id, faction, power, position)
+    values (p_player, t.id, f, nullif(u->>'power','')::bigint, i);
     i := i + 1;
   end loop;
 end $$;
@@ -133,7 +153,7 @@ create or replace function get_my_profile(p_token uuid)
 returns jsonb language sql security definer set search_path = public as $$
   select jsonb_build_object(
     'id', p.id, 'name', p.name, 'game_id', p.game_id, 'total_power', p.total_power,
-    'units', coalesce((select jsonb_agg(jsonb_build_object('unit_type_id', pu.unit_type_id, 'power', pu.power) order by pu.position)
+    'units', coalesce((select jsonb_agg(jsonb_build_object('unit_type_id', pu.unit_type_id, 'faction', pu.faction, 'power', pu.power) order by pu.position)
                        from player_units pu where pu.player_id = p.id), '[]'::jsonb))
   from player_secrets s join players p on p.id = s.player_id
   where s.edit_token = p_token;
