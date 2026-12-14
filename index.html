@@ -99,6 +99,22 @@
   .btn.sm:hover{border-color:var(--teal);color:var(--teal2)}
   .btn.sm.danger{color:var(--red)}
   .btn.sm.danger:hover{border-color:var(--red)}
+  [dir=rtl] th,[dir=rtl] td{text-align:right}
+  [dir=rtl] th.num,[dir=rtl] td.num{text-align:left}
+  [dir=rtl] nav{margin-left:0;margin-right:auto}
+  [dir=rtl] .langbox{margin:0 8px 0 0;padding:0 10px 0 4px}
+  [dir=rtl] .pw input,[dir=rtl] #lk,[dir=rtl] #pl,[dir=rtl] .link-box input{direction:ltr;text-align:right}
+  [dir=rtl] .pw input{padding-right:12px;padding-left:30px}
+  [dir=rtl] .pw-m{right:auto;left:11px}
+  [dir=rtl] .rule{border-left:0;border-right:3px solid var(--teal)}
+  [dir=rtl] .fac{margin-left:0;margin-right:6px}
+  [dir=rtl] .chip em{margin-left:0;margin-right:6px}
+  [dir=rtl] .acts{justify-content:flex-start}
+  [dir=rtl] .chip,[dir=rtl] .logo,[dir=rtl] td.name{direction:ltr;unicode-bidi:isolate}
+  [dir=rtl] .chip .fac{margin-left:6px;margin-right:0}
+  [dir=rtl] .chip em{margin-left:6px;margin-right:0}
+  [dir=rtl] .pw-hint{direction:ltr;text-align:right}
+  [dir=rtl] td.name{text-align:right}
   @media (max-width:640px){
     form .row{grid-template-columns:1fr}
     .unitrow{grid-template-columns:1fr 1fr 42px}
@@ -294,6 +310,27 @@ tr: { name:"Türkçe",
   bad_link:"Bu bağlantı geçersiz. Yöneticiden yeni bir tane iste.", me_sub:"Kişisel bağlantını aç veya buraya yapıştır.", paste_ph:"Bağlantını yapıştır…", open:"Aç",
   me_note:"Henüz listede değil misin? <a href=\"#/join\">Buradan katıl</a>. Bağlantını mı kaybettin? Yöneticiye sor.",
   err_name_len:"İsim 2 ile 30 karakter arasında olmalı.", err_name_taken:"Bu isim zaten alınmış.", err_full:"İttifak dolu.", err_link:"Geçersiz bağlantı.", err_too_many:"Çok fazla birlik (en fazla 30)." },
+ar: { name:"العربية",
+  units_rule:"<b>أضف أقوى وحداتك فقط.</b> الوحدات ذات القوة المنخفضة لا تصمد طويلاً في المعركة وتمنح العدو غالباً قتلات مجانية.",
+  nav_roster:"الأعضاء", nav_stats:"الإحصائيات", nav_me:"ملفي", nav_join:"انضم", loading:"جارٍ التحميل…", load_error:"تعذّر تحميل البيانات:",
+  roster_title:"الأعضاء", roster_sub:"{n} / {max} لاعب · {left} مكان متبقٍ", search_ph:"ابحث عن لاعب…", all_units:"كل أنواع الوحدات", all_factions:"كل الفصائل",
+  sort_total:"ترتيب: القوة الإجمالية", sort_unit:"ترتيب: قوة الوحدة", sort_name:"ترتيب: الاسم", sort_count:"ترتيب: عدد الوحدات",
+  th_player:"اللاعب", th_units:"الوحدات", th_total:"القوة الإجمالية", best_unit:"أفضل وحدة", x_power:"قوة {x}",
+  no_match:"لا يوجد لاعب مطابق.", no_players:"لا يوجد لاعبون بعد — كن أول من ينضم!",
+  stats_title:"الإحصائيات", stats_sub:"أنواع الوحدات المستخدمة في التحالف", k_players:"اللاعبون", k_spots:"الأماكن المتبقية", k_total:"القوة الإجمالية", k_avg:"متوسط القوة",
+  c_players_type:"اللاعبون حسب نوع الوحدة", c_power_type:"القوة حسب نوع الوحدة", c_units_faction:"الوحدات حسب الفصيل",
+  th_unit_type:"نوع الوحدة", th_players:"اللاعبون", th_pct:"% من اللاعبين", th_total_unit:"إجمالي قوة الوحدات", th_best:"الأفضل", no_data:"لا توجد بيانات بعد.",
+  cat_Land:"بري", cat_Air:"جوي", cat_Naval:"بحري",
+  unit_ph:"اختر نوع الوحدة…", faction_ph:"الفصيل…", power_ph:"مثال: 6.7", power_tip:"القوة تُكتب <b>بالملايين</b>: اكتب 29.6 لتعني 29,600,000. تحقّق من الرقم الكامل الظاهر تحت كل خانة.",
+  me_title:"ملفي", join_title:"انضم إلى القائمة", edit_sub:"حدّث وحداتك وقوتك متى شئت.", join_sub:"لا حاجة لحساب. ستحصل على رابط شخصي لتعديل ملفك لاحقاً.",
+  f_name:"اسم اللاعب", f_total:"القوة الإجمالية (بالملايين)", f_total_ph:"مثال: 29.6", f_gid:"المعرّف داخل اللعبة", optional:"(اختياري)", f_units:"الوحدات",
+  add_unit:"+ أضف وحدة", del_profile:"احذف ملفي", save:"حفظ التغييرات", join_btn:"انضم",
+  e_no_unit:"أضف وحدة واحدة على الأقل.", e_faction:"اختر فصيلاً لـ {u}.", saved:"تم الحفظ ✔", confirm_del:"اضغط مرة أخرى للتأكيد",
+  welcome_title:"لقد انضممت!", welcome_link:"<b>هذا رابط التعديل الشخصي الخاص بك.</b> احفظه (في المفضلة أو أرسله لنفسك): إنه الطريقة الوحيدة لتعديل ملفك لاحقاً.",
+  copy:"نسخ", copied:"تم النسخ ✔", dont_share:"لا تشاركه — أي شخص لديه هذا الرابط يمكنه تعديل ملفك.", see_roster:"عرض الأعضاء", edit_profile:"تعديل ملفي",
+  bad_link:"هذا الرابط غير صالح. اطلب رابطاً جديداً من المشرف.", me_sub:"افتح رابطك الشخصي أو الصقه هنا.", paste_ph:"الصق رابطك…", open:"فتح",
+  me_note:"لست في القائمة بعد؟ <a href=\"#/join\">انضم من هنا</a>. فقدت رابطك؟ اسأل المشرف.",
+  err_name_len:"يجب أن يتكون الاسم من 2 إلى 30 حرفاً.", err_name_taken:"هذا الاسم مستخدم بالفعل.", err_full:"التحالف ممتلئ.", err_link:"رابط غير صالح.", err_too_many:"عدد كبير جداً من الوحدات (30 كحد أقصى)." },
 vi: { name:"Tiếng Việt",
   units_rule:"<b>Chỉ ghi những đơn vị mạnh nhất của bạn.</b> Đơn vị lực chiến thấp không trụ được lâu trong trận và chủ yếu tặng kill miễn phí cho đối thủ.",
   nav_roster:"Thành viên", nav_stats:"Thống kê", nav_me:"Hồ sơ của tôi", nav_join:"Tham gia", loading:"Đang tải…", load_error:"Không thể tải dữ liệu:",
@@ -316,7 +353,7 @@ vi: { name:"Tiếng Việt",
   me_note:"Chưa có trong danh sách? <a href=\"#/join\">Tham gia tại đây</a>. Mất liên kết? Hãy hỏi admin.",
   err_name_len:"Tên phải từ 2 đến 30 ký tự.", err_name_taken:"Tên này đã có người dùng.", err_full:"Liên minh đã đủ người.", err_link:"Liên kết không hợp lệ.", err_too_many:"Quá nhiều đơn vị (tối đa 30)." }
 };
-const LOCALES = { en:"en-US", fr:"fr-FR", es:"es-ES", de:"de-DE", tr:"tr-TR", pl:"pl-PL", ru:"ru-RU", vi:"vi-VN" };
+const LOCALES = { en:"en-US", fr:"fr-FR", es:"es-ES", de:"de-DE", tr:"tr-TR", ar:"ar-u-nu-latn", pl:"pl-PL", ru:"ru-RU", vi:"vi-VN" };
 
 const store0 = k => { try { return localStorage.getItem(k); } catch(e){ return null; } };
 let LANG = store0("w220_lang") || ((navigator.language || "en").slice(0,2).toLowerCase());
@@ -331,6 +368,7 @@ function trErr(m){
 }
 function applyStatic(){
   document.documentElement.lang = LANG;
+  document.documentElement.dir = LANG === "ar" ? "rtl" : "ltr";
   document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = t(el.dataset.i18n));
   document.getElementById("nav-admin").hidden = !store0("w220_admin");
   const ls = document.getElementById("lang");
