@@ -984,7 +984,7 @@ grant execute on function admin_group_save(uuid, int, text, int[], text) to anon
 -- Unit stars (1 to 7)
 alter table player_units add column if not exists stars smallint;
 alter table player_units drop constraint if exists player_units_stars_check;
-alter table player_units add constraint player_units_stars_check check (stars is null or stars between 1 and 7);
+alter table player_units add constraint player_units_stars_check check (stars is null or (stars between 10 and 152 and stars % 10 <= 2));
 
 create or replace function _save_units(p_player uuid, p_units jsonb)
 returns void language plpgsql security definer set search_path = public as $$
@@ -1016,8 +1016,8 @@ end $$;
 -- Unit stars as in game: silver 1-5, then gold 1-5, each with 0 to 2 chevrons (›)
 -- Stored as tier*10 + chevrons: tier 1-5 = silver, 6-10 = gold. Ex: silver 4› = 41, gold 2›› = 72
 alter table player_units drop constraint if exists player_units_stars_check;
-update player_units set stars = null where stars is not null and stars < 10;
-alter table player_units add constraint player_units_stars_check check (stars is null or (stars between 10 and 102 and stars % 10 <= 2));
+update player_units set stars = null where stars is not null and (stars < 10 or stars > 152 or stars % 10 > 2);
+alter table player_units add constraint player_units_stars_check check (stars is null or (stars between 10 and 152 and stars % 10 <= 2));
 
 create or replace function _save_units(p_player uuid, p_units jsonb)
 returns void language plpgsql security definer set search_path = public as $$

@@ -76,6 +76,7 @@
   .stars i{font-style:normal;font-size:11px}.stars b{font-weight:800;margin-left:2px;letter-spacing:-1px}
   .stars.silver{color:#4b5b6e;background:#e8edf3}.stars.silver i{color:#8fa3bb}
   .stars.gold{color:#8a5a00;background:#fff1c9}.stars.gold i{color:#e0a400}
+  .stars.blue{color:#0d4f9c;background:#dcecff}.stars.blue i{color:#2f8cff}
   .unitrow select:disabled{background:var(--panel2);color:var(--muted);opacity:1}
   .fac{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.5px;border-radius:4px;padding:1px 5px;margin-left:6px;color:#fff;vertical-align:1px}
   .fac.Liberty{background:#2f6fb5}.fac.Vanguard{background:#7a8587}.fac.Martyrs{background:#b03a2e}
@@ -337,6 +338,7 @@ const SUPABASE_ANON_KEY = "sb_publishable_hYMFA9kbn0HPd6CYlnkGUA_bCyyi-zn";
 /* ========================================================= */
 const I18N = {
 en: { name:"English",
+  st_blue:"Blue (modern)",
   st_silver:"Silver", st_gold:"Gold",
   stars:"Stars",
   city:"City",
@@ -377,6 +379,7 @@ en: { name:"English",
   me_note:"Not on the roster yet? <a href=\"#/join\">Join here</a>. Lost your link? Ask the admin.",
   err_name_len:"Name must be 2 to 30 characters.", err_name_taken:"This name is already taken.", err_full:"The roster is full.", err_link:"Invalid edit link.", err_too_many:"Too many units (max 30)." },
 fr: { name:"Français",
+  st_blue:"Bleu (moderne)",
   st_silver:"Argent", st_gold:"Or",
   stars:"Étoiles",
   city:"Ville",
@@ -417,6 +420,7 @@ fr: { name:"Français",
   me_note:"Pas encore inscrit ? <a href=\"#/join\">Rejoins ici</a>. Lien perdu ? Demande à l'admin.",
   err_name_len:"Le pseudo doit faire entre 2 et 30 caractères.", err_name_taken:"Ce pseudo est déjà pris.", err_full:"L'alliance est complète.", err_link:"Lien invalide.", err_too_many:"Trop d'unités (30 max)." },
 es: { name:"Español",
+  st_blue:"Azul (moderno)",
   st_silver:"Plata", st_gold:"Oro",
   stars:"Estrellas",
   city:"Ciudad",
@@ -450,6 +454,7 @@ es: { name:"Español",
   me_note:"¿Aún no estás en la lista? <a href=\"#/join\">Únete aquí</a>. ¿Perdiste tu enlace? Pregunta al admin.",
   err_name_len:"El nombre debe tener entre 2 y 30 caracteres.", err_name_taken:"Este nombre ya está en uso.", err_full:"La alianza está completa.", err_link:"Enlace no válido.", err_too_many:"Demasiadas unidades (máx. 30)." },
 pl: { name:"Polski",
+  st_blue:"Niebieskie (nowoczesne)",
   st_silver:"Srebrne", st_gold:"Złote",
   stars:"Gwiazdki",
   city:"Miasto",
@@ -483,6 +488,7 @@ pl: { name:"Polski",
   me_note:"Nie ma Cię jeszcze na liście? <a href=\"#/join\">Dołącz tutaj</a>. Zgubiłeś link? Zapytaj admina.",
   err_name_len:"Nazwa musi mieć od 2 do 30 znaków.", err_name_taken:"Ta nazwa jest już zajęta.", err_full:"Sojusz jest pełny.", err_link:"Nieprawidłowy link.", err_too_many:"Za dużo jednostek (maks. 30)." },
 ru: { name:"Русский",
+  st_blue:"Синие (современные)",
   st_silver:"Серебро", st_gold:"Золото",
   stars:"Звёзды",
   city:"Город",
@@ -516,6 +522,7 @@ ru: { name:"Русский",
   me_note:"Ещё не в списке? <a href=\"#/join\">Вступить</a>. Потерял ссылку? Напиши админу.",
   err_name_len:"Имя должно содержать от 2 до 30 символов.", err_name_taken:"Это имя уже занято.", err_full:"Альянс заполнен.", err_link:"Недействительная ссылка.", err_too_many:"Слишком много отрядов (макс. 30)." },
 de: { name:"Deutsch",
+  st_blue:"Blau (modern)",
   st_silver:"Silber", st_gold:"Gold",
   stars:"Sterne",
   city:"Stadt",
@@ -549,6 +556,7 @@ de: { name:"Deutsch",
   me_note:"Noch nicht auf der Liste? <a href=\"#/join\">Hier beitreten</a>. Link verloren? Frag den Admin.",
   err_name_len:"Der Name muss 2 bis 30 Zeichen lang sein.", err_name_taken:"Dieser Name ist bereits vergeben.", err_full:"Die Allianz ist voll.", err_link:"Ungültiger Link.", err_too_many:"Zu viele Einheiten (max. 30)." },
 tr: { name:"Türkçe",
+  st_blue:"Mavi (modern)",
   st_silver:"Gümüş", st_gold:"Altın",
   stars:"Yıldız",
   city:"Şehir",
@@ -582,6 +590,7 @@ tr: { name:"Türkçe",
   me_note:"Henüz listede değil misin? <a href=\"#/join\">Buradan katıl</a>. Bağlantını mı kaybettin? Yöneticiye sor.",
   err_name_len:"İsim 2 ile 30 karakter arasında olmalı.", err_name_taken:"Bu isim zaten alınmış.", err_full:"İttifak dolu.", err_link:"Geçersiz bağlantı.", err_too_many:"Çok fazla birlik (en fazla 30)." },
 ar: { name:"العربية",
+  st_blue:"أزرق (حديث)",
   st_silver:"فضي", st_gold:"ذهبي",
   stars:"النجوم",
   city:"المدينة",
@@ -615,6 +624,7 @@ ar: { name:"العربية",
   me_note:"لست في القائمة بعد؟ <a href=\"#/join\">انضم من هنا</a>. فقدت رابطك؟ اسأل المشرف.",
   err_name_len:"يجب أن يتكون الاسم من 2 إلى 30 حرفاً.", err_name_taken:"هذا الاسم مستخدم بالفعل.", err_full:"التحالف ممتلئ.", err_link:"رابط غير صالح.", err_too_many:"عدد كبير جداً من الوحدات (30 كحد أقصى)." },
 vi: { name:"Tiếng Việt",
+  st_blue:"Xanh (hiện đại)",
   st_silver:"Bạc", st_gold:"Vàng",
   stars:"Sao",
   city:"Thành phố",
@@ -742,11 +752,11 @@ const srcTitle = h => h && h.d ? esc(fmtDate(h.d) + " · " + t(h.src === "self" 
 const unitName = id => (unitTypes.find(u => u.id === id) || {}).name || "?";
 const unitType = id => unitTypes.find(u => u.id === Number(id));
 const FACTIONS = ["Liberty", "Vanguard", "Martyrs"];
-const starParts = v => { v = Number(v); if (!v || v < 10) return null; const tier = Math.floor(v / 10), ch = v % 10; return { gold: tier > 5, n: tier > 5 ? tier - 5 : tier, ch }; };
+const starParts = v => { v = Number(v); if (!v || v < 10) return null; const tier = Math.floor(v / 10), ch = v % 10, k = tier > 10 ? "blue" : tier > 5 ? "gold" : "silver"; return { k, gold: k === "gold", n: tier - (k === "blue" ? 10 : k === "gold" ? 5 : 0), ch }; };
 const starLabel = v => { const p = starParts(v); return p ? "★".repeat(p.n) + (p.ch ? " " + "›".repeat(p.ch) : "") : ""; };
-const starTag = v => { const p = starParts(v); return p ? `<span class="stars ${p.gold ? "gold" : "silver"}" title="${esc((p.gold ? t("st_gold") : t("st_silver")) + " " + starLabel(v))}">${p.n}<i>★</i>${p.ch ? `<b>${"›".repeat(p.ch)}</b>` : ""}</span>` : ""; };
-const starOptions = sel => [["st_silver", 0], ["st_gold", 5]].map(([k, off]) => `<optgroup label="${esc(t(k))}">${[1,2,3,4,5].flatMap(n => [0,1,2].map(ch => { const v = (n + off) * 10 + ch;
-  return `<option value="${v}" ${Number(sel) === v ? "selected" : ""}>${off ? esc(t("st_gold")) + " " : ""}${starLabel(v)}</option>`; })).join("")}</optgroup>`).join("");
+const starTag = v => { const p = starParts(v); return p ? `<span class="stars ${p.k}" title="${esc(t("st_" + p.k) + " " + starLabel(v))}">${p.n}<i>★</i>${p.ch ? `<b>${"›".repeat(p.ch)}</b>` : ""}</span>` : ""; };
+const starOptions = sel => [["st_silver", 0], ["st_gold", 5], ["st_blue", 10]].map(([k, off]) => `<optgroup label="${esc(t(k))}">${[1,2,3,4,5].flatMap(n => [0,1,2].map(ch => { const v = (n + off) * 10 + ch;
+  return `<option value="${v}" ${Number(sel) === v ? "selected" : ""}>${off ? esc(t(off === 5 ? "st_gold" : "st_blue").split(" (")[0]) + " " : ""}${starLabel(v)}</option>`; })).join("")}</optgroup>`).join("");
 const facTag = f => f ? `<span class="fac ${esc(f)}" title="${esc(f)}">${esc(f[0])}</span>` : "";
 const unitOptions = sel => ["Land","Air","Naval"].concat([...new Set(unitTypes.map(t => t.category))].filter(c => !["Land","Air","Naval"].includes(c)))
   .map(c => { const ts = unitTypes.filter(t => t.category === c); return ts.length ? `<optgroup label="${esc(t("cat_" + c) === "cat_" + c ? c : t("cat_" + c))}">${ts.map(t =>
