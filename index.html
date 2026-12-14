@@ -762,8 +762,9 @@ const STAR_IMG = { s: "img/stars/s.png", s1: "img/stars/s1.png", g: "img/stars/g
 const starIcons = v => { const p = starParts(v); if (!p) return ""; const c = p.k[0], im = k => `<img src="${STAR_IMG[k]}" alt="" class="si ${k.length > 1 ? "ch" : ""}">`;
   return im(c).repeat(p.n) + (p.ch === 2 ? (STAR_IMG[c + "2"] ? im(c + "2") : im(c + "1") + im(c + "1")) : p.ch === 1 ? im(c + "1") : ""); };
 const starTag = v => { const p = starParts(v); return p ? `<span class="stars" title="${esc(t("st_" + p.k) + " " + starLabel(v))}">${starIcons(v)}</span>` : ""; };
-const starPicker = sel => `<div class="starpop" hidden>${[["st_silver", 0], ["st_gold", 5], ["st_blue", 10]].map(([k, off]) => `<div class="sp-sec"><small>${esc(t(k))}</small><div>${[1,2,3,4,5].flatMap(n => [0,1,2].map(ch => { const v = (n + off) * 10 + ch;
-  return `<button type="button" class="sp-o${Number(sel) === v ? " on" : ""}" data-v="${v}">${starIcons(v)}</button>`; })).join("")}</div></div>`).join("")}<button type="button" class="sp-o sp-none" data-v="">— ${esc(t("none_opt") === "—" ? "" : t("none_opt"))}</button></div>`;
+const STAR_LEVELS = { st_silver: [40, 41, 42, 50, 51], st_gold: [60, 61, 62, 70, 71, 72], st_blue: [110, 111, 112, 120, 121, 122] };
+const starPicker = sel => `<div class="starpop" hidden>${Object.entries(STAR_LEVELS).map(([k, vs]) => `<div class="sp-sec"><small>${esc(t(k))}</small><div>${vs.map(v => {
+  return `<button type="button" class="sp-o${Number(sel) === v ? " on" : ""}" data-v="${v}">${starIcons(v)}</button>`; }).join("")}</div></div>`).join("")}<button type="button" class="sp-o sp-none" data-v="">— ${esc(t("none_opt") === "—" ? "" : t("none_opt"))}</button></div>`;
 const facTag = f => f ? `<span class="fac ${esc(f)}" title="${esc(f)}">${esc(f[0])}</span>` : "";
 const unitOptions = sel => ["Land","Air","Naval"].concat([...new Set(unitTypes.map(t => t.category))].filter(c => !["Land","Air","Naval"].includes(c)))
   .map(c => { const ts = unitTypes.filter(t => t.category === c); return ts.length ? `<optgroup label="${esc(t("cat_" + c) === "cat_" + c ? c : t("cat_" + c))}">${ts.map(t =>
