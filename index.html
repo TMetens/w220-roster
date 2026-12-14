@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[W] W220 · Roster</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root{
+    --bg:#f4f6f6; --panel:#ffffff; --panel2:#f0f3f3; --line:#e2e7e7;
+    --text:#111618; --muted:#6b7678; --teal:#1f9e9a; --teal2:#178581; --tealbg:#e5f4f3;
+    --dark:#101415; --red:#c0392b;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;font-size:15px;min-height:100vh}
+  a{color:var(--teal2)}
+  header{background:var(--dark);position:sticky;top:0;z-index:5;border-bottom:3px solid var(--teal)}
+  .bar{max-width:1100px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+  .logo{display:flex;align-items:center;gap:12px;color:#fff;font-weight:700;font-size:18px;letter-spacing:.5px}
+  .logo .mark{width:34px;height:34px;border:2px solid var(--teal);border-radius:6px;display:grid;place-items:center;color:var(--teal);font-weight:800;font-size:18px}
+  .logo small{display:block;color:#8a9799;font-weight:500;font-size:11px;letter-spacing:1.5px;text-transform:uppercase}
+  nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+  nav a{font-weight:500;font-size:14px;color:#aab5b6;text-decoration:none;padding:8px 14px;border-radius:6px}
+  nav a.active,nav a:hover{color:#fff;background:#1c2324}
+  nav a.cta{background:var(--teal);color:#fff}
+  nav a.cta:hover{background:var(--teal2)}
+  main{max-width:1100px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-weight:700;margin:0 0 4px;font-size:26px}
+  .sub{color:var(--muted);margin:0 0 22px}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .kpi b{display:block;font-size:24px;font-weight:700;margin-top:2px}
+  .kpi small{color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-size:11px;font-weight:600}
+  .tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  input,select{background:#fff;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:inherit;min-width:0}
+  input:focus,select:focus{outline:2px solid var(--teal);outline-offset:-1px}
+  .tools input{flex:1 1 200px}
+  table{width:100%;border-collapse:collapse}
+  th{font-weight:600;text-transform:uppercase;letter-spacing:.8px;font-size:11.5px;color:var(--muted);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);cursor:pointer;user-select:none;white-space:nowrap}
+  th.sorted{color:var(--teal2)}
+  th .arrow{margin-left:4px}
+  td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+  tbody tr:last-child td{border-bottom:0}
+  tr:hover td{background:#fafcfc}
+  td.rank{color:var(--muted);width:40px}
+  td.name{font-weight:600}
+  td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:500}
+  th.num{text-align:right}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{background:var(--panel2);border-radius:999px;padding:3px 10px;font-size:12.5px;white-space:nowrap;color:#33403f}
+  .chip em{font-style:normal;color:var(--muted);margin-left:6px}
+  .chip.hl{background:var(--tealbg);color:var(--teal2);font-weight:600}
+  .chip.hl em{color:var(--teal2)}
+  .top1 td.rank{color:var(--teal2);font-weight:700}
+  .empty{color:var(--muted);text-align:center;padding:40px}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+  .panel h2{font-weight:600;font-size:15px;margin:0 0 14px}
+  .chartbox{position:relative;height:320px}
+  form .row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+  label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:6px}
+  label input{width:100%;margin-top:6px}
+  .unitrow{display:grid;grid-template-columns:1fr 180px 42px;gap:10px;margin-bottom:10px}
+  .btn{font:inherit;font-weight:600;border:0;border-radius:8px;padding:10px 18px;cursor:pointer;font-size:14px}
+  .btn.gold{background:var(--teal);color:#fff}
+  .btn.gold:hover{background:var(--teal2)}
+  .btn.ghost{background:#fff;border:1px dashed #c5cfcf;color:var(--text)}
+  .btn.ghost:hover{border-color:var(--teal);color:var(--teal2)}
+  .btn.danger{background:#fff;color:var(--red);border:1px solid #f0d0cb}
+  .btn.x{background:#fff;color:var(--muted);border:1px solid var(--line);padding:0;font-size:18px}
+  .btn.x:hover{color:var(--red)}
+  .btn:disabled{opacity:.5;cursor:wait}
+  .actions{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-top:20px}
+  .msg{padding:12px 14px;border-radius:8px;margin-bottom:14px}
+  .msg.err{background:#fdecea;color:#9b2c20}
+  .msg.ok{background:var(--tealbg);color:var(--teal2)}
+  .link-box{display:flex;gap:8px;margin:14px 0}
+  .link-box input{flex:1;font-family:monospace;font-size:13px}
+  .note{color:var(--muted);font-size:13px;font-weight:400}
+  @media (max-width:640px){
+    form .row{grid-template-columns:1fr}
+    .unitrow{grid-template-columns:1fr 120px 42px}
+    td.units,.units-h{display:none}
+    .hide-sm{display:none}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="logo"><div class="mark">W</div><div>[W] W220<small>Warpath · Server 220</small></div></div>
+    <nav>
+      <a href="#/" data-nav="roster">Roster</a>
+      <a href="#/stats" data-nav="stats">Stats</a>
+      <a href="#/me" data-nav="me" id="nav-me">My profile</a>
+      <a href="#/join" data-nav="join" class="cta">Join</a>
+    </nav>
+  </div>
+</header>
+<main id="app"><p class="note">Loading…</p></main>
+
+<script>
+/* =========================================================
+   CONFIG — paste your Supabase values here (see README)
+   ========================================================= */
+const SUPABASE_URL = "PASTE_YOUR_SUPABASE_URL_HERE";
+const SUPABASE_ANON_KEY = "PASTE_YOUR_SUPABASE_ANON_KEY_HERE";
+
+/* ========================================================= */
+const app = document.getElementById("app");
+const fmt = n => (n === null || n === undefined || n === "") ? "—" : Number(n).toLocaleString("en-US");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const parsePower = v => { const d = String(v ?? "").replace(/[^\d]/g, ""); return d === "" ? null : Number(d); };
+const store = {
+  get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
+  set(k,v){ try { localStorage.setItem(k,v); } catch(e){} },
+  del(k){ try { localStorage.removeItem(k); } catch(e){} }
+};
+
+let sb = null;
+const configured = !SUPABASE_URL.startsWith("PASTE");
+if (configured) sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+let unitTypes = [];   // [{id,name,sort_order}]
+let players = [];     // [{id,name,game_id,total_power,units:[{unit_type_id,power}]}]
+let maxPlayers = 180;
+let charts = [];
+
+async function loadAll(){
+  const [u, p, pu, s] = await Promise.all([
+    sb.from("unit_types").select("*").order("sort_order").order("name"),
+    sb.from("players").select("id,name,game_id,total_power,updated_at"),
+    sb.from("player_units").select("player_id,unit_type_id,power,position").order("position"),
+    sb.from("settings").select("*")
+  ]);
+  const err = u.error || p.error || pu.error || s.error;
+  if (err) throw err;
+  unitTypes = u.data;
+  const byId = {};
+  players = p.data.map(x => (byId[x.id] = {...x, units: []}));
+  pu.data.forEach(r => byId[r.player_id] && byId[r.player_id].units.push(r));
+  const mp = s.data.find(r => r.key === "max_players");
+  if (mp) maxPlayers = Number(mp.value) || 180;
+}
+const unitName = id => (unitTypes.find(u => u.id === id) || {}).name || "?";
+
+/* ---------------- ROUTER ---------------- */
+async function route(){
+  charts.forEach(c => c.destroy()); charts = [];
+  const h = location.hash.replace(/^#/, "") || "/";
+  const parts = h.split("/").filter(Boolean);
+  const view = parts[0] || "roster";
+  document.querySelectorAll("nav a").forEach(a => a.classList.toggle("active",
+    a.dataset.nav === view || (view === "edit" && a.dataset.nav === "me")));
+  if (!configured) return renderSetup();
+  try { await loadAll(); }
+  catch(e){ app.innerHTML = `<div class="msg err">Could not load data: ${esc(e.message)}</div>`; return; }
+  if (view === "stats") return renderStats();
+  if (view === "join") return renderForm(null);
+  if (view === "edit") return renderEdit(parts[1]);
+  if (view === "me") return renderMe();
+  return renderRoster();
+}
+window.addEventListener("hashchange", route);
+
+/* ---------------- ROSTER ---------------- */
+let sortKey = "total", sortDir = -1, filterUnit = "", search = "";
+function renderRoster(){
+  app.innerHTML = `
+    <h1>Roster</h1>
+    <p class="sub">${players.length} / ${maxPlayers} players · ${Math.max(0, maxPlayers - players.length)} spots left</p>
+    <div class="tools">
+      <input id="q" placeholder="Search a player…" value="${esc(search)}">
+      <select id="unit"><option value="">All unit types</option>
+        ${unitTypes.map(u => `<option value="${u.id}" ${String(u.id) === filterUnit ? "selected" : ""}>${esc(u.name)}</option>`).join("")}
+      </select>
+      <select id="sort">
+        <option value="total">Sort: total power</option>
+        <option value="unit">Sort: unit power</option>
+        <option value="name">Sort: name</option>
+        <option value="count">Sort: number of units</option>
+      </select>
+    </div>
+    <div class="panel" style="padding:6px 8px;overflow-x:auto"><table>
+      <thead><tr>
+        <th class="hide-sm">#</th>
+        <th data-k="name">Player</th>
+        <th class="units-h" data-k="count">Units</th>
+        <th class="num" data-k="unit" id="unit-th">Unit power</th>
+        <th class="num" data-k="total">Total power</th>
+      </tr></thead>
+      <tbody id="tb"></tbody>
+    </table></div>`;
+  const q = app.querySelector("#q"), us = app.querySelector("#unit"), ss = app.querySelector("#sort");
+  ss.value = sortKey;
+  q.oninput = () => { search = q.value; drawRows(); };
+  us.onchange = () => { filterUnit = us.value; if (filterUnit && sortKey === "total") { sortKey = "unit"; sortDir = -1; ss.value = "unit"; } drawRows(); };
+  ss.onchange = () => { sortKey = ss.value; sortDir = sortKey === "name" ? 1 : -1; drawRows(); };
+  app.querySelectorAll("th[data-k]").forEach(th => th.onclick = () => {
+    const k = th.dataset.k;
+    if (sortKey === k) sortDir *= -1; else { sortKey = k; sortDir = k === "name" ? 1 : -1; }
+    ss.value = sortKey; drawRows();
+  });
+  drawRows();
+}
+function unitPowerOf(p){
+  // with a filter: power of that unit type; without: best unit power
+  const list = filterUnit ? p.units.filter(u => String(u.unit_type_id) === filterUnit) : p.units;
+  const vals = list.map(u => u.power).filter(v => v !== null && v !== undefined);
+  return vals.length ? Math.max(...vals) : null;
+}
+function drawRows(){
+  const s = search.trim().toLowerCase();
+  let rows = players.filter(p =>
+    (!s || p.name.toLowerCase().includes(s) || (p.game_id || "").toLowerCase().includes(s)) &&
+    (!filterUnit || p.units.some(u => String(u.unit_type_id) === filterUnit)));
+  const val = p => sortKey === "name" ? p.name.toLowerCase()
+                 : sortKey === "count" ? p.units.length
+                 : sortKey === "unit" ? unitPowerOf(p)
+                 : p.total_power;
+  rows.sort((a, b) => {
+    const va = val(a), vb = val(b);
+    if (va === null || va === undefined) return 1;
+    if (vb === null || vb === undefined) return -1;
+    return (va > vb ? 1 : va < vb ? -1 : 0) * sortDir;
+  });
+  document.getElementById("unit-th").textContent = filterUnit ? unitName(Number(filterUnit)) + " power" : "Best unit";
+  app.querySelectorAll("th[data-k]").forEach(th => {
+    const on = th.dataset.k === sortKey;
+    th.classList.toggle("sorted", on);
+    th.querySelector(".arrow")?.remove();
+    if (on) th.insertAdjacentHTML("beforeend", `<span class="arrow">${sortDir > 0 ? "▲" : "▼"}</span>`);
+  });
+  const tb = document.getElementById("tb");
+  if (!rows.length) { tb.innerHTML = `<tr><td colspan="5" class="empty">${players.length ? "No player matches." : "No players yet — be the first to join!"}</td></tr>`; return; }
+  tb.innerHTML = rows.map((p, i) => `
+    <tr class="${i === 0 ? "top1" : ""}">
+      <td class="rank hide-sm">${i + 1}</td>
+      <td class="name">${esc(p.name)}${p.game_id ? `<div class="note">ID ${esc(p.game_id)}</div>` : ""}</td>
+      <td class="units"><div class="chips">${p.units.map(u =>
+        `<span class="chip ${String(u.unit_type_id) === filterUnit ? "hl" : ""}">${esc(unitName(u.unit_type_id))}${u.power != null ? `<em>${fmt(u.power)}</em>` : ""}</span>`).join("")}</div></td>
+      <td class="num">${fmt(unitPowerOf(p))}</td>
+      <td class="num">${fmt(p.total_power)}</td>
+    </tr>`).join("");
+}
+
+/* ---------------- STATS ---------------- */
+const PALETTE = ["#1f9e9a","#101415","#7fcfcb","#4a5759","#b7e3e0","#0f5f5c","#9aa6a8","#2fc2bc","#d5dcdc","#3c8f8b","#6b7678","#c9ecea","#1b3a3a","#5fb3af","#e8eded"];
+function renderStats(){
+  const total = players.reduce((s, p) => s + (Number(p.total_power) || 0), 0);
+  const withPow = players.filter(p => p.total_power != null);
+  const avg = withPow.length ? Math.round(total / withPow.length) : null;
+  const stats = unitTypes.map(u => {
+    const ps = players.filter(p => p.units.some(x => x.unit_type_id === u.id));
+    const pw = players.flatMap(p => p.units.filter(x => x.unit_type_id === u.id && x.power != null).map(x => Number(x.power)));
+    return { name: u.name, players: ps.length, power: pw.reduce((a, b) => a + b, 0), best: pw.length ? Math.max(...pw) : null };
+  }).filter(s => s.players > 0).sort((a, b) => b.players - a.players);
+  app.innerHTML = `
+    <h1>Stats</h1><p class="sub">Unit types played across the roster</p>
+    <div class="kpis">
+      <div class="kpi"><small>Players</small><b>${players.length} / ${maxPlayers}</b></div>
+      <div class="kpi"><small>Spots left</small><b>${Math.max(0, maxPlayers - players.length)}</b></div>
+      <div class="kpi"><small>Total power</small><b>${fmt(total)}</b></div>
+      <div class="kpi"><small>Average power</small><b>${fmt(avg)}</b></div>
+    </div>
+    ${stats.length ? `
+    <div class="grid2">
+      <div class="panel"><h2>Players per unit type</h2><div class="chartbox"><canvas id="c1"></canvas></div></div>
+      <div class="panel"><h2>Unit power per type</h2><div class="chartbox"><canvas id="c2"></canvas></div></div>
+    </div>
+    <div class="panel" style="margin-top:16px;overflow-x:auto"><table>
+      <thead><tr><th>Unit type</th><th class="num">Players</th><th class="num">% of roster</th><th class="num">Total unit power</th><th class="num">Best</th></tr></thead>
+      <tbody>${stats.map(s => `<tr><td class="name">${esc(s.name)}</td><td class="num">${s.players}</td>
+        <td class="num">${players.length ? Math.round(s.players / players.length * 100) : 0}%</td>
+        <td class="num">${fmt(s.power || null)}</td><td class="num">${fmt(s.best)}</td></tr>`).join("")}</tbody>
+    </table></div>` : `<div class="panel empty">No data yet.</div>`}`;
+  if (!stats.length || !window.Chart) return;
+  Chart.defaults.color = "#33403f"; Chart.defaults.font.family = "Inter";
+  const pie = (id, data) => charts.push(new Chart(document.getElementById(id), {
+    type: "doughnut",
+    data: { labels: stats.map(s => s.name), datasets: [{ data, backgroundColor: stats.map((_, i) => PALETTE[i % PALETTE.length]), borderColor: "#ffffff", borderWidth: 2 }] },
+    options: { maintainAspectRatio: false, cutout: "55%",
+      plugins: { legend: { position: "right", labels: { boxWidth: 12, padding: 10 } },
+        tooltip: { callbacks: { label: c => { const t = c.dataset.data.reduce((a, b) => a + b, 0) || 1;
+          return ` ${c.label}: ${fmt(c.parsed)} (${Math.round(c.parsed / t * 100)}%)`; } } } } }
+  }));
+  pie("c1", stats.map(s => s.players));
+  pie("c2", stats.map(s => s.power));
+}
+
+/* ---------------- FORM (join / edit) ---------------- */
+function unitRowHTML(u){
+  return `<div class="unitrow">
+    <select class="u-type" required><option value="">Choose a unit type…</option>
+      ${unitTypes.map(t => `<option value="${t.id}" ${u && u.unit_type_id === t.id ? "selected" : ""}>${esc(t.name)}</option>`).join("")}
+    </select>
+    <input class="u-power" inputmode="numeric" placeholder="Power" value="${u && u.power != null ? fmt(u.power) : ""}">
+    <button type="button" class="btn x" title="Remove">×</button>
+  </div>`;
+}
+function renderForm(profile, token){
+  const editing = !!profile;
+  app.innerHTML = `
+    <h1>${editing ? "My profile" : "Join the roster"}</h1>
+    <p class="sub">${editing ? "Update your units and power whenever you want." : "No account needed. You'll get a personal link to edit your profile later."}</p>
+    <div id="msg"></div>
+    <form class="panel" id="f" autocomplete="off">
+      <div class="row">
+        <label>Player name<input id="name" maxlength="30" required value="${esc(profile?.name || "")}"></label>
+        <label>Total power<input id="total" inputmode="numeric" placeholder="e.g. 12,500,000" value="${profile?.total_power != null ? fmt(profile.total_power) : ""}"></label>
+      </div>
+      <div class="row">
+        <label>In-game ID <span style="text-transform:none">(optional)</span><input id="gid" maxlength="40" value="${esc(profile?.game_id || "")}"></label>
+        <div></div>
+      </div>
+      <label>Units</label>
+      <div id="units">${(profile?.units?.length ? profile.units : [null]).map(unitRowHTML).join("")}</div>
+      <button type="button" class="btn ghost" id="add">+ Add a unit</button>
+      <div class="actions">
+        ${editing ? `<button type="button" class="btn danger" id="del">Delete my profile</button>` : `<span></span>`}
+        <button class="btn gold" id="save">${editing ? "Save changes" : "Join"}</button>
+      </div>
+    </form>`;
+  const unitsEl = app.querySelector("#units");
+  const bindRows = () => unitsEl.querySelectorAll(".btn.x").forEach(b => b.onclick = () => {
+    if (unitsEl.children.length > 1) b.parentElement.remove(); else b.parentElement.querySelectorAll("select,input").forEach(i => i.value = "");
+  });
+  bindRows();
+  app.querySelector("#add").onclick = () => { unitsEl.insertAdjacentHTML("beforeend", unitRowHTML(null)); bindRows(); unitsEl.lastElementChild.querySelector("select").focus(); };
+  app.querySelectorAll("#total, .u-power").forEach(fmtOnBlur);
+  unitsEl.addEventListener("focusout", e => { if (e.target.classList.contains("u-power")) e.target.value = e.target.value ? fmt(parsePower(e.target.value)) : ""; });
+
+  const msg = (t, kind = "err") => { app.querySelector("#msg").innerHTML = `<div class="msg ${kind}">${esc(t)}</div>`; window.scrollTo({ top: 0, behavior: "smooth" }); };
+  app.querySelector("#f").onsubmit = async e => {
+    e.preventDefault();
+    const units = [...unitsEl.querySelectorAll(".unitrow")].map(r => ({
+      unit_type_id: Number(r.querySelector(".u-type").value) || null,
+      power: parsePower(r.querySelector(".u-power").value)
+    })).filter(u => u.unit_type_id);
+    if (!units.length) return msg("Add at least one unit.");
+    const args = { p_name: app.querySelector("#name").value.trim(), p_game_id: app.querySelector("#gid").value.trim(),
+                   p_total_power: parsePower(app.querySelector("#total").value), p_units: units };
+    const btn = app.querySelector("#save"); btn.disabled = true;
+    const res = editing ? await sb.rpc("update_player", { p_token: token, ...args }) : await sb.rpc("create_player", args);
+    btn.disabled = false;
+    if (res.error) return msg(res.error.message);
+    if (editing) return msg("Saved ✔", "ok");
+    store.set("warpath_token", res.data);
+    renderWelcome(res.data);
+  };
+  if (editing) app.querySelector("#del").onclick = async () => {
+    const b = app.querySelector("#del");
+    if (b.dataset.confirm !== "1") { b.dataset.confirm = "1"; b.textContent = "Click again to confirm"; return; }
+    const r = await sb.rpc("delete_my_profile", { p_token: token });
+    if (r.error) return msg(r.error.message);
+    store.del("warpath_token"); location.hash = "#/";
+  };
+}
+function fmtOnBlur(el){ el.addEventListener("blur", () => { el.value = el.value ? fmt(parsePower(el.value)) : ""; }); }
+function editLink(token){ return location.href.split("#")[0] + "#/edit/" + token; }
+function renderWelcome(token){
+  const link = editLink(token);
+  app.innerHTML = `
+    <h1>You're in!</h1>
+    <div class="panel">
+      <p><b>This is your personal edit link.</b> Save it (bookmark it or send it to yourself): it's the only way to edit your profile later.</p>
+      <div class="link-box"><input id="lk" readonly value="${esc(link)}"><button class="btn gold" id="cp">Copy</button></div>
+      <p class="note">Don't share it — anyone with this link can edit your profile.</p>
+      <div class="actions"><a class="btn ghost" href="#/" style="text-decoration:none">See the roster</a><a class="btn gold" href="#/edit/${esc(token)}" style="text-decoration:none">Edit my profile</a></div>
+    </div>`;
+  app.querySelector("#cp").onclick = async () => {
+    const i = app.querySelector("#lk"); i.select();
+    try { await navigator.clipboard.writeText(i.value); app.querySelector("#cp").textContent = "Copied ✔"; } catch(e) { document.execCommand && document.execCommand("copy"); }
+  };
+}
+async function renderEdit(token){
+  if (!token) return renderMe();
+  const { data, error } = await sb.rpc("get_my_profile", { p_token: token });
+  if (error || !data) {
+    app.innerHTML = `<div class="msg err">This edit link is not valid. Ask the admin for a new one.</div>`;
+    return;
+  }
+  store.set("warpath_token", token);
+  renderForm(data, token);
+}
+function renderMe(){
+  const t = store.get("warpath_token");
+  if (t) { location.replace("#/edit/" + t); return; }
+  app.innerHTML = `
+    <h1>My profile</h1><p class="sub">Open your personal edit link, or paste it here.</p>
+    <div class="panel">
+      <div class="link-box"><input id="pl" placeholder="Paste your edit link…"><button class="btn gold" id="go">Open</button></div>
+      <p class="note">Not on the roster yet? <a href="#/join">Join here</a>. Lost your link? Ask the admin.</p>
+    </div>`;
+  app.querySelector("#go").onclick = () => {
+    const m = app.querySelector("#pl").value.match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i);
+    if (m) location.hash = "#/edit/" + m[0];
+  };
+}
+
+/* ---------------- SETUP NOTICE ---------------- */
+function renderSetup(){
+  app.innerHTML = `<h1>Almost there</h1><div class="panel">
+    <p>Open <code>index.html</code> and paste your Supabase URL and anon key at the top (see README).</p></div>`;
+}
+
+route();
+</script>
+</body>
+</html>
