@@ -848,7 +848,7 @@ async function renderAdmin(tokenFromUrl){
     for (let i = 0; i < ids.length; i++) {
       st.textContent = t("adm_sync_run", { i: i + 1, n: ids.length });
       try {
-        const r = await fetch("https://yx.dmzgame.com/intl_warpath/pid_detail?pid=" + encodeURIComponent(ids[i]) + "&page=1&perPage=60").then(x => x.json());
+        const r = await fetch("/api/afuns?pid=" + encodeURIComponent(ids[i])).then(x => x.json());
         const rows = (r && r.Data || []).map(d => ({ game_id: String(d.pid), day: String(d.day).replace(/(\d{4})(\d{2})(\d{2})/, "$1-$2-$3"),
           nick: d.nick, alliance: d.gnick, power: d.power, kills: d.sumkill, deaths: d.die, score: d.score }));
         if (rows.length) { const s2 = await sb.rpc("admin_store_stats", { p_token: tok, p_rows: rows }); if (!s2.error) ok++; }
