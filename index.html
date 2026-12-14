@@ -151,7 +151,7 @@ const SUPABASE_ANON_KEY = "sb_publishable_hYMFA9kbn0HPd6CYlnkGUA_bCyyi-zn";
 const I18N = {
 en: { name:"English",
   units_rule:"<b>Only list your strongest units.</b> Low-power units don't last long in battle and mostly give the enemy free kills.",
-  nav_admin:"Admin", adm_title:"Admin", adm_super:"Super admin", adm_admin:"Admin",
+  nav_admin:"Admin", adm_title:"Admin", adm_super:"Super admin", adm_admin:"Admin", adm_paste:"Paste your admin link here:",
   adm_sub:"Remove players, recover their edit link, and appoint admins.", th_actions:"Actions",
   copy_link:"Edit link", new_link:"New link", make_admin:"Make admin", remove_admin:"Remove admin", admin_link:"Admin link", remove:"Remove",
   link_ready:"Edit link of {n} — send it to this player:", new_link_ready:"New edit link of {n} (the old one no longer works):",
@@ -179,7 +179,7 @@ en: { name:"English",
   err_name_len:"Name must be 2 to 30 characters.", err_name_taken:"This name is already taken.", err_full:"The roster is full.", err_link:"Invalid edit link.", err_too_many:"Too many units (max 30)." },
 fr: { name:"Français",
   units_rule:"<b>Indique seulement tes unités les plus fortes.</b> Les unités à faible puissance tiennent peu en combat et offrent surtout des kills gratuits à l'adversaire.",
-  nav_admin:"Admin", adm_title:"Admin", adm_super:"Super admin", adm_admin:"Admin",
+  nav_admin:"Admin", adm_title:"Admin", adm_super:"Super admin", adm_admin:"Admin", adm_paste:"Colle ton lien admin ici :",
   adm_sub:"Retire des joueurs, retrouve leur lien de modification et nomme des admins.", th_actions:"Actions",
   copy_link:"Lien profil", new_link:"Nouveau lien", make_admin:"Nommer admin", remove_admin:"Retirer admin", admin_link:"Lien admin", remove:"Retirer",
   link_ready:"Lien de modification de {n} — envoie-le à ce joueur :", new_link_ready:"Nouveau lien de {n} (l'ancien ne marche plus) :",
@@ -733,7 +733,19 @@ async function renderAdmin(tokenFromUrl){
   if (tokenFromUrl) { store.set("w220_admin", tokenFromUrl); applyStatic(); location.replace("#/admin"); return; }
   const tok = store.get("w220_admin");
   const who = tok ? (await sb.rpc("admin_whoami", { p_token: tok })).data : null;
-  if (!who) { store.del("w220_admin"); applyStatic(); app.innerHTML = `<div class="msg err">${t("adm_bad")}</div>`; return; }
+  if (!who) {
+    if (tok) store.del("w220_admin");
+    applyStatic();
+    app.innerHTML = `<h1>${t("adm_title")}</h1>
+      ${tok ? `<div class="msg err">${t("adm_bad")}</div>` : ""}
+      <div class="panel"><p class="sub" style="margin:0 0 4px">${t("adm_paste")}</p>
+        <div class="link-box"><input id="apl" placeholder="https://w220-roster.vercel.app/#/admin/…"><button class="btn gold" id="ago">${t("open")}</button></div></div>`;
+    app.querySelector("#ago").onclick = () => {
+      const m = app.querySelector("#apl").value.match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i);
+      if (m) { store.set("w220_admin", m[0]); applyStatic(); renderAdmin(); }
+    };
+    return;
+  }
   const isSuper = who.role === "super";
   const { data: list, error } = await sb.rpc("admin_list", { p_token: tok });
   if (error) { app.innerHTML = `<div class="msg err">${esc(trErr(error.message))}</div>`; return; }
