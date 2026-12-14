@@ -89,6 +89,7 @@
   .link-box{display:flex;gap:8px;margin:14px 0}
   .link-box input{flex:1;font-family:monospace;font-size:13px}
   .note{color:var(--muted);font-size:13px;font-weight:400}
+  .rule{background:var(--tealbg);border-left:3px solid var(--teal);border-radius:6px;padding:10px 12px;margin:0 0 10px;font-size:13.5px;color:#1d3b3a;line-height:1.45}
   .badge{display:inline-block;font-size:10.5px;font-weight:700;border-radius:4px;padding:1px 6px;margin-left:6px;background:var(--dark);color:#fff;vertical-align:1px}
   .badge.super{background:var(--teal)}
   .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
@@ -131,6 +132,7 @@ const SUPABASE_ANON_KEY = "sb_publishable_hYMFA9kbn0HPd6CYlnkGUA_bCyyi-zn";
 /* ========================================================= */
 const I18N = {
 en: { name:"English",
+  units_rule:"<b>Only add your best units.</b> No need to list weak, low-power ones: they get destroyed too quickly in battle and are just food for the enemy.",
   nav_admin:"Admin", adm_title:"Admin", adm_super:"Super admin", adm_admin:"Admin",
   adm_sub:"Remove players, recover their edit link, and appoint admins.", th_actions:"Actions",
   copy_link:"Edit link", new_link:"New link", make_admin:"Make admin", remove_admin:"Remove admin", admin_link:"Admin link", remove:"Remove",
@@ -158,6 +160,7 @@ en: { name:"English",
   me_note:"Not on the roster yet? <a href=\"#/join\">Join here</a>. Lost your link? Ask the admin.",
   err_name_len:"Name must be 2 to 30 characters.", err_name_taken:"This name is already taken.", err_full:"The roster is full.", err_link:"Invalid edit link.", err_too_many:"Too many units (max 30)." },
 fr: { name:"Français",
+  units_rule:"<b>Mets uniquement tes meilleures unités.</b> Inutile d'ajouter les unités trop faibles en puissance : elles se feraient détruire trop vite en combat, ce serait juste de la bouffe pour l'adversaire.",
   nav_admin:"Admin", adm_title:"Admin", adm_super:"Super admin", adm_admin:"Admin",
   adm_sub:"Retire des joueurs, retrouve leur lien de modification et nomme des admins.", th_actions:"Actions",
   copy_link:"Lien profil", new_link:"Nouveau lien", make_admin:"Nommer admin", remove_admin:"Retirer admin", admin_link:"Lien admin", remove:"Retirer",
@@ -185,6 +188,7 @@ fr: { name:"Français",
   me_note:"Pas encore inscrit ? <a href=\"#/join\">Rejoins ici</a>. Lien perdu ? Demande à l'admin.",
   err_name_len:"Le pseudo doit faire entre 2 et 30 caractères.", err_name_taken:"Ce pseudo est déjà pris.", err_full:"L'alliance est complète.", err_link:"Lien invalide.", err_too_many:"Trop d'unités (30 max)." },
 es: { name:"Español",
+  units_rule:"<b>Añade solo tus mejores unidades.</b> No hace falta poner las de poco poder: las destruyen demasiado rápido en combate y solo sirven de comida para el enemigo.",
   nav_roster:"Miembros", nav_stats:"Estadísticas", nav_me:"Mi perfil", nav_join:"Unirse", loading:"Cargando…", load_error:"No se pudieron cargar los datos:",
   roster_title:"Miembros", roster_sub:"{n} / {max} jugadores · {left} plazas libres", search_ph:"Buscar un jugador…", all_units:"Todos los tipos de unidad", all_factions:"Todas las facciones",
   sort_total:"Ordenar: poder total", sort_unit:"Ordenar: poder de unidad", sort_name:"Ordenar: nombre", sort_count:"Ordenar: número de unidades",
@@ -205,6 +209,7 @@ es: { name:"Español",
   me_note:"¿Aún no estás en la lista? <a href=\"#/join\">Únete aquí</a>. ¿Perdiste tu enlace? Pregunta al admin.",
   err_name_len:"El nombre debe tener entre 2 y 30 caracteres.", err_name_taken:"Este nombre ya está en uso.", err_full:"La alianza está completa.", err_link:"Enlace no válido.", err_too_many:"Demasiadas unidades (máx. 30)." },
 pl: { name:"Polski",
+  units_rule:"<b>Dodawaj tylko swoje najlepsze jednostki.</b> Nie ma sensu wpisywać słabych jednostek: w walce szybko giną i są tylko pożywką dla przeciwnika.",
   nav_roster:"Członkowie", nav_stats:"Statystyki", nav_me:"Mój profil", nav_join:"Dołącz", loading:"Ładowanie…", load_error:"Nie udało się wczytać danych:",
   roster_title:"Członkowie", roster_sub:"{n} / {max} graczy · wolnych miejsc: {left}", search_ph:"Szukaj gracza…", all_units:"Wszystkie typy jednostek", all_factions:"Wszystkie frakcje",
   sort_total:"Sortuj: moc całkowita", sort_unit:"Sortuj: moc jednostki", sort_name:"Sortuj: nazwa", sort_count:"Sortuj: liczba jednostek",
@@ -225,6 +230,7 @@ pl: { name:"Polski",
   me_note:"Nie ma Cię jeszcze na liście? <a href=\"#/join\">Dołącz tutaj</a>. Zgubiłeś link? Zapytaj admina.",
   err_name_len:"Nazwa musi mieć od 2 do 30 znaków.", err_name_taken:"Ta nazwa jest już zajęta.", err_full:"Sojusz jest pełny.", err_link:"Nieprawidłowy link.", err_too_many:"Za dużo jednostek (maks. 30)." },
 ru: { name:"Русский",
+  units_rule:"<b>Добавляй только свои лучшие отряды.</b> Слабые отряды с низкой мощью указывать не нужно: в бою их быстро уничтожат, они просто корм для врага.",
   nav_roster:"Участники", nav_stats:"Статистика", nav_me:"Мой профиль", nav_join:"Вступить", loading:"Загрузка…", load_error:"Не удалось загрузить данные:",
   roster_title:"Участники", roster_sub:"{n} / {max} игроков · свободно мест: {left}", search_ph:"Найти игрока…", all_units:"Все типы войск", all_factions:"Все фракции",
   sort_total:"Сортировка: общая мощь", sort_unit:"Сортировка: мощь отряда", sort_name:"Сортировка: имя", sort_count:"Сортировка: число отрядов",
@@ -245,6 +251,7 @@ ru: { name:"Русский",
   me_note:"Ещё не в списке? <a href=\"#/join\">Вступить</a>. Потерял ссылку? Напиши админу.",
   err_name_len:"Имя должно содержать от 2 до 30 символов.", err_name_taken:"Это имя уже занято.", err_full:"Альянс заполнен.", err_link:"Недействительная ссылка.", err_too_many:"Слишком много отрядов (макс. 30)." },
 de: { name:"Deutsch",
+  units_rule:"<b>Trage nur deine besten Einheiten ein.</b> Schwache Einheiten mit wenig Stärke brauchst du nicht: Sie werden im Kampf zu schnell zerstört und sind nur Futter für den Gegner.",
   nav_roster:"Mitglieder", nav_stats:"Statistiken", nav_me:"Mein Profil", nav_join:"Beitreten", loading:"Wird geladen…", load_error:"Daten konnten nicht geladen werden:",
   roster_title:"Mitglieder", roster_sub:"{n} / {max} Spieler · {left} Plätze frei", search_ph:"Spieler suchen…", all_units:"Alle Einheitentypen", all_factions:"Alle Fraktionen",
   sort_total:"Sortieren: Gesamtstärke", sort_unit:"Sortieren: Einheitenstärke", sort_name:"Sortieren: Name", sort_count:"Sortieren: Anzahl Einheiten",
@@ -265,6 +272,7 @@ de: { name:"Deutsch",
   me_note:"Noch nicht auf der Liste? <a href=\"#/join\">Hier beitreten</a>. Link verloren? Frag den Admin.",
   err_name_len:"Der Name muss 2 bis 30 Zeichen lang sein.", err_name_taken:"Dieser Name ist bereits vergeben.", err_full:"Die Allianz ist voll.", err_link:"Ungültiger Link.", err_too_many:"Zu viele Einheiten (max. 30)." },
 vi: { name:"Tiếng Việt",
+  units_rule:"<b>Chỉ thêm những đơn vị mạnh nhất của bạn.</b> Không cần thêm đơn vị lực chiến thấp: chúng bị tiêu diệt quá nhanh trong trận và chỉ là mồi cho đối thủ.",
   nav_roster:"Thành viên", nav_stats:"Thống kê", nav_me:"Hồ sơ của tôi", nav_join:"Tham gia", loading:"Đang tải…", load_error:"Không thể tải dữ liệu:",
   roster_title:"Thành viên", roster_sub:"{n} / {max} người chơi · còn {left} chỗ", search_ph:"Tìm người chơi…", all_units:"Tất cả loại quân", all_factions:"Tất cả phe",
   sort_total:"Sắp xếp: tổng lực chiến", sort_unit:"Sắp xếp: lực chiến đơn vị", sort_name:"Sắp xếp: tên", sort_count:"Sắp xếp: số đơn vị",
@@ -546,6 +554,7 @@ function renderForm(profile, token){
         <div></div>
       </div>
       <label>${t("f_units")}</label>
+      <div class="rule">${t("units_rule")}</div>
       <p class="note" style="margin:-2px 0 10px">${t("power_tip")}</p>
       <div id="units">${(profile?.units?.length ? profile.units : [null]).map(unitRowHTML).join("")}</div>
       <button type="button" class="btn ghost" id="add">${t("add_unit")}</button>
