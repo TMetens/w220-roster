@@ -212,6 +212,35 @@
   [dir=rtl] #side{inset:0 0 0 auto}
   [dir=rtl] main.wrap{margin-left:0;margin-right:236px}
   @media (max-width:860px){[dir=rtl] #side{inset:auto 0 0 0}[dir=rtl] main.wrap{margin-right:0}}
+
+  .show-sm{display:none}
+  .unitrow{padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:12px}
+  @media (max-width:860px){
+    input,select,textarea{font-size:16px}
+    #side{height:calc(64px + env(safe-area-inset-bottom));padding-bottom:calc(6px + env(safe-area-inset-bottom))}
+    main.wrap{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+    .hide-sm{display:none !important}
+    .show-sm{display:block}
+    .kpis{grid-template-columns:1fr 1fr;gap:10px}
+    .kpi{padding:14px}
+    .kpi b{font-size:19px}
+    .seg2{display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;max-width:100%}
+    .seg2::-webkit-scrollbar{display:none}
+    .seg2 button{white-space:nowrap;flex:none;padding:8px 10px;font-size:13px}
+    main.wrap h1{font-size:24px}
+    .chartbox{height:260px}
+    .tools label{flex:1 1 calc(50% - 6px)}
+    .tools input[type=date]{width:100%}
+    .actions .btn{flex:1}
+    .pcard .ph{padding:18px}
+    .pcard .pk div{padding:14px 16px}
+    .pcard .pk b{font-size:19px}
+    .pcard .pc{padding:14px 16px 4px}
+    .pcard .pf{padding:8px 16px 14px}
+    .panel h2{font-size:15px}
+    .menu .mlist{min-width:200px}
+    .link-box{flex-direction:column}
+  }
 </style>
 </head>
 <body>
@@ -821,10 +850,10 @@ function renderStats(){
       <div class="panel"><h2>${t("c_units_faction")}</h2><div class="chartbox"><canvas id="c3"></canvas></div></div>
     </div>
     <div class="panel" style="margin-top:16px;overflow-x:auto"><table>
-      <thead><tr><th>${t("th_unit_type")}</th><th class="num">${t("th_players")}</th><th class="num">${t("th_pct")}</th><th class="num">${t("th_total_unit")}</th><th class="num">${t("th_best")}</th></tr></thead>
+      <thead><tr><th>${t("th_unit_type")}</th><th class="num">${t("th_players")}</th><th class="num hide-sm">${t("th_pct")}</th><th class="num hide-sm">${t("th_total_unit")}</th><th class="num">${t("th_best")}</th></tr></thead>
       <tbody>${stats.map(s => `<tr><td class="name">${esc(s.name)}</td><td class="num">${s.players}</td>
-        <td class="num">${players.length ? Math.round(s.players / players.length * 100) : 0}%</td>
-        <td class="num">${fmt(s.power || null)}</td><td class="num">${fmt(s.best)}</td></tr>`).join("")}</tbody>
+        <td class="num hide-sm">${players.length ? Math.round(s.players / players.length * 100) : 0}%</td>
+        <td class="num hide-sm">${fmt(s.power || null)}</td><td class="num">${fmt(s.best)}</td></tr>`).join("")}</tbody>
     </table></div>` : `<div class="panel empty">${t("no_data")}</div>`}`;
   if (!stats.length || !window.Chart) return;
   Chart.defaults.color = "#33403f"; Chart.defaults.font.family = "Inter";
@@ -1087,11 +1116,11 @@ async function renderAdmin(tokenFromUrl){
   app.innerHTML = `${head}
     <div id="amsg"></div>
     <div class="panel" style="padding:8px 12px;overflow-x:visible"><table>
-      <thead><tr><th>${t("th_player")}</th><th class="num">${t("th_kills")}</th><th class="num">${t("th_total")}</th><th></th></tr></thead>
+      <thead><tr><th>${t("th_player")}</th><th class="num">${t("th_kills")}</th><th class="num hide-sm">${t("th_total")}</th><th></th></tr></thead>
       <tbody>${list.length ? list.map(p => `<tr data-id="${esc(p.id)}">
         <td class="name"><a href="#/player/${esc(p.id)}">${esc(p.name)}</a>${p.admin_role ? `<span class="badge ${p.admin_role === "super" ? "super" : ""}">${t(p.admin_role === "super" ? "adm_super" : "adm_admin")}</span>` : ""}${p.blacklisted ? `<span class="badge red">${t("bl_flag")}</span>` : ""}</td>
         <td class="num">${fmt(pBy[p.id] && pBy[p.id].latest ? pBy[p.id].latest.kills : null)}</td>
-        <td class="num">${fmt(p.total_power)}</td>
+        <td class="num hide-sm">${fmt(p.total_power)}</td>
         <td style="width:50px;text-align:right"><details class="menu"><summary>⋯</summary><div class="mlist">
           <button data-a="edit">${t("adm_edit")}</button>
           <button data-a="link">${t("copy_link")}</button>
@@ -1140,10 +1169,10 @@ function renderKillsTool(el){
     const rows = (data || []).filter(r => byGid[r.game_id]).sort((a, b) => b.delta - a.delta);
     const tot = rows.reduce((a, r) => a + Number(r.delta), 0);
     box.innerHTML = rows.length ? `<div class="kpis" style="grid-template-columns:repeat(auto-fit,minmax(160px,220px))"><div class="kpi"><small>${t("kb_gain")}</small><b>+${fmt(tot)}</b></div></div>
-      <table><thead><tr><th>#</th><th>${t("th_player")}</th><th class="num">${t("kb_from")}</th><th class="num">${t("kb_to")}</th><th class="num">${t("kb_gain")}</th></tr></thead><tbody>${rows.map((r, i) => `<tr class="${i === 0 ? "top1" : ""}">
+      <table><thead><tr><th>#</th><th>${t("th_player")}</th><th class="num hide-sm">${t("kb_from")}</th><th class="num hide-sm">${t("kb_to")}</th><th class="num">${t("kb_gain")}</th></tr></thead><tbody>${rows.map((r, i) => `<tr class="${i === 0 ? "top1" : ""}">
       <td class="rank">${i + 1}</td><td class="name">${esc(byGid[r.game_id].name)}</td>
-      <td class="num">${fmt(r.kills_from)}<div class="note">${fmtDate(r.day_from)} · ${t(r.src_from === "self" ? "src_self" : "src_afuns")}</div></td>
-      <td class="num">${fmt(r.kills_to)}<div class="note">${fmtDate(r.day_to)} · ${t(r.src_to === "self" ? "src_self" : "src_afuns")}</div></td>
+      <td class="num hide-sm">${fmt(r.kills_from)}<div class="note">${fmtDate(r.day_from)} · ${t(r.src_from === "self" ? "src_self" : "src_afuns")}</div></td>
+      <td class="num hide-sm">${fmt(r.kills_to)}<div class="note">${fmtDate(r.day_to)} · ${t(r.src_to === "self" ? "src_self" : "src_afuns")}</div></td>
       <td class="num"><b>+${fmt(r.delta)}</b></td></tr>`).join("")}</tbody></table>` : `<p class="empty">${t("kb_none")}</p>`;
   };
   f.onchange = run; tt.onchange = run; run();
@@ -1154,7 +1183,7 @@ async function renderBlacklist(tok, isSuper, head, bindTabs, notice){
   if (error) { app.innerHTML = `<div class="msg err">${esc(trErr(error.message))}</div>`; return; }
   const d = x => new Date(x).toLocaleDateString(LOCALES[LANG] || "en-US");
   app.innerHTML = `${head}
-    <p class="sub">${t("bl_sub")}</p>
+
     <div id="bmsg">${notice ? `<div class="msg ${notice[1]}">${esc(notice[0])}</div>` : ""}</div>
     <form class="panel" id="bf" autocomplete="off" style="margin-bottom:16px">
       <div class="row">
@@ -1165,10 +1194,10 @@ async function renderBlacklist(tok, isSuper, head, bindTabs, notice){
       <div class="actions" style="justify-content:flex-end"><button class="btn gold">${t("bl_add")}</button></div>
     </form>
     <div class="panel" style="padding:6px 8px;overflow-x:auto"><table>
-      <thead><tr><th>${t("bl_name")}</th><th>${t("f_gid")}</th><th>${t("bl_reason")}</th><th>${t("bl_by")}</th><th>${t("bl_date")}</th><th></th></tr></thead>
+      <thead><tr><th>${t("bl_name")}</th><th class="hide-sm">${t("f_gid")}</th><th>${t("bl_reason")}</th><th class="hide-sm">${t("bl_by")}</th><th class="hide-sm">${t("bl_date")}</th><th></th></tr></thead>
       <tbody>${list.length ? list.map(b => `<tr data-id="${b.id}">
-        <td class="name">${esc(b.name)}</td><td>${esc(b.game_id || "—")}</td><td>${esc(b.reason || "—")}</td>
-        <td class="note">${esc(b.added_by || "—")}</td><td class="note">${d(b.created_at)}</td>
+        <td class="name">${esc(b.name)}${b.game_id ? `<div class="note show-sm">ID ${esc(b.game_id)}</div>` : ""}</td><td class="hide-sm">${esc(b.game_id || "—")}</td><td>${esc(b.reason || "—")}</td>
+        <td class="note hide-sm">${esc(b.added_by || "—")}</td><td class="note hide-sm">${d(b.created_at)}</td>
         <td>${isSuper || b.mine ? `<div class="acts"><button class="btn sm danger" data-b="rm">${t("remove")}</button></div>` : ""}</td></tr>`).join("")
         : `<tr><td colspan="6" class="empty">${t("bl_empty")}</td></tr>`}</tbody>
     </table></div>`;
