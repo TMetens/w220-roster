@@ -700,6 +700,8 @@ function renderWelcome(token){
   };
 }
 async function renderEdit(token){
+  const um = decodeURIComponent(token || "").match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i);
+  token = um ? um[0] : null;
   if (!token) return renderMe();
   const { data, error } = await sb.rpc("get_my_profile", { p_token: token });
   if (error || !data) {
@@ -726,6 +728,8 @@ function renderMe(){
 
 /* ---------------- ADMIN ---------------- */
 async function renderAdmin(tokenFromUrl){
+  const UUID = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i;
+  if (tokenFromUrl && UUID.test(decodeURIComponent(tokenFromUrl))) tokenFromUrl = decodeURIComponent(tokenFromUrl).match(UUID)[0];
   if (tokenFromUrl) { store.set("w220_admin", tokenFromUrl); applyStatic(); location.replace("#/admin"); return; }
   const tok = store.get("w220_admin");
   const who = tok ? (await sb.rpc("admin_whoami", { p_token: tok })).data : null;
