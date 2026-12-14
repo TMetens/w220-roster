@@ -239,6 +239,7 @@ const SUPABASE_ANON_KEY = "sb_publishable_hYMFA9kbn0HPd6CYlnkGUA_bCyyi-zn";
 /* ========================================================= */
 const I18N = {
 en: { name:"English",
+  upd_by:"updated {d} by {n}",
   upd_on:"updated {d}",
   gs_prog:"Progress · 30 days", gs_week:"This week", gs_units:"Units",
   f_kills:"Total kills (today)", f_kills_hint:"Your current total kills from your in-game profile. Keeps your stats fresh between syncs (afuns.cc is ~6 days late).", err_kills_low:"Your kills can't be lower than your last recorded total.", src_self:"entered", src_afuns:"afuns.cc",
@@ -274,6 +275,7 @@ en: { name:"English",
   me_note:"Not on the roster yet? <a href=\"#/join\">Join here</a>. Lost your link? Ask the admin.",
   err_name_len:"Name must be 2 to 30 characters.", err_name_taken:"This name is already taken.", err_full:"The roster is full.", err_link:"Invalid edit link.", err_too_many:"Too many units (max 30)." },
 fr: { name:"Français",
+  upd_by:"mis à jour le {d} par {n}",
   upd_on:"mis à jour le {d}",
   gs_prog:"Progression · 30 jours", gs_week:"Cette semaine", gs_units:"Unités",
   f_kills:"Kills totaux (aujourd'hui)", f_kills_hint:"Ton total de kills actuel, visible sur ton profil en jeu. Garde tes stats à jour entre deux synchros (afuns.cc a environ 6 jours de retard).", err_kills_low:"Tes kills ne peuvent pas être inférieurs à ton dernier total enregistré.", src_self:"déclaré", src_afuns:"afuns.cc",
@@ -309,6 +311,7 @@ fr: { name:"Français",
   me_note:"Pas encore inscrit ? <a href=\"#/join\">Rejoins ici</a>. Lien perdu ? Demande à l'admin.",
   err_name_len:"Le pseudo doit faire entre 2 et 30 caractères.", err_name_taken:"Ce pseudo est déjà pris.", err_full:"L'alliance est complète.", err_link:"Lien invalide.", err_too_many:"Trop d'unités (30 max)." },
 es: { name:"Español",
+  upd_by:"actualizado el {d} por {n}",
   upd_on:"actualizado el {d}",
   gs_prog:"Progreso · 30 días", gs_week:"Esta semana", gs_units:"Unidades",
   f_kills:"Kills totales (hoy)", f_kills_hint:"Tus kills totales actuales, de tu perfil en el juego. Mantiene tus estadísticas al día entre sincronizaciones (afuns.cc va ~6 días de retraso).", err_kills_low:"Tus kills no pueden ser menores que tu último total registrado.", src_self:"declarado", src_afuns:"afuns.cc",
@@ -337,6 +340,7 @@ es: { name:"Español",
   me_note:"¿Aún no estás en la lista? <a href=\"#/join\">Únete aquí</a>. ¿Perdiste tu enlace? Pregunta al admin.",
   err_name_len:"El nombre debe tener entre 2 y 30 caracteres.", err_name_taken:"Este nombre ya está en uso.", err_full:"La alianza está completa.", err_link:"Enlace no válido.", err_too_many:"Demasiadas unidades (máx. 30)." },
 pl: { name:"Polski",
+  upd_by:"aktualizacja {d} · {n}",
   upd_on:"aktualizacja {d}",
   gs_prog:"Postęp · 30 dni", gs_week:"W tym tygodniu", gs_units:"Jednostki",
   f_kills:"Łączne killi (dziś)", f_kills_hint:"Twoja obecna liczba killi z profilu w grze. Utrzymuje statystyki aktualne między synchronizacjami (afuns.cc ma ok. 6 dni opóźnienia).", err_kills_low:"Liczba killi nie może być niższa niż ostatnio zapisana.", src_self:"podane", src_afuns:"afuns.cc",
@@ -365,6 +369,7 @@ pl: { name:"Polski",
   me_note:"Nie ma Cię jeszcze na liście? <a href=\"#/join\">Dołącz tutaj</a>. Zgubiłeś link? Zapytaj admina.",
   err_name_len:"Nazwa musi mieć od 2 do 30 znaków.", err_name_taken:"Ta nazwa jest już zajęta.", err_full:"Sojusz jest pełny.", err_link:"Nieprawidłowy link.", err_too_many:"Za dużo jednostek (maks. 30)." },
 ru: { name:"Русский",
+  upd_by:"обновлено {d} · {n}",
   upd_on:"обновлено {d}",
   gs_prog:"Прогресс · 30 дней", gs_week:"За неделю", gs_units:"Отряды",
   f_kills:"Всего киллов (сегодня)", f_kills_hint:"Твоё текущее общее число киллов из профиля в игре. Поддерживает статистику актуальной между синхронизациями (afuns.cc отстаёт ~на 6 дней).", err_kills_low:"Число киллов не может быть меньше последнего сохранённого.", src_self:"указано", src_afuns:"afuns.cc",
@@ -393,6 +398,7 @@ ru: { name:"Русский",
   me_note:"Ещё не в списке? <a href=\"#/join\">Вступить</a>. Потерял ссылку? Напиши админу.",
   err_name_len:"Имя должно содержать от 2 до 30 символов.", err_name_taken:"Это имя уже занято.", err_full:"Альянс заполнен.", err_link:"Недействительная ссылка.", err_too_many:"Слишком много отрядов (макс. 30)." },
 de: { name:"Deutsch",
+  upd_by:"aktualisiert am {d} von {n}",
   upd_on:"aktualisiert am {d}",
   gs_prog:"Verlauf · 30 Tage", gs_week:"Diese Woche", gs_units:"Einheiten",
   f_kills:"Gesamte Kills (heute)", f_kills_hint:"Deine aktuellen Gesamt-Kills aus deinem Spielprofil. Hält deine Statistik zwischen den Synchronisierungen aktuell (afuns.cc ist ~6 Tage verzögert).", err_kills_low:"Deine Kills können nicht niedriger sein als dein letzter gespeicherter Wert.", src_self:"angegeben", src_afuns:"afuns.cc",
@@ -421,6 +427,7 @@ de: { name:"Deutsch",
   me_note:"Noch nicht auf der Liste? <a href=\"#/join\">Hier beitreten</a>. Link verloren? Frag den Admin.",
   err_name_len:"Der Name muss 2 bis 30 Zeichen lang sein.", err_name_taken:"Dieser Name ist bereits vergeben.", err_full:"Die Allianz ist voll.", err_link:"Ungültiger Link.", err_too_many:"Zu viele Einheiten (max. 30)." },
 tr: { name:"Türkçe",
+  upd_by:"{d} tarihinde {n} güncelledi",
   upd_on:"güncelleme {d}",
   gs_prog:"İlerleme · 30 gün", gs_week:"Bu hafta", gs_units:"Birlikler",
   f_kills:"Toplam kill (bugün)", f_kills_hint:"Oyun içi profilindeki güncel toplam kill sayın. Senkronizasyonlar arasında istatistiklerini güncel tutar (afuns.cc ~6 gün gecikmeli).", err_kills_low:"Kill sayın son kaydedilen toplamdan düşük olamaz.", src_self:"girildi", src_afuns:"afuns.cc",
@@ -449,6 +456,7 @@ tr: { name:"Türkçe",
   me_note:"Henüz listede değil misin? <a href=\"#/join\">Buradan katıl</a>. Bağlantını mı kaybettin? Yöneticiye sor.",
   err_name_len:"İsim 2 ile 30 karakter arasında olmalı.", err_name_taken:"Bu isim zaten alınmış.", err_full:"İttifak dolu.", err_link:"Geçersiz bağlantı.", err_too_many:"Çok fazla birlik (en fazla 30)." },
 ar: { name:"العربية",
+  upd_by:"تم التحديث {d} بواسطة {n}",
   upd_on:"تم التحديث {d}",
   gs_prog:"التقدّم · 30 يوماً", gs_week:"هذا الأسبوع", gs_units:"الوحدات",
   f_kills:"إجمالي القتلات (اليوم)", f_kills_hint:"إجمالي قتلاتك الحالي من ملفك داخل اللعبة. يحافظ على تحديث إحصائياتك بين المزامنات (afuns.cc متأخر بنحو 6 أيام).", err_kills_low:"لا يمكن أن تكون قتلاتك أقل من آخر إجمالي مسجّل.", src_self:"مُدخل", src_afuns:"afuns.cc",
@@ -477,6 +485,7 @@ ar: { name:"العربية",
   me_note:"لست في القائمة بعد؟ <a href=\"#/join\">انضم من هنا</a>. فقدت رابطك؟ اسأل المشرف.",
   err_name_len:"يجب أن يتكون الاسم من 2 إلى 30 حرفاً.", err_name_taken:"هذا الاسم مستخدم بالفعل.", err_full:"التحالف ممتلئ.", err_link:"رابط غير صالح.", err_too_many:"عدد كبير جداً من الوحدات (30 كحد أقصى)." },
 vi: { name:"Tiếng Việt",
+  upd_by:"cập nhật {d} bởi {n}",
   upd_on:"cập nhật {d}",
   gs_prog:"Tiến độ · 30 ngày", gs_week:"Tuần này", gs_units:"Đơn vị",
   f_kills:"Tổng kill (hôm nay)", f_kills_hint:"Tổng kill hiện tại trong hồ sơ game của bạn. Giúp chỉ số luôn mới giữa các lần đồng bộ (afuns.cc trễ khoảng 6 ngày).", err_kills_low:"Số kill không thể thấp hơn tổng đã ghi nhận lần trước.", src_self:"tự nhập", src_afuns:"afuns.cc",
@@ -568,7 +577,7 @@ let charts = [];
 async function loadAll(){
   const [u, p, pu, s, st, lc] = await Promise.all([
     sb.from("unit_types").select("*").order("sort_order").order("name"),
-    sb.from("players").select("id,name,game_id,total_power,updated_at"),
+    sb.from("players").select("id,name,game_id,total_power,updated_at,updated_by"),
     sb.from("player_units").select("player_id,unit_type_id,faction,power,position").order("position"),
     sb.from("settings").select("*"),
     sb.from("latest_stats").select("*"),
@@ -657,7 +666,7 @@ async function renderPlayer(id){
   if (!p) { location.hash = "#/"; return; }
   app.innerHTML = `<p style="margin:0 0 14px"><a href="#/" class="note">${t("back")}</a></p>
     <div id="gcard"></div>
-    <div class="panel ulist"><h2>${t("gs_units")}${p.updated_at ? ` <span class="note" style="font-weight:400">· ${t("upd_on", { d: fmtDate(p.updated_at.slice(0, 10)) })}</span>` : ""}</h2>
+    <div class="panel ulist"><h2>${t("gs_units")}${p.updated_at ? ` <span class="note" style="font-weight:400">· ${t("upd_by", { d: fmtDate(p.updated_at.slice(0, 10)), n: esc(p.updated_by || p.name) })}</span>` : ""}</h2>
       ${p.units.map(u => `<div class="urow"><span>${esc(unitName(u.unit_type_id))}${facTag(u.faction)}</span><b>${fmt(u.power)}</b></div>`).join("")}
       <div class="urow utot"><span>${t("th_total")} <span class="note">(${t("src_self")}${p.updated_at ? " · " + fmtDate(p.updated_at.slice(0, 10)) : ""})</span></span><b>${fmt(p.total_power)}</b></div>
     </div>`;
@@ -907,7 +916,7 @@ function renderForm(profile, token){
     const args = { p_name: app.querySelector("#name").value.trim(), p_game_id: app.querySelector("#gid").value.trim(),
                    p_total_power: parsePower(app.querySelector("#total").value), p_units: units };
     const btn = app.querySelector("#save"); btn.disabled = true;
-    const res = editing ? await sb.rpc("update_player", { p_token: token, ...args }) : await sb.rpc("create_player", args);
+    const res = editing ? await sb.rpc("update_player", { p_token: token, ...args, p_admin: store.get("w220_admin") || null }) : await sb.rpc("create_player", args);
     btn.disabled = false;
     if (res.error) return msg(trErr(res.error.message));
     const kv = String(app.querySelector("#kills").value || "").replace(/[^\d]/g, "");
