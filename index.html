@@ -67,8 +67,10 @@
   label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:6px}
   label input{width:100%;margin-top:6px}
   .pw{position:relative}
-  .pw input{width:100%}
-  .pw-hint{display:block;font-size:11.5px;color:var(--teal2);font-weight:600;min-height:15px;margin-top:3px;text-transform:none;letter-spacing:0}
+  .pw input{width:100%;padding-right:30px}
+  .pw-m{position:absolute;right:11px;top:11px;font-weight:700;color:var(--muted);pointer-events:none;font-size:14px}
+  label .pw-m{top:17px}
+  .pw-hint{display:block;font-size:12px;color:var(--teal2);font-weight:700;min-height:15px;margin-top:3px;text-transform:none;letter-spacing:0}
   .unitrow{display:grid;grid-template-columns:1fr 150px 170px 42px;gap:10px;margin-bottom:6px;align-items:start}
   .unitrow select:disabled{background:var(--panel2);color:var(--muted);opacity:1}
   .fac{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.5px;border-radius:4px;padding:1px 5px;margin-left:6px;color:#fff;vertical-align:1px}
@@ -149,9 +151,9 @@ en: { name:"English",
   c_players_type:"Players per unit type", c_power_type:"Unit power per type", c_units_faction:"Units per faction",
   th_unit_type:"Unit type", th_players:"Players", th_pct:"% of roster", th_total_unit:"Total unit power", th_best:"Best", no_data:"No data yet.",
   cat_Land:"Land", cat_Air:"Air", cat_Naval:"Naval",
-  unit_ph:"Choose a unit type…", faction_ph:"Faction…", power_ph:"e.g. 2.1M", power_tip:"Tip: you can type 6.5M (millions) or 650K (thousands).",
+  unit_ph:"Choose a unit type…", faction_ph:"Faction…", power_ph:"e.g. 6.7", power_tip:"Powers are in <b>millions</b>: type 29.6 for 29,600,000. Check the full number shown under each box.",
   me_title:"My profile", join_title:"Join the roster", edit_sub:"Update your units and power whenever you want.", join_sub:"No account needed. You'll get a personal link to edit your profile later.",
-  f_name:"Player name", f_total:"Total power", f_total_ph:"e.g. 6.5M or 6,500,000", f_gid:"In-game ID", optional:"(optional)", f_units:"Units",
+  f_name:"Player name", f_total:"Total power (in millions)", f_total_ph:"e.g. 29.6", f_gid:"In-game ID", optional:"(optional)", f_units:"Units",
   add_unit:"+ Add a unit", del_profile:"Delete my profile", save:"Save changes", join_btn:"Join",
   e_no_unit:"Add at least one unit.", e_faction:"Choose a faction for {u}.", saved:"Saved ✔", confirm_del:"Click again to confirm",
   welcome_title:"You're in!", welcome_link:"<b>This is your personal edit link.</b> Save it (bookmark it or send it to yourself): it's the only way to edit your profile later.",
@@ -177,9 +179,9 @@ fr: { name:"Français",
   c_players_type:"Joueurs par type d'unité", c_power_type:"Puissance par type d'unité", c_units_faction:"Unités par camp",
   th_unit_type:"Type d'unité", th_players:"Joueurs", th_pct:"% des joueurs", th_total_unit:"Puissance totale des unités", th_best:"Meilleure", no_data:"Pas encore de données.",
   cat_Land:"Terre", cat_Air:"Air", cat_Naval:"Mer",
-  unit_ph:"Choisis un type d'unité…", faction_ph:"Camp…", power_ph:"ex. 2,1M", power_tip:"Astuce : tu peux écrire 6,5M (millions) ou 650K (milliers).",
+  unit_ph:"Choisis un type d'unité…", faction_ph:"Camp…", power_ph:"ex. 6,7", power_tip:"Les puissances sont en <b>millions</b> : tape 29,6 pour 29 600 000. Vérifie le nombre complet affiché sous chaque case.",
   me_title:"Mon profil", join_title:"Rejoindre la liste", edit_sub:"Mets à jour tes unités et ta puissance quand tu veux.", join_sub:"Pas besoin de compte. Tu recevras un lien perso pour modifier ton profil plus tard.",
-  f_name:"Pseudo", f_total:"Puissance totale", f_total_ph:"ex. 6,5M ou 6 500 000", f_gid:"ID en jeu", optional:"(facultatif)", f_units:"Unités",
+  f_name:"Pseudo", f_total:"Puissance totale (en millions)", f_total_ph:"ex. 29,6", f_gid:"ID en jeu", optional:"(facultatif)", f_units:"Unités",
   add_unit:"+ Ajouter une unité", del_profile:"Supprimer mon profil", save:"Enregistrer", join_btn:"Rejoindre",
   e_no_unit:"Ajoute au moins une unité.", e_faction:"Choisis un camp pour {u}.", saved:"Enregistré ✔", confirm_del:"Clique encore pour confirmer",
   welcome_title:"Tu es inscrit !", welcome_link:"<b>Voici ton lien perso pour modifier ton profil.</b> Garde-le (en favori ou envoie-le-toi) : c'est le seul moyen de modifier ton profil plus tard.",
@@ -198,9 +200,9 @@ es: { name:"Español",
   c_players_type:"Jugadores por tipo de unidad", c_power_type:"Poder por tipo de unidad", c_units_faction:"Unidades por facción",
   th_unit_type:"Tipo de unidad", th_players:"Jugadores", th_pct:"% de jugadores", th_total_unit:"Poder total de unidades", th_best:"Mejor", no_data:"Aún no hay datos.",
   cat_Land:"Tierra", cat_Air:"Aire", cat_Naval:"Mar",
-  unit_ph:"Elige un tipo de unidad…", faction_ph:"Facción…", power_ph:"ej. 2,1M", power_tip:"Consejo: puedes escribir 6,5M (millones) o 650K (miles).",
+  unit_ph:"Elige un tipo de unidad…", faction_ph:"Facción…", power_ph:"ej. 6,7", power_tip:"El poder va en <b>millones</b>: escribe 29,6 para 29.600.000. Comprueba el número completo que aparece bajo cada casilla.",
   me_title:"Mi perfil", join_title:"Unirse a la lista", edit_sub:"Actualiza tus unidades y tu poder cuando quieras.", join_sub:"No necesitas cuenta. Recibirás un enlace personal para editar tu perfil más tarde.",
-  f_name:"Nombre de jugador", f_total:"Poder total", f_total_ph:"ej. 6,5M o 6.500.000", f_gid:"ID del juego", optional:"(opcional)", f_units:"Unidades",
+  f_name:"Nombre de jugador", f_total:"Poder total (en millones)", f_total_ph:"ej. 29,6", f_gid:"ID del juego", optional:"(opcional)", f_units:"Unidades",
   add_unit:"+ Añadir unidad", del_profile:"Eliminar mi perfil", save:"Guardar cambios", join_btn:"Unirse",
   e_no_unit:"Añade al menos una unidad.", e_faction:"Elige una facción para {u}.", saved:"Guardado ✔", confirm_del:"Haz clic otra vez para confirmar",
   welcome_title:"¡Ya estás dentro!", welcome_link:"<b>Este es tu enlace personal de edición.</b> Guárdalo (en marcadores o envíatelo): es la única forma de editar tu perfil más tarde.",
@@ -219,9 +221,9 @@ pl: { name:"Polski",
   c_players_type:"Gracze według typu jednostki", c_power_type:"Moc według typu jednostki", c_units_faction:"Jednostki według frakcji",
   th_unit_type:"Typ jednostki", th_players:"Gracze", th_pct:"% graczy", th_total_unit:"Łączna moc jednostek", th_best:"Najlepsza", no_data:"Brak danych.",
   cat_Land:"Ląd", cat_Air:"Powietrze", cat_Naval:"Morze",
-  unit_ph:"Wybierz typ jednostki…", faction_ph:"Frakcja…", power_ph:"np. 2,1M", power_tip:"Wskazówka: możesz wpisać 6,5M (miliony) lub 650K (tysiące).",
+  unit_ph:"Wybierz typ jednostki…", faction_ph:"Frakcja…", power_ph:"np. 6,7", power_tip:"Moc podawaj w <b>milionach</b>: wpisz 29,6 dla 29 600 000. Sprawdź pełną liczbę pod każdym polem.",
   me_title:"Mój profil", join_title:"Dołącz do listy", edit_sub:"Aktualizuj swoje jednostki i moc, kiedy chcesz.", join_sub:"Nie potrzebujesz konta. Dostaniesz osobisty link do późniejszej edycji profilu.",
-  f_name:"Nazwa gracza", f_total:"Moc całkowita", f_total_ph:"np. 6,5M lub 6 500 000", f_gid:"ID w grze", optional:"(opcjonalnie)", f_units:"Jednostki",
+  f_name:"Nazwa gracza", f_total:"Moc całkowita (w milionach)", f_total_ph:"np. 29,6", f_gid:"ID w grze", optional:"(opcjonalnie)", f_units:"Jednostki",
   add_unit:"+ Dodaj jednostkę", del_profile:"Usuń mój profil", save:"Zapisz zmiany", join_btn:"Dołącz",
   e_no_unit:"Dodaj co najmniej jedną jednostkę.", e_faction:"Wybierz frakcję dla: {u}.", saved:"Zapisano ✔", confirm_del:"Kliknij ponownie, aby potwierdzić",
   welcome_title:"Jesteś na liście!", welcome_link:"<b>To jest Twój osobisty link do edycji.</b> Zapisz go (w zakładkach lub wyślij sobie): to jedyny sposób, aby później edytować profil.",
@@ -240,9 +242,9 @@ ru: { name:"Русский",
   c_players_type:"Игроки по типу войск", c_power_type:"Мощь по типу войск", c_units_faction:"Отряды по фракциям",
   th_unit_type:"Тип войск", th_players:"Игроки", th_pct:"% игроков", th_total_unit:"Общая мощь отрядов", th_best:"Лучший", no_data:"Пока нет данных.",
   cat_Land:"Суша", cat_Air:"Воздух", cat_Naval:"Флот",
-  unit_ph:"Выбери тип войск…", faction_ph:"Фракция…", power_ph:"напр. 2.1M", power_tip:"Подсказка: можно писать 6.5M (миллионы) или 650K (тысячи).",
+  unit_ph:"Выбери тип войск…", faction_ph:"Фракция…", power_ph:"напр. 6.7", power_tip:"Мощь указывается в <b>миллионах</b>: пиши 29.6 для 29 600 000. Проверь полное число под каждым полем.",
   me_title:"Мой профиль", join_title:"Вступить в список", edit_sub:"Обновляй свои отряды и мощь в любое время.", join_sub:"Аккаунт не нужен. Ты получишь личную ссылку для редактирования профиля.",
-  f_name:"Имя игрока", f_total:"Общая мощь", f_total_ph:"напр. 6.5M или 6 500 000", f_gid:"ID в игре", optional:"(необязательно)", f_units:"Отряды",
+  f_name:"Имя игрока", f_total:"Общая мощь (в миллионах)", f_total_ph:"напр. 29.6", f_gid:"ID в игре", optional:"(необязательно)", f_units:"Отряды",
   add_unit:"+ Добавить отряд", del_profile:"Удалить мой профиль", save:"Сохранить", join_btn:"Вступить",
   e_no_unit:"Добавь хотя бы один отряд.", e_faction:"Выбери фракцию для {u}.", saved:"Сохранено ✔", confirm_del:"Нажми ещё раз для подтверждения",
   welcome_title:"Ты в списке!", welcome_link:"<b>Это твоя личная ссылка для редактирования.</b> Сохрани её (в закладки или отправь себе): только по ней можно потом изменить профиль.",
@@ -261,9 +263,9 @@ de: { name:"Deutsch",
   c_players_type:"Spieler pro Einheitentyp", c_power_type:"Stärke pro Einheitentyp", c_units_faction:"Einheiten pro Fraktion",
   th_unit_type:"Einheitentyp", th_players:"Spieler", th_pct:"% der Spieler", th_total_unit:"Gesamtstärke der Einheiten", th_best:"Beste", no_data:"Noch keine Daten.",
   cat_Land:"Land", cat_Air:"Luft", cat_Naval:"See",
-  unit_ph:"Einheitentyp wählen…", faction_ph:"Fraktion…", power_ph:"z. B. 2,1M", power_tip:"Tipp: Du kannst 6,5M (Millionen) oder 650K (Tausend) eingeben.",
+  unit_ph:"Einheitentyp wählen…", faction_ph:"Fraktion…", power_ph:"z. B. 6,7", power_tip:"Stärke in <b>Millionen</b> angeben: 29,6 für 29.600.000. Prüfe die vollständige Zahl unter jedem Feld.",
   me_title:"Mein Profil", join_title:"Der Liste beitreten", edit_sub:"Aktualisiere deine Einheiten und Stärke, wann du willst.", join_sub:"Kein Konto nötig. Du bekommst einen persönlichen Link, um dein Profil später zu bearbeiten.",
-  f_name:"Spielername", f_total:"Gesamtstärke", f_total_ph:"z. B. 6,5M oder 6.500.000", f_gid:"Spiel-ID", optional:"(optional)", f_units:"Einheiten",
+  f_name:"Spielername", f_total:"Gesamtstärke (in Millionen)", f_total_ph:"z. B. 29,6", f_gid:"Spiel-ID", optional:"(optional)", f_units:"Einheiten",
   add_unit:"+ Einheit hinzufügen", del_profile:"Mein Profil löschen", save:"Speichern", join_btn:"Beitreten",
   e_no_unit:"Füge mindestens eine Einheit hinzu.", e_faction:"Wähle eine Fraktion für {u}.", saved:"Gespeichert ✔", confirm_del:"Zum Bestätigen erneut klicken",
   welcome_title:"Du bist dabei!", welcome_link:"<b>Das ist dein persönlicher Bearbeitungslink.</b> Speichere ihn (als Lesezeichen oder schick ihn dir selbst): Nur damit kannst du dein Profil später bearbeiten.",
@@ -282,9 +284,9 @@ tr: { name:"Türkçe",
   c_players_type:"Birlik türüne göre oyuncular", c_power_type:"Birlik türüne göre güç", c_units_faction:"Fraksiyona göre birlikler",
   th_unit_type:"Birlik türü", th_players:"Oyuncular", th_pct:"Oyuncu %", th_total_unit:"Toplam birlik gücü", th_best:"En iyi", no_data:"Henüz veri yok.",
   cat_Land:"Kara", cat_Air:"Hava", cat_Naval:"Deniz",
-  unit_ph:"Birlik türü seç…", faction_ph:"Fraksiyon…", power_ph:"örn. 2.1M", power_tip:"İpucu: 6.5M (milyon) veya 650K (bin) yazabilirsin.",
+  unit_ph:"Birlik türü seç…", faction_ph:"Fraksiyon…", power_ph:"örn. 6.7", power_tip:"Güç <b>milyon</b> cinsinden: 29.600.000 için 29.6 yaz. Her kutunun altındaki tam sayıyı kontrol et.",
   me_title:"Profilim", join_title:"Listeye katıl", edit_sub:"Birliklerini ve gücünü istediğin zaman güncelle.", join_sub:"Hesap gerekmez. Profilini sonra düzenlemen için kişisel bir bağlantı alacaksın.",
-  f_name:"Oyuncu adı", f_total:"Toplam güç", f_total_ph:"örn. 6.5M veya 6.500.000", f_gid:"Oyun içi ID", optional:"(isteğe bağlı)", f_units:"Birlikler",
+  f_name:"Oyuncu adı", f_total:"Toplam güç (milyon olarak)", f_total_ph:"örn. 29.6", f_gid:"Oyun içi ID", optional:"(isteğe bağlı)", f_units:"Birlikler",
   add_unit:"+ Birlik ekle", del_profile:"Profilimi sil", save:"Kaydet", join_btn:"Katıl",
   e_no_unit:"En az bir birlik ekle.", e_faction:"{u} için bir fraksiyon seç.", saved:"Kaydedildi ✔", confirm_del:"Onaylamak için tekrar tıkla",
   welcome_title:"Listeye katıldın!", welcome_link:"<b>Bu senin kişisel düzenleme bağlantın.</b> Kaydet (yer imlerine ekle veya kendine gönder): profilini daha sonra düzenlemenin tek yolu bu.",
@@ -303,9 +305,9 @@ vi: { name:"Tiếng Việt",
   c_players_type:"Người chơi theo loại quân", c_power_type:"Lực chiến theo loại quân", c_units_faction:"Đơn vị theo phe",
   th_unit_type:"Loại quân", th_players:"Người chơi", th_pct:"% người chơi", th_total_unit:"Tổng lực chiến đơn vị", th_best:"Cao nhất", no_data:"Chưa có dữ liệu.",
   cat_Land:"Mặt đất", cat_Air:"Trên không", cat_Naval:"Hải quân",
-  unit_ph:"Chọn loại quân…", faction_ph:"Phe…", power_ph:"vd. 2.1M", power_tip:"Mẹo: bạn có thể nhập 6.5M (triệu) hoặc 650K (nghìn).",
+  unit_ph:"Chọn loại quân…", faction_ph:"Phe…", power_ph:"vd. 6.7", power_tip:"Lực chiến tính bằng <b>triệu</b>: nhập 29.6 cho 29.600.000. Kiểm tra số đầy đủ hiện dưới mỗi ô.",
   me_title:"Hồ sơ của tôi", join_title:"Tham gia danh sách", edit_sub:"Cập nhật đơn vị và lực chiến bất cứ lúc nào.", join_sub:"Không cần tài khoản. Bạn sẽ nhận một liên kết riêng để sửa hồ sơ sau này.",
-  f_name:"Tên người chơi", f_total:"Tổng lực chiến", f_total_ph:"vd. 6.5M hoặc 6.500.000", f_gid:"ID trong game", optional:"(không bắt buộc)", f_units:"Đơn vị",
+  f_name:"Tên người chơi", f_total:"Tổng lực chiến (triệu)", f_total_ph:"vd. 29.6", f_gid:"ID trong game", optional:"(không bắt buộc)", f_units:"Đơn vị",
   add_unit:"+ Thêm đơn vị", del_profile:"Xóa hồ sơ của tôi", save:"Lưu thay đổi", join_btn:"Tham gia",
   e_no_unit:"Hãy thêm ít nhất một đơn vị.", e_faction:"Hãy chọn phe cho {u}.", saved:"Đã lưu ✔", confirm_del:"Nhấn lần nữa để xác nhận",
   welcome_title:"Bạn đã tham gia!", welcome_link:"<b>Đây là liên kết riêng để sửa hồ sơ của bạn.</b> Hãy lưu lại (đánh dấu trang hoặc gửi cho chính mình): đây là cách duy nhất để sửa hồ sơ sau này.",
@@ -339,7 +341,7 @@ applyStatic();
 const app = document.getElementById("app");
 const fmt = n => (n === null || n === undefined || n === "") ? "—" : Number(n).toLocaleString(LOCALES[LANG] || "en-US");
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-// Accepts 6500000, 6,500,000, 6 500 000, 6.5M, 6,5m, 650K, 1.2B (also Cyrillic К/М)
+// Powers are typed in MILLIONS: "29.6" -> 29,600,000. Also accepts 650K, 1.2B, or a full number (>= 10,000).
 const parsePower = v => {
   let s = String(v ?? "").trim().toLowerCase().replace(/[\s\u00a0\u202f']/g, "");
   if (!s) return null;
@@ -348,9 +350,13 @@ const parsePower = v => {
     const mult = { k:1e3, "к":1e3, "тыс":1e3, m:1e6, "м":1e6, "млн":1e6, b:1e9, "млрд":1e9 }[m[2]];
     return Math.round(parseFloat(m[1].replace(",", ".")) * mult);
   }
-  const d = s.replace(/[^\d]/g, "");
-  return d === "" ? null : Number(d);
+  let x;
+  const dec = s.match(/^(\d+)[.,](\d+)$/);
+  if (dec && dec[2].length !== 3) x = parseFloat(dec[1] + "." + dec[2]);   // 29.6 / 29,6 / 6.71
+  else { const d = s.replace(/[^\d]/g, ""); if (d === "") return null; x = Number(d); }
+  return Math.round(x < 10000 ? x * 1e6 : x);
 };
+const toM = n => n == null ? "" : new Intl.NumberFormat(LOCALES[LANG] || "en-US", { maximumFractionDigits: 3, useGrouping: false }).format(n / 1e6);
 const compact = n => n == null ? "" : new Intl.NumberFormat(LOCALES[LANG] || "en-US", { notation: "compact", maximumFractionDigits: 2 }).format(n);
 const store = {
   get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
@@ -555,7 +561,7 @@ function unitRowHTML(u){
   return `<div class="unitrow">
     <select class="u-type" required><option value="">${t("unit_ph")}</option>${unitOptions(u && u.unit_type_id)}</select>
     <select class="u-fac" ${!ut || (ut.factions || []).length === 1 ? "disabled" : ""}>${factionOptions(u && u.unit_type_id, u && u.faction)}</select>
-    <div class="pw"><input class="u-power" inputmode="decimal" placeholder="${t("power_ph")}" value="${u && u.power != null ? fmt(u.power) : ""}"><small class="pw-hint">${u && u.power != null ? compact(u.power) : ""}</small></div>
+    <div class="pw"><input class="u-power" inputmode="decimal" placeholder="${t("power_ph")}" value="${u && u.power != null ? toM(u.power) : ""}"><span class="pw-m">M</span><small class="pw-hint">${u && u.power != null ? "= " + fmt(u.power) : ""}</small></div>
     <button type="button" class="btn x" title="Remove">×</button>
   </div>`;
 }
@@ -568,7 +574,7 @@ function renderForm(profile, token){
     <form class="panel" id="f" autocomplete="off">
       <div class="row">
         <label>${t("f_name")}<input id="name" maxlength="30" required value="${esc(profile?.name || "")}"></label>
-        <label>${t("f_total")}<div class="pw"><input id="total" inputmode="decimal" placeholder="${t("f_total_ph")}" value="${profile?.total_power != null ? fmt(profile.total_power) : ""}"><small class="pw-hint">${profile?.total_power != null ? compact(profile.total_power) : ""}</small></div></label>
+        <label>${t("f_total")}<div class="pw"><input id="total" inputmode="decimal" placeholder="${t("f_total_ph")}" value="${profile?.total_power != null ? toM(profile.total_power) : ""}"><span class="pw-m">M</span><small class="pw-hint">${profile?.total_power != null ? "= " + fmt(profile.total_power) : ""}</small></div></label>
       </div>
       <div class="row">
         <label>${t("f_gid")} <span style="text-transform:none">${t("optional")}</span><input id="gid" maxlength="40" value="${esc(profile?.game_id || "")}"></label>
@@ -595,13 +601,13 @@ function renderForm(profile, token){
   app.querySelector("#f").addEventListener("input", e => {
     if (!isPw(e.target)) return;
     const n = parsePower(e.target.value);
-    hintOf(e.target).textContent = n == null ? "" : "= " + fmt(n) + "  (" + compact(n) + ")";
+    hintOf(e.target).textContent = n == null ? "" : "= " + fmt(n);
   });
   app.querySelector("#f").addEventListener("focusout", e => {
     if (!isPw(e.target)) return;
     const n = parsePower(e.target.value);
-    e.target.value = n == null ? "" : fmt(n);
-    hintOf(e.target).textContent = n == null ? "" : compact(n);
+    e.target.value = n == null ? "" : toM(n);
+    hintOf(e.target).textContent = n == null ? "" : "= " + fmt(n);
   });
   unitsEl.addEventListener("change", e => {
     if (!e.target.classList.contains("u-type")) return;
