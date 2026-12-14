@@ -27,7 +27,9 @@
   nav a.active,nav a:hover{color:#fff;background:#1c2324}
   nav a.cta{background:var(--teal);color:#fff}
   nav a.cta:hover{background:var(--teal2)}
-  #lang{background:#1c2324;color:#fff;border:1px solid #2c3536;padding:7px 8px;font-size:13px;margin-left:6px}
+  .langbox{display:flex;align-items:center;gap:6px;margin:0 0 0 8px;background:#1c2324;border:1px solid #3a4647;border-radius:8px;padding:0 4px 0 10px;color:#fff;font-size:15px;text-transform:none;letter-spacing:0}
+  #lang{background:transparent;color:#fff;border:0;padding:8px 4px;font-size:13px;font-weight:600}
+  #lang option{color:#111}
   main{max-width:1100px;margin:0 auto;padding:28px 20px 60px}
   h1{font-weight:700;margin:0 0 4px;font-size:26px}
   .sub{color:var(--muted);margin:0 0 22px}
@@ -70,7 +72,7 @@
   .unitrow{display:grid;grid-template-columns:1fr 150px 170px 42px;gap:10px;margin-bottom:6px;align-items:start}
   .unitrow select:disabled{background:var(--panel2);color:var(--muted);opacity:1}
   .fac{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.5px;border-radius:4px;padding:1px 5px;margin-left:6px;color:#fff;vertical-align:1px}
-  .fac.Liberty{background:#2f6fb5}.fac.Vanguard{background:#4f7d3a}.fac.Martyrs{background:#b03a2e}
+  .fac.Liberty{background:#2f6fb5}.fac.Vanguard{background:#7a8587}.fac.Martyrs{background:#b03a2e}
   .btn{font:inherit;font-weight:600;border:0;border-radius:8px;padding:10px 18px;cursor:pointer;font-size:14px}
   .btn.gold{background:var(--teal);color:#fff}
   .btn.gold:hover{background:var(--teal2)}
@@ -105,7 +107,7 @@
       <a href="#/stats" data-nav="stats" data-i18n="nav_stats">Stats</a>
       <a href="#/me" data-nav="me" id="nav-me" data-i18n="nav_me">My profile</a>
       <a href="#/join" data-nav="join" class="cta" data-i18n="nav_join">Join</a>
-      <select id="lang" aria-label="Language"></select>
+      <label class="langbox" title="Language"><span aria-hidden="true">🌐</span><select id="lang" aria-label="Language"></select></label>
     </nav>
   </div>
 </header>
@@ -463,7 +465,7 @@ function renderStats(){
   }));
   pie("c1", stats.map(s => s.players));
   pie("c2", stats.map(s => s.power));
-  const FC = { Liberty: "#2f6fb5", Vanguard: "#4f7d3a", Martyrs: "#b03a2e" };
+  const FC = { Liberty: "#2f6fb5", Vanguard: "#9aa4a6", Martyrs: "#b03a2e" };
   pie("c3", facStats.map(x => x.n), facStats.map(x => x.name), facStats.map(x => FC[x.name] || "#999"));
 }
 
