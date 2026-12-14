@@ -222,6 +222,26 @@ ru: { name:"Русский",
   bad_link:"Ссылка недействительна. Попроси новую у админа.", me_sub:"Открой свою личную ссылку или вставь её сюда.", paste_ph:"Вставь ссылку…", open:"Открыть",
   me_note:"Ещё не в списке? <a href=\"#/join\">Вступить</a>. Потерял ссылку? Напиши админу.",
   err_name_len:"Имя должно содержать от 2 до 30 символов.", err_name_taken:"Это имя уже занято.", err_full:"Альянс заполнен.", err_link:"Недействительная ссылка.", err_too_many:"Слишком много отрядов (макс. 30)." },
+de: { name:"Deutsch",
+  nav_roster:"Mitglieder", nav_stats:"Statistiken", nav_me:"Mein Profil", nav_join:"Beitreten", loading:"Wird geladen…", load_error:"Daten konnten nicht geladen werden:",
+  roster_title:"Mitglieder", roster_sub:"{n} / {max} Spieler · {left} Plätze frei", search_ph:"Spieler suchen…", all_units:"Alle Einheitentypen", all_factions:"Alle Fraktionen",
+  sort_total:"Sortieren: Gesamtstärke", sort_unit:"Sortieren: Einheitenstärke", sort_name:"Sortieren: Name", sort_count:"Sortieren: Anzahl Einheiten",
+  th_player:"Spieler", th_units:"Einheiten", th_total:"Gesamtstärke", best_unit:"Beste Einheit", x_power:"Stärke {x}",
+  no_match:"Kein Spieler gefunden.", no_players:"Noch keine Spieler — sei der Erste!",
+  stats_title:"Statistiken", stats_sub:"Gespielte Einheitentypen in der Allianz", k_players:"Spieler", k_spots:"Freie Plätze", k_total:"Gesamtstärke", k_avg:"Durchschnittliche Stärke",
+  c_players_type:"Spieler pro Einheitentyp", c_power_type:"Stärke pro Einheitentyp", c_units_faction:"Einheiten pro Fraktion",
+  th_unit_type:"Einheitentyp", th_players:"Spieler", th_pct:"% der Spieler", th_total_unit:"Gesamtstärke der Einheiten", th_best:"Beste", no_data:"Noch keine Daten.",
+  cat_Land:"Land", cat_Air:"Luft", cat_Naval:"See",
+  unit_ph:"Einheitentyp wählen…", faction_ph:"Fraktion…", power_ph:"z. B. 2,1M", power_tip:"Tipp: Du kannst 6,5M (Millionen) oder 650K (Tausend) eingeben.",
+  me_title:"Mein Profil", join_title:"Der Liste beitreten", edit_sub:"Aktualisiere deine Einheiten und Stärke, wann du willst.", join_sub:"Kein Konto nötig. Du bekommst einen persönlichen Link, um dein Profil später zu bearbeiten.",
+  f_name:"Spielername", f_total:"Gesamtstärke", f_total_ph:"z. B. 6,5M oder 6.500.000", f_gid:"Spiel-ID", optional:"(optional)", f_units:"Einheiten",
+  add_unit:"+ Einheit hinzufügen", del_profile:"Mein Profil löschen", save:"Speichern", join_btn:"Beitreten",
+  e_no_unit:"Füge mindestens eine Einheit hinzu.", e_faction:"Wähle eine Fraktion für {u}.", saved:"Gespeichert ✔", confirm_del:"Zum Bestätigen erneut klicken",
+  welcome_title:"Du bist dabei!", welcome_link:"<b>Das ist dein persönlicher Bearbeitungslink.</b> Speichere ihn (als Lesezeichen oder schick ihn dir selbst): Nur damit kannst du dein Profil später bearbeiten.",
+  copy:"Kopieren", copied:"Kopiert ✔", dont_share:"Teile ihn nicht — jeder mit diesem Link kann dein Profil bearbeiten.", see_roster:"Zu den Mitgliedern", edit_profile:"Profil bearbeiten",
+  bad_link:"Dieser Link ist ungültig. Frag den Admin nach einem neuen.", me_sub:"Öffne deinen persönlichen Link oder füge ihn hier ein.", paste_ph:"Link einfügen…", open:"Öffnen",
+  me_note:"Noch nicht auf der Liste? <a href=\"#/join\">Hier beitreten</a>. Link verloren? Frag den Admin.",
+  err_name_len:"Der Name muss 2 bis 30 Zeichen lang sein.", err_name_taken:"Dieser Name ist bereits vergeben.", err_full:"Die Allianz ist voll.", err_link:"Ungültiger Link.", err_too_many:"Zu viele Einheiten (max. 30)." },
 vi: { name:"Tiếng Việt",
   nav_roster:"Thành viên", nav_stats:"Thống kê", nav_me:"Hồ sơ của tôi", nav_join:"Tham gia", loading:"Đang tải…", load_error:"Không thể tải dữ liệu:",
   roster_title:"Thành viên", roster_sub:"{n} / {max} người chơi · còn {left} chỗ", search_ph:"Tìm người chơi…", all_units:"Tất cả loại quân", all_factions:"Tất cả phe",
@@ -243,7 +263,7 @@ vi: { name:"Tiếng Việt",
   me_note:"Chưa có trong danh sách? <a href=\"#/join\">Tham gia tại đây</a>. Mất liên kết? Hãy hỏi admin.",
   err_name_len:"Tên phải từ 2 đến 30 ký tự.", err_name_taken:"Tên này đã có người dùng.", err_full:"Liên minh đã đủ người.", err_link:"Liên kết không hợp lệ.", err_too_many:"Quá nhiều đơn vị (tối đa 30)." }
 };
-const LOCALES = { en:"en-US", fr:"fr-FR", es:"es-ES", pl:"pl-PL", ru:"ru-RU", vi:"vi-VN" };
+const LOCALES = { en:"en-US", fr:"fr-FR", es:"es-ES", de:"de-DE", pl:"pl-PL", ru:"ru-RU", vi:"vi-VN" };
 
 const store0 = k => { try { return localStorage.getItem(k); } catch(e){ return null; } };
 let LANG = store0("w220_lang") || ((navigator.language || "en").slice(0,2).toLowerCase());

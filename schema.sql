@@ -55,13 +55,17 @@ alter table player_units add column if not exists faction  text;
 -- renames / removals from the first version
 update unit_types set name = 'Tank Hunter' where name = 'Tank Destroyer'
   and not exists (select 1 from unit_types where name = 'Tank Hunter');
+update unit_types set name = 'Main Battle Tank (M/H)' where name = 'Main Battle Tank'
+  and not exists (select 1 from unit_types where name = 'Main Battle Tank (M/H)');
+update unit_types set name = 'Tank Hunter (Helicopter)' where name = 'Tank Hunter'
+  and not exists (select 1 from unit_types where name = 'Tank Hunter (Helicopter)');
 delete from unit_types u where u.name = 'Destroyer'
   and not exists (select 1 from player_units pu where pu.unit_type_id = u.id);
 
 insert into unit_types (name, category, factions, sort_order) values
-  ('Main Battle Tank',         'Land',  '{Liberty,Vanguard,Martyrs}', 10),
+  ('Main Battle Tank (M/H)',   'Land',  '{Liberty,Vanguard,Martyrs}', 10),
   ('Light Tank',               'Land',  '{Liberty}',                  20),
-  ('Tank Hunter',              'Land',  '{Liberty,Vanguard,Martyrs}', 30),
+  ('Tank Hunter (Helicopter)', 'Land',  '{Liberty,Vanguard,Martyrs}', 30),
   ('Super Heavy',              'Land',  '{Vanguard}',                 40),
   ('Howitzer',                 'Land',  '{Liberty,Martyrs}',          50),
   ('Rocket Launcher',          'Land',  '{Martyrs}',                  60),
