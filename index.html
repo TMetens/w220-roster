@@ -89,6 +89,13 @@
   .link-box{display:flex;gap:8px;margin:14px 0}
   .link-box input{flex:1;font-family:monospace;font-size:13px}
   .note{color:var(--muted);font-size:13px;font-weight:400}
+  .badge{display:inline-block;font-size:10.5px;font-weight:700;border-radius:4px;padding:1px 6px;margin-left:6px;background:var(--dark);color:#fff;vertical-align:1px}
+  .badge.super{background:var(--teal)}
+  .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+  .btn.sm{padding:6px 10px;font-size:12.5px;background:#fff;border:1px solid var(--line);color:var(--text)}
+  .btn.sm:hover{border-color:var(--teal);color:var(--teal2)}
+  .btn.sm.danger{color:var(--red)}
+  .btn.sm.danger:hover{border-color:var(--red)}
   @media (max-width:640px){
     form .row{grid-template-columns:1fr}
     .unitrow{grid-template-columns:1fr 1fr 42px}
@@ -106,6 +113,7 @@
       <a href="#/" data-nav="roster" data-i18n="nav_roster">Roster</a>
       <a href="#/stats" data-nav="stats" data-i18n="nav_stats">Stats</a>
       <a href="#/me" data-nav="me" id="nav-me" data-i18n="nav_me">My profile</a>
+      <a href="#/admin" data-nav="admin" id="nav-admin" data-i18n="nav_admin" hidden>Admin</a>
       <a href="#/join" data-nav="join" class="cta" data-i18n="nav_join">Join</a>
       <label class="langbox" title="Language"><span aria-hidden="true">🌐</span><select id="lang" aria-label="Language"></select></label>
     </nav>
@@ -123,6 +131,13 @@ const SUPABASE_ANON_KEY = "sb_publishable_hYMFA9kbn0HPd6CYlnkGUA_bCyyi-zn";
 /* ========================================================= */
 const I18N = {
 en: { name:"English",
+  nav_admin:"Admin", adm_title:"Admin", adm_super:"Super admin", adm_admin:"Admin",
+  adm_sub:"Remove players, recover their edit link, and appoint admins.", th_actions:"Actions",
+  copy_link:"Edit link", new_link:"New link", make_admin:"Make admin", remove_admin:"Remove admin", admin_link:"Admin link", remove:"Remove",
+  link_ready:"Edit link of {n} — send it to this player:", new_link_ready:"New edit link of {n} (the old one no longer works):",
+  admin_ready:"Admin link of {n} — send it to this player (keep it private):", removed:"{n} was removed.", admin_removed:"{n} is no longer admin.",
+  adm_logout:"Leave admin mode", adm_bad:"This admin link is not valid.", adm_note:"Keep your admin link secret: anyone with it has admin rights.",
+  confirm_click:"Click again to confirm",
   nav_roster:"Roster", nav_stats:"Stats", nav_me:"My profile", nav_join:"Join", loading:"Loading…", load_error:"Could not load data:",
   roster_title:"Roster", roster_sub:"{n} / {max} players · {left} spots left", search_ph:"Search a player…", all_units:"All unit types", all_factions:"All factions",
   sort_total:"Sort: total power", sort_unit:"Sort: unit power", sort_name:"Sort: name", sort_count:"Sort: number of units",
@@ -143,6 +158,13 @@ en: { name:"English",
   me_note:"Not on the roster yet? <a href=\"#/join\">Join here</a>. Lost your link? Ask the admin.",
   err_name_len:"Name must be 2 to 30 characters.", err_name_taken:"This name is already taken.", err_full:"The roster is full.", err_link:"Invalid edit link.", err_too_many:"Too many units (max 30)." },
 fr: { name:"Français",
+  nav_admin:"Admin", adm_title:"Admin", adm_super:"Super admin", adm_admin:"Admin",
+  adm_sub:"Retire des joueurs, retrouve leur lien de modification et nomme des admins.", th_actions:"Actions",
+  copy_link:"Lien profil", new_link:"Nouveau lien", make_admin:"Nommer admin", remove_admin:"Retirer admin", admin_link:"Lien admin", remove:"Retirer",
+  link_ready:"Lien de modification de {n} — envoie-le à ce joueur :", new_link_ready:"Nouveau lien de {n} (l'ancien ne marche plus) :",
+  admin_ready:"Lien admin de {n} — envoie-le à ce joueur (à garder secret) :", removed:"{n} a été retiré.", admin_removed:"{n} n'est plus admin.",
+  adm_logout:"Quitter le mode admin", adm_bad:"Ce lien admin n'est pas valide.", adm_note:"Garde ton lien admin secret : toute personne qui l'a a les droits admin.",
+  confirm_click:"Clique encore pour confirmer",
   nav_roster:"Membres", nav_stats:"Stats", nav_me:"Mon profil", nav_join:"Rejoindre", loading:"Chargement…", load_error:"Impossible de charger les données :",
   roster_title:"Membres", roster_sub:"{n} / {max} joueurs · {left} places restantes", search_ph:"Rechercher un joueur…", all_units:"Tous les types d'unités", all_factions:"Tous les camps",
   sort_total:"Tri : puissance totale", sort_unit:"Tri : puissance de l'unité", sort_name:"Tri : nom", sort_count:"Tri : nombre d'unités",
@@ -279,6 +301,7 @@ function trErr(m){
 function applyStatic(){
   document.documentElement.lang = LANG;
   document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = t(el.dataset.i18n));
+  document.getElementById("nav-admin").hidden = !store0("w220_admin");
   const ls = document.getElementById("lang");
   ls.innerHTML = Object.keys(I18N).map(l => `<option value="${l}" ${l === LANG ? "selected" : ""}>${l.toUpperCase()} · ${I18N[l].name}</option>`).join("");
 }
@@ -354,6 +377,7 @@ async function route(){
   if (view === "join") return renderForm(null);
   if (view === "edit") return renderEdit(parts[1]);
   if (view === "me") return renderMe();
+  if (view === "admin") return renderAdmin(parts[1]);
   return renderRoster();
 }
 window.addEventListener("hashchange", route);
@@ -624,6 +648,64 @@ function renderMe(){
     const m = app.querySelector("#pl").value.match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i);
     if (m) location.hash = "#/edit/" + m[0];
   };
+}
+
+/* ---------------- ADMIN ---------------- */
+async function renderAdmin(tokenFromUrl){
+  if (tokenFromUrl) { store.set("w220_admin", tokenFromUrl); applyStatic(); location.replace("#/admin"); return; }
+  const tok = store.get("w220_admin");
+  const who = tok ? (await sb.rpc("admin_whoami", { p_token: tok })).data : null;
+  if (!who) { store.del("w220_admin"); applyStatic(); app.innerHTML = `<div class="msg err">${t("adm_bad")}</div>`; return; }
+  const isSuper = who.role === "super";
+  const { data: list, error } = await sb.rpc("admin_list", { p_token: tok });
+  if (error) { app.innerHTML = `<div class="msg err">${esc(trErr(error.message))}</div>`; return; }
+  app.innerHTML = `
+    <h1>${t("adm_title")}<span class="badge ${isSuper ? "super" : ""}">${t(isSuper ? "adm_super" : "adm_admin")}</span></h1>
+    <p class="sub">${t("adm_sub")}${who.label ? " · " + esc(who.label) : ""}</p>
+    <div id="amsg"></div>
+    <div class="panel" style="padding:6px 8px;overflow-x:auto"><table>
+      <thead><tr><th>${t("th_player")}</th><th class="num">${t("th_total")}</th><th class="num">${t("th_actions")}</th></tr></thead>
+      <tbody>${list.length ? list.map(p => `<tr data-id="${esc(p.id)}">
+        <td class="name">${esc(p.name)}${p.admin_role ? `<span class="badge">${t("adm_admin")}</span>` : ""}</td>
+        <td class="num">${fmt(p.total_power)}</td>
+        <td><div class="acts">
+          <button class="btn sm" data-a="link">${t("copy_link")}</button>
+          <button class="btn sm" data-a="reset">${t("new_link")}</button>
+          ${isSuper ? (p.admin_role ? `<button class="btn sm" data-a="alink">${t("admin_link")}</button><button class="btn sm" data-a="unadmin">${t("remove_admin")}</button>`
+                                    : `<button class="btn sm" data-a="admin">${t("make_admin")}</button>`) : ""}
+          <button class="btn sm danger" data-a="del">${t("remove")}</button>
+        </div></td></tr>`).join("") : `<tr><td colspan="3" class="empty">${t("no_players")}</td></tr>`}</tbody>
+    </table></div>
+    <p class="note" style="margin-top:14px">${t("adm_note")}</p>
+    <button class="btn ghost" id="alogout" style="margin-top:6px">${t("adm_logout")}</button>`;
+  const base = location.href.split("#")[0];
+  const show = (text, link, kind = "ok") => {
+    app.querySelector("#amsg").innerHTML = `<div class="msg ${kind}">${esc(text)}${link ? `<div class="link-box" style="margin:8px 0 0"><input readonly value="${esc(link)}"><button class="btn gold" type="button">${t("copy")}</button></div>` : ""}</div>`;
+    const box = app.querySelector("#amsg .link-box");
+    if (box) { const i = box.querySelector("input"), b = box.querySelector("button");
+      b.onclick = async () => { i.select(); try { await navigator.clipboard.writeText(i.value); b.textContent = t("copied"); } catch(e){} };
+      try { navigator.clipboard.writeText(link).catch(() => {}); } catch(e){} }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+  app.querySelector("#alogout").onclick = () => { store.del("w220_admin"); applyStatic(); location.hash = "#/"; };
+  app.querySelectorAll("[data-a]").forEach(b => b.onclick = async () => {
+    const id = b.closest("tr").dataset.id, p = list.find(x => x.id === id), a = b.dataset.a;
+    if ((a === "del" || a === "reset" || a === "unadmin") && b.dataset.confirm !== "1") { b.dataset.confirm = "1"; b.textContent = t("confirm_click"); return; }
+    if (a === "link") return show(t("link_ready", { n: p.name }), base + "#/edit/" + p.edit_token);
+    if (a === "alink") return show(t("admin_ready", { n: p.name }), base + "#/admin/" + p.admin_token);
+    const call = { reset: ["admin_reset_link", { p_token: tok, p_player: id }],
+                   del: ["admin_delete_player", { p_token: tok, p_player: id }],
+                   admin: ["admin_set_admin", { p_token: tok, p_player: id, p_admin: true }],
+                   unadmin: ["admin_set_admin", { p_token: tok, p_player: id, p_admin: false }] }[a];
+    b.disabled = true;
+    const r = await sb.rpc(call[0], call[1]);
+    if (r.error) { b.disabled = false; return show(trErr(r.error.message), null, "err"); }
+    await renderAdmin();
+    if (a === "reset") show(t("new_link_ready", { n: p.name }), base + "#/edit/" + r.data);
+    if (a === "del") show(t("removed", { n: p.name }));
+    if (a === "admin") show(t("admin_ready", { n: p.name }), base + "#/admin/" + r.data);
+    if (a === "unadmin") show(t("admin_removed", { n: p.name }));
+  });
 }
 
 /* ---------------- SETUP NOTICE ---------------- */

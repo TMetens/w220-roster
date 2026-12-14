@@ -205,3 +205,96 @@ grant usage on schema public to anon, authenticated;
 grant select on unit_types, players, player_units, settings to anon, authenticated;
 revoke insert, update, delete, truncate on unit_types, players, player_units, settings from anon, authenticated;
 revoke all on player_secrets from anon, authenticated;
+
+-- =====================================================================
+-- ADMIN (no accounts: each admin has a secret admin link)
+-- role 'super' = everything ; role 'admin' = manage players
+-- =====================================================================
+create table if not exists admins (
+  id          serial primary key,
+  token       uuid not null unique default gen_random_uuid(),
+  role        text not null check (role in ('super','admin')),
+  player_id   uuid unique references players(id) on delete cascade,
+  label       text,
+  created_at  timestamptz not null default now()
+);
+alter table admins enable row level security;
+revoke all on admins from anon, authenticated;
+
+create or replace function _admin_role(p_token uuid)
+returns text language sql security definer set search_path = public as $$
+  select role from admins where token = p_token;
+$$;
+revoke all on function _admin_role(uuid) from public, anon, authenticated;
+
+create or replace function admin_whoami(p_token uuid)
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare a admins%rowtype;
+begin
+  select * into a from admins where token = p_token;
+  if a.id is null then return null; end if;
+  return jsonb_build_object('role', a.role,
+    'label', coalesce(a.label, (select name from players where id = a.player_id)));
+end $$;
+
+create or replace function admin_list(p_token uuid)
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare r text := _admin_role(p_token);
+begin
+  if r is null then raise exception 'Not allowed'; end if;
+  return coalesce((select jsonb_agg(jsonb_build_object(
+      'id', p.id, 'name', p.name, 'total_power', p.total_power, 'updated_at', p.updated_at,
+      'edit_token', s.edit_token,
+      'admin_role', a.role,
+      'admin_token', case when r = 'super' then a.token end)
+    order by lower(p.name))
+    from players p
+    left join player_secrets s on s.player_id = p.id
+    left join admins a on a.player_id = p.id), '[]'::jsonb);
+end $$;
+
+create or replace function admin_delete_player(p_token uuid, p_player uuid)
+returns void language plpgsql security definer set search_path = public as $$
+declare r text := _admin_role(p_token);
+begin
+  if r is null then raise exception 'Not allowed'; end if;
+  if r <> 'super' and exists (select 1 from admins where player_id = p_player) then
+    raise exception 'Only the super admin can remove an admin';
+  end if;
+  if exists (select 1 from admins where player_id = p_player and token = p_token) then
+    raise exception 'You cannot remove yourself';
+  end if;
+  delete from players where id = p_player;
+end $$;
+
+create or replace function admin_reset_link(p_token uuid, p_player uuid)
+returns uuid language plpgsql security definer set search_path = public as $$
+declare r text := _admin_role(p_token); v uuid;
+begin
+  if r is null then raise exception 'Not allowed'; end if;
+  update player_secrets set edit_token = gen_random_uuid() where player_id = p_player returning edit_token into v;
+  if v is null then raise exception 'Player not found'; end if;
+  return v;
+end $$;
+
+create or replace function admin_set_admin(p_token uuid, p_player uuid, p_admin boolean)
+returns uuid language plpgsql security definer set search_path = public as $$
+declare v uuid;
+begin
+  if _admin_role(p_token) is distinct from 'super' then raise exception 'Only the super admin can do this'; end if;
+  if p_admin then
+    insert into admins(role, player_id) values ('admin', p_player)
+      on conflict (player_id) do nothing;
+    select token into v from admins where player_id = p_player;
+    return v;
+  else
+    delete from admins where player_id = p_player and role = 'admin';
+    return null;
+  end if;
+end $$;
+
+grant execute on function admin_whoami(uuid)                 to anon, authenticated;
+grant execute on function admin_list(uuid)                   to anon, authenticated;
+grant execute on function admin_delete_player(uuid, uuid)    to anon, authenticated;
+grant execute on function admin_reset_link(uuid, uuid)       to anon, authenticated;
+grant execute on function admin_set_admin(uuid, uuid, boolean) to anon, authenticated;
