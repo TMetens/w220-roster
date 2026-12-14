@@ -94,6 +94,10 @@
   .rule{background:var(--tealbg);border-left:3px solid var(--teal);border-radius:6px;padding:10px 12px;margin:0 0 10px;font-size:13.5px;color:#1d3b3a;line-height:1.45}
   .badge{display:inline-block;font-size:10.5px;font-weight:700;border-radius:4px;padding:1px 6px;margin-left:6px;background:var(--dark);color:#fff;vertical-align:1px}
   .badge.super{background:var(--teal)}
+  .tabs{display:flex;gap:6px;margin:0 0 14px}
+  .tabs button{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;color:var(--muted)}
+  .tabs button.on{background:var(--dark);color:#fff;border-color:var(--dark)}
+  .badge.red{background:var(--red)}
   .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
   .btn.sm{padding:6px 10px;font-size:12.5px;background:#fff;border:1px solid var(--line);color:var(--text)}
   .btn.sm:hover{border-color:var(--teal);color:var(--teal2)}
@@ -151,7 +155,7 @@ const SUPABASE_ANON_KEY = "sb_publishable_hYMFA9kbn0HPd6CYlnkGUA_bCyyi-zn";
 const I18N = {
 en: { name:"English",
   units_rule:"<b>Only list your strongest units.</b> Low-power units don't last long in battle and mostly give the enemy free kills.",
-  nav_admin:"Admin", adm_title:"Admin", adm_super:"Super admin", adm_admin:"Admin", adm_paste:"Paste your admin link here:",
+  nav_admin:"Admin", adm_title:"Admin", adm_super:"Super admin", adm_admin:"Admin", adm_paste:"Paste your admin link here:", tab_players:"Players", tab_black:"Blacklist", bl_sub:"Private list, visible to admins only.", bl_name:"Player name", bl_reason:"Reason", bl_add:"Add to blacklist", bl_by:"Added by", bl_date:"Date", bl_empty:"Nobody on the blacklist.", bl_added:"{n} added to the blacklist.", bl_flag:"Blacklisted",
   adm_sub:"Remove players, recover their edit link, and appoint admins.", th_actions:"Actions",
   copy_link:"Edit link", new_link:"New link", make_admin:"Make admin", remove_admin:"Remove admin", admin_link:"Admin link", remove:"Remove",
   link_ready:"Edit link of {n} — send it to this player:", new_link_ready:"New edit link of {n} (the old one no longer works):",
@@ -179,7 +183,7 @@ en: { name:"English",
   err_name_len:"Name must be 2 to 30 characters.", err_name_taken:"This name is already taken.", err_full:"The roster is full.", err_link:"Invalid edit link.", err_too_many:"Too many units (max 30)." },
 fr: { name:"Français",
   units_rule:"<b>Indique seulement tes unités les plus fortes.</b> Les unités à faible puissance tiennent peu en combat et offrent surtout des kills gratuits à l'adversaire.",
-  nav_admin:"Admin", adm_title:"Admin", adm_super:"Super admin", adm_admin:"Admin", adm_paste:"Colle ton lien admin ici :",
+  nav_admin:"Admin", adm_title:"Admin", adm_super:"Super admin", adm_admin:"Admin", adm_paste:"Colle ton lien admin ici :", tab_players:"Joueurs", tab_black:"Liste noire", bl_sub:"Liste privée, visible uniquement par les admins.", bl_name:"Pseudo", bl_reason:"Raison", bl_add:"Ajouter à la liste noire", bl_by:"Ajouté par", bl_date:"Date", bl_empty:"Personne sur la liste noire.", bl_added:"{n} ajouté à la liste noire.", bl_flag:"Liste noire",
   adm_sub:"Retire des joueurs, retrouve leur lien de modification et nomme des admins.", th_actions:"Actions",
   copy_link:"Lien profil", new_link:"Nouveau lien", make_admin:"Nommer admin", remove_admin:"Retirer admin", admin_link:"Lien admin", remove:"Retirer",
   link_ready:"Lien de modification de {n} — envoie-le à ce joueur :", new_link_ready:"Nouveau lien de {n} (l'ancien ne marche plus) :",
@@ -727,6 +731,7 @@ function renderMe(){
 }
 
 /* ---------------- ADMIN ---------------- */
+let adminTab = "players";
 async function renderAdmin(tokenFromUrl){
   const UUID = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i;
   if (tokenFromUrl && UUID.test(decodeURIComponent(tokenFromUrl))) tokenFromUrl = decodeURIComponent(tokenFromUrl).match(UUID)[0];
@@ -747,16 +752,20 @@ async function renderAdmin(tokenFromUrl){
     return;
   }
   const isSuper = who.role === "super";
+  const head = `<h1>${t("adm_title")}<span class="badge ${isSuper ? "super" : ""}">${t(isSuper ? "adm_super" : "adm_admin")}</span></h1>
+    <div class="tabs"><button data-tab="players" class="${adminTab === "players" ? "on" : ""}">${t("tab_players")}</button><button data-tab="black" class="${adminTab === "black" ? "on" : ""}">${t("tab_black")}</button></div>`;
+  const bindTabs = () => app.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { adminTab = b.dataset.tab; renderAdmin(); });
+  if (adminTab === "black") return renderBlacklist(tok, isSuper, head, bindTabs);
   const { data: list, error } = await sb.rpc("admin_list", { p_token: tok });
   if (error) { app.innerHTML = `<div class="msg err">${esc(trErr(error.message))}</div>`; return; }
   app.innerHTML = `
-    <h1>${t("adm_title")}<span class="badge ${isSuper ? "super" : ""}">${t(isSuper ? "adm_super" : "adm_admin")}</span></h1>
+    ${head}
     <p class="sub">${t("adm_sub")}${who.label ? " · " + esc(who.label) : ""}</p>
     <div id="amsg"></div>
     <div class="panel" style="padding:6px 8px;overflow-x:auto"><table>
       <thead><tr><th>${t("th_player")}</th><th class="num">${t("th_total")}</th><th class="num">${t("th_actions")}</th></tr></thead>
       <tbody>${list.length ? list.map(p => `<tr data-id="${esc(p.id)}">
-        <td class="name">${esc(p.name)}${p.admin_role ? `<span class="badge ${p.admin_role === "super" ? "super" : ""}">${t(p.admin_role === "super" ? "adm_super" : "adm_admin")}</span>` : ""}</td>
+        <td class="name">${esc(p.name)}${p.admin_role ? `<span class="badge ${p.admin_role === "super" ? "super" : ""}">${t(p.admin_role === "super" ? "adm_super" : "adm_admin")}</span>` : ""}${p.blacklisted ? `<span class="badge red">${t("bl_flag")}</span>` : ""}</td>
         <td class="num">${fmt(p.total_power)}</td>
         <td><div class="acts">
           <button class="btn sm" data-a="link">${t("copy_link")}</button>
@@ -768,6 +777,7 @@ async function renderAdmin(tokenFromUrl){
     </table></div>
     <p class="note" style="margin-top:14px">${t("adm_note")}</p>
     <button class="btn ghost" id="alogout" style="margin-top:6px">${t("adm_logout")}</button>`;
+  bindTabs();
   const base = location.href.split("#")[0];
   const show = (text, link, kind = "ok") => {
     app.querySelector("#amsg").innerHTML = `<div class="msg ${kind}">${esc(text)}${link ? `<div class="link-box" style="margin:8px 0 0"><input readonly value="${esc(link)}"><button class="btn gold" type="button">${t("copy")}</button></div>` : ""}</div>`;
@@ -795,6 +805,44 @@ async function renderAdmin(tokenFromUrl){
     if (a === "del") show(t("removed", { n: p.name }));
     if (a === "admin") show(t("admin_ready", { n: p.name }), base + "#/admin/" + r.data);
     if (a === "unadmin") show(t("admin_removed", { n: p.name }));
+  });
+}
+
+async function renderBlacklist(tok, isSuper, head, bindTabs, notice){
+  const { data: list, error } = await sb.rpc("admin_blacklist_list", { p_token: tok });
+  if (error) { app.innerHTML = `<div class="msg err">${esc(trErr(error.message))}</div>`; return; }
+  const d = x => new Date(x).toLocaleDateString(LOCALES[LANG] || "en-US");
+  app.innerHTML = `${head}
+    <p class="sub">${t("bl_sub")}</p>
+    <div id="bmsg">${notice ? `<div class="msg ${notice[1]}">${esc(notice[0])}</div>` : ""}</div>
+    <form class="panel" id="bf" autocomplete="off" style="margin-bottom:16px">
+      <div class="row">
+        <label>${t("bl_name")}<input id="bn" maxlength="40" required></label>
+        <label>${t("f_gid")} <span style="text-transform:none">${t("optional")}</span><input id="bg" maxlength="40"></label>
+      </div>
+      <label>${t("bl_reason")}<input id="br" maxlength="500"></label>
+      <div class="actions" style="justify-content:flex-end"><button class="btn gold">${t("bl_add")}</button></div>
+    </form>
+    <div class="panel" style="padding:6px 8px;overflow-x:auto"><table>
+      <thead><tr><th>${t("bl_name")}</th><th>${t("f_gid")}</th><th>${t("bl_reason")}</th><th>${t("bl_by")}</th><th>${t("bl_date")}</th><th></th></tr></thead>
+      <tbody>${list.length ? list.map(b => `<tr data-id="${b.id}">
+        <td class="name">${esc(b.name)}</td><td>${esc(b.game_id || "—")}</td><td>${esc(b.reason || "—")}</td>
+        <td class="note">${esc(b.added_by || "—")}</td><td class="note">${d(b.created_at)}</td>
+        <td>${isSuper || b.mine ? `<div class="acts"><button class="btn sm danger" data-b="rm">${t("remove")}</button></div>` : ""}</td></tr>`).join("")
+        : `<tr><td colspan="6" class="empty">${t("bl_empty")}</td></tr>`}</tbody>
+    </table></div>`;
+  bindTabs();
+  app.querySelector("#bf").onsubmit = async e => {
+    e.preventDefault();
+    const name = app.querySelector("#bn").value.trim();
+    const r = await sb.rpc("admin_blacklist_add", { p_token: tok, p_name: name, p_game_id: app.querySelector("#bg").value, p_reason: app.querySelector("#br").value });
+    if (r.error) return renderBlacklist(tok, isSuper, head, bindTabs, [trErr(r.error.message), "err"]);
+    renderBlacklist(tok, isSuper, head, bindTabs, [t("bl_added", { n: name }), "ok"]);
+  };
+  app.querySelectorAll("[data-b=rm]").forEach(b => b.onclick = async () => {
+    if (b.dataset.confirm !== "1") { b.dataset.confirm = "1"; b.textContent = t("confirm_click"); return; }
+    const r = await sb.rpc("admin_blacklist_remove", { p_token: tok, p_id: Number(b.closest("tr").dataset.id) });
+    renderBlacklist(tok, isSuper, head, bindTabs, r.error ? [trErr(r.error.message), "err"] : null);
   });
 }
 
