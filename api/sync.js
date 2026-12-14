@@ -18,7 +18,7 @@ async function fetchStats(gid) {
   if (!r.ok) return [];
   const j = await r.json();
   return (j && j.Data || []).map(d => ({ game_id: String(d.pid), day: String(d.day).replace(/(\d{4})(\d{2})(\d{2})/, "$1-$2-$3"),
-    nick: d.nick, alliance: d.gnick, power: d.power, kills: d.sumkill, deaths: d.die, score: d.score }));
+    nick: d.nick, alliance: d.gnick, power: d.power, max_power: d.maxpower, kills: d.sumkill, deaths: d.die, score: d.score }));
 }
 
 export default async function handler(req, res) {

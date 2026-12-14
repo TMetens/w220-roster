@@ -92,27 +92,31 @@
   .link-box input{flex:1;font-family:monospace;font-size:13px}
   .note{color:var(--muted);font-size:13px;font-weight:400}
   .rule{background:var(--tealbg);border-left:3px solid var(--teal);border-radius:6px;padding:10px 12px;margin:0 0 10px;font-size:13.5px;color:#1d3b3a;line-height:1.45}
-  .gcard{margin-top:16px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
-  .gcard .gh{background:var(--dark);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-  .gcard .gh b{font-size:18px}
-  .gcard .gh .tag{background:var(--teal);border-radius:4px;padding:2px 7px;font-size:12px;font-weight:700;margin-right:8px}
-  .gcard .gh small{color:#9fb0b1}
-  .gcard .gt{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-bottom:1px solid var(--line)}
-  .gcard .gt div{padding:14px 18px;border-right:1px solid var(--line)}
-  .gcard .gt div:last-child{border-right:0}
-  .gcard .gt small{display:block;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;font-size:10.5px;font-weight:600}
-  .gcard .gt b{font-size:20px}
-  .gcard .gt em{display:block;font-style:normal;font-size:12px;color:var(--teal2);font-weight:600}
-  .gcard .gc{padding:12px 18px}
-  .gcard .gs2{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);font-size:13.5px}
-  .gcard .gs2 div{padding:10px 18px;border-right:1px solid var(--line)}
-  .gcard .gs2 div:last-child{border-right:0}
-  .gcard .gs2 small{display:block;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;font-size:10.5px;font-weight:600;margin-bottom:2px}
-  @media (max-width:640px){.gcard .gs2{grid-template-columns:1fr}}
-  .gcard .gc .chartbox{height:200px}
-  .gcard .gf{padding:8px 18px 12px;color:var(--muted);font-size:12px}
-  tr.clickrow{cursor:pointer}
-  tr.clickrow:hover td.name a{color:var(--teal2)}
+  .pcard{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:16px}
+  .pcard .ph{display:flex;align-items:center;gap:16px;padding:22px 24px;background:linear-gradient(120deg,#101415 0%,#17302f 100%);color:#fff}
+  .pcard .pav{width:52px;height:52px;border-radius:12px;border:2px solid var(--teal);display:grid;place-items:center;font-size:24px;font-weight:800;color:var(--teal);flex:none}
+  .pcard .pn{font-size:24px;font-weight:800;letter-spacing:.2px}
+  .pcard .tag{background:var(--teal);border-radius:5px;padding:2px 8px;font-size:12px;font-weight:700;margin-right:10px;vertical-align:4px}
+  .pcard .ps{color:#9fb0b1;font-size:13px;margin-top:3px}
+  .pcard .pk{display:grid;grid-template-columns:repeat(4,1fr)}
+  .pcard .pk div{padding:18px 24px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .pcard .pk div:last-child{border-right:0}
+  .pcard .pk small{display:block;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;font-size:11px;font-weight:600;margin-bottom:4px}
+  .pcard .pk b{font-size:24px;font-weight:800}
+  .pcard .pk em{display:block;font-style:normal;font-size:12.5px;color:var(--teal2);font-weight:700;margin-top:2px}
+  .pcard .pc{padding:16px 24px 6px}
+  .pcard .pct{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;font-weight:600;font-size:14px}
+  .pcard .seg{display:inline-flex;background:var(--panel2);border-radius:8px;padding:3px}
+  .pcard .seg button{border:0;background:transparent;font:inherit;font-size:12.5px;font-weight:600;padding:5px 12px;border-radius:6px;cursor:pointer;color:var(--muted)}
+  .pcard .seg button.on{background:#fff;color:var(--text);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+  .pcard .chartbox{height:220px}
+  .pcard .pf{padding:10px 24px 16px;color:var(--muted);font-size:12px}
+  .ulist h2{margin-bottom:6px}
+  .urow{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+  .urow:last-child{border-bottom:0}
+  .urow b{font-variant-numeric:tabular-nums}
+  .urow.utot{color:var(--muted)}
+  @media (max-width:760px){.pcard .pk{grid-template-columns:1fr 1fr}.pcard .pk div:nth-child(2){border-right:0}.pcard .pn{font-size:20px}}
   td.name a{color:inherit;text-decoration:none}
   td.name a:hover{color:var(--teal2);text-decoration:underline}
   .badge{display:inline-block;font-size:10.5px;font-weight:700;border-radius:4px;padding:1px 6px;margin-left:6px;background:var(--dark);color:#fff;vertical-align:1px}
@@ -177,6 +181,7 @@ const SUPABASE_ANON_KEY = "sb_publishable_hYMFA9kbn0HPd6CYlnkGUA_bCyyi-zn";
 /* ========================================================= */
 const I18N = {
 en: { name:"English",
+  gs_prog:"Progress · 30 days", gs_week:"This week", gs_units:"Units",
   f_kills:"Total kills (today)", f_kills_hint:"Your current total kills from your in-game profile. Keeps your stats fresh between syncs (afuns.cc is ~6 days late).", err_kills_low:"Your kills can't be lower than your last recorded total.", src_self:"entered", src_afuns:"afuns.cc",
   gs_title:"In-game stats", gs_score:"Battle points", gs_deaths:"Personnel lost", gs_k7:"Kills · last 7 days", gs_data:"Data of {d} · source afuns.cc", gs_none:"No game data yet for this ID — it usually appears within a few days.", gs_trend:"Last 30 days", gs_server:"Server", back:"← Back",
   f_gid_hint:"Required — the ONLINE ID shown on your commander profile in the game.", err_gid_required:"In-game ID is required (digits only).", my_stats:"My game stats", upd_stats:"Update my game stats", upd_done:"Updated! Latest data: {d}.", upd_none:"No data found for your ID yet. Check it, or try again tomorrow.", upd_fail:"Update failed, try again later.",
@@ -192,16 +197,16 @@ en: { name:"English",
   confirm_click:"Click again to confirm",
   nav_roster:"Roster", nav_stats:"Stats", nav_me:"My profile", nav_join:"Join", loading:"Loading…", load_error:"Could not load data:",
   roster_title:"Roster", roster_sub:"{n} / {max} players · {left} spots left", search_ph:"Search a player…", all_units:"All unit types", all_factions:"All factions",
-  sort_total:"Sort: total power", sort_unit:"Sort: unit power", sort_name:"Sort: name", sort_count:"Sort: number of units",
-  th_player:"Player", th_units:"Units", th_total:"Total power", best_unit:"Best unit", x_power:"{x} power",
+  sort_total:"Sort: historical power", sort_unit:"Sort: unit power", sort_name:"Sort: name", sort_count:"Sort: number of units",
+  th_player:"Player", th_units:"Units", th_total:"Historical power", best_unit:"Best unit", x_power:"{x} power",
   no_match:"No player matches.", no_players:"No players yet — be the first to join!",
-  stats_title:"Stats", stats_sub:"Unit types played across the roster", k_players:"Players", k_spots:"Spots left", k_total:"Total power", k_avg:"Average power",
+  stats_title:"Stats", stats_sub:"Unit types played across the roster", k_players:"Players", k_spots:"Spots left", k_total:"Combined power", k_avg:"Average power",
   c_players_type:"Players per unit type", c_power_type:"Unit power per type", c_units_faction:"Units per faction",
   th_unit_type:"Unit type", th_players:"Players", th_pct:"% of roster", th_total_unit:"Total unit power", th_best:"Best", no_data:"No data yet.",
   cat_Land:"Land", cat_Air:"Air", cat_Naval:"Naval",
   unit_ph:"Choose a unit type…", faction_ph:"Faction…", power_ph:"e.g. 6.7", power_tip:"Powers are in <b>millions</b>: type 29.6 for 29,600,000. Check the full number shown under each box.",
   me_title:"My profile", join_title:"Join the roster", edit_sub:"Update your units and power whenever you want.", join_sub:"No account needed. You'll get a personal link to edit your profile later.",
-  f_name:"Player name", f_total:"Total power (in millions)", f_total_ph:"e.g. 29.6", f_gid:"In-game ID", optional:"(optional)", f_units:"Units",
+  f_name:"Player name", f_total:"Historical power (in millions)", f_total_ph:"e.g. 29.6", f_gid:"In-game ID", optional:"(optional)", f_units:"Units",
   add_unit:"+ Add a unit", del_profile:"Delete my profile", save:"Save changes", join_btn:"Join",
   e_no_unit:"Add at least one unit.", e_faction:"Choose a faction for {u}.", saved:"Saved ✔", confirm_del:"Click again to confirm",
   welcome_title:"You're in!", welcome_link:"<b>This is your personal edit link.</b> Save it (bookmark it or send it to yourself): it's the only way to edit your profile later.",
@@ -210,6 +215,7 @@ en: { name:"English",
   me_note:"Not on the roster yet? <a href=\"#/join\">Join here</a>. Lost your link? Ask the admin.",
   err_name_len:"Name must be 2 to 30 characters.", err_name_taken:"This name is already taken.", err_full:"The roster is full.", err_link:"Invalid edit link.", err_too_many:"Too many units (max 30)." },
 fr: { name:"Français",
+  gs_prog:"Progression · 30 jours", gs_week:"Cette semaine", gs_units:"Unités",
   f_kills:"Kills totaux (aujourd'hui)", f_kills_hint:"Ton total de kills actuel, visible sur ton profil en jeu. Garde tes stats à jour entre deux synchros (afuns.cc a environ 6 jours de retard).", err_kills_low:"Tes kills ne peuvent pas être inférieurs à ton dernier total enregistré.", src_self:"déclaré", src_afuns:"afuns.cc",
   gs_title:"Stats en jeu", gs_score:"Points de bataille", gs_deaths:"Pertes", gs_k7:"Kills · 7 derniers jours", gs_data:"Données du {d} · source afuns.cc", gs_none:"Pas encore de données du jeu pour cet ID — elles apparaissent en général sous quelques jours.", gs_trend:"30 derniers jours", gs_server:"Serveur", back:"← Retour",
   f_gid_hint:"Obligatoire : l'ONLINE ID affiché sur ton profil de commandant dans le jeu.", err_gid_required:"L'ID en jeu est obligatoire (chiffres uniquement).", my_stats:"Mes stats du jeu", upd_stats:"Mettre à jour mes stats du jeu", upd_done:"C'est à jour ! Dernières données : {d}.", upd_none:"Aucune donnée trouvée pour ton ID pour l'instant. Vérifie-le, ou réessaie demain.", upd_fail:"La mise à jour a échoué, réessaie plus tard.",
@@ -225,16 +231,16 @@ fr: { name:"Français",
   confirm_click:"Clique encore pour confirmer",
   nav_roster:"Membres", nav_stats:"Stats", nav_me:"Mon profil", nav_join:"Rejoindre", loading:"Chargement…", load_error:"Impossible de charger les données :",
   roster_title:"Membres", roster_sub:"{n} / {max} joueurs · {left} places restantes", search_ph:"Rechercher un joueur…", all_units:"Tous les types d'unités", all_factions:"Tous les camps",
-  sort_total:"Tri : puissance totale", sort_unit:"Tri : puissance de l'unité", sort_name:"Tri : nom", sort_count:"Tri : nombre d'unités",
-  th_player:"Joueur", th_units:"Unités", th_total:"Puissance totale", best_unit:"Meilleure unité", x_power:"Puissance {x}",
+  sort_total:"Tri : puissance historique", sort_unit:"Tri : puissance de l'unité", sort_name:"Tri : nom", sort_count:"Tri : nombre d'unités",
+  th_player:"Joueur", th_units:"Unités", th_total:"Puissance historique", best_unit:"Meilleure unité", x_power:"Puissance {x}",
   no_match:"Aucun joueur trouvé.", no_players:"Aucun joueur pour l'instant — sois le premier !",
-  stats_title:"Stats", stats_sub:"Types d'unités jouées dans l'alliance", k_players:"Joueurs", k_spots:"Places restantes", k_total:"Puissance totale", k_avg:"Puissance moyenne",
+  stats_title:"Stats", stats_sub:"Types d'unités jouées dans l'alliance", k_players:"Joueurs", k_spots:"Places restantes", k_total:"Puissance cumulée", k_avg:"Puissance moyenne",
   c_players_type:"Joueurs par type d'unité", c_power_type:"Puissance par type d'unité", c_units_faction:"Unités par camp",
   th_unit_type:"Type d'unité", th_players:"Joueurs", th_pct:"% des joueurs", th_total_unit:"Puissance totale des unités", th_best:"Meilleure", no_data:"Pas encore de données.",
   cat_Land:"Terre", cat_Air:"Air", cat_Naval:"Mer",
   unit_ph:"Choisis un type d'unité…", faction_ph:"Camp…", power_ph:"ex. 6,7", power_tip:"Les puissances sont en <b>millions</b> : tape 29,6 pour 29 600 000. Vérifie le nombre complet affiché sous chaque case.",
   me_title:"Mon profil", join_title:"Rejoindre la liste", edit_sub:"Mets à jour tes unités et ta puissance quand tu veux.", join_sub:"Pas besoin de compte. Tu recevras un lien perso pour modifier ton profil plus tard.",
-  f_name:"Pseudo", f_total:"Puissance totale (en millions)", f_total_ph:"ex. 29,6", f_gid:"ID en jeu", optional:"(facultatif)", f_units:"Unités",
+  f_name:"Pseudo", f_total:"Puissance historique (en millions)", f_total_ph:"ex. 29,6", f_gid:"ID en jeu", optional:"(facultatif)", f_units:"Unités",
   add_unit:"+ Ajouter une unité", del_profile:"Supprimer mon profil", save:"Enregistrer", join_btn:"Rejoindre",
   e_no_unit:"Ajoute au moins une unité.", e_faction:"Choisis un camp pour {u}.", saved:"Enregistré ✔", confirm_del:"Clique encore pour confirmer",
   welcome_title:"Tu es inscrit !", welcome_link:"<b>Voici ton lien perso pour modifier ton profil.</b> Garde-le (en favori ou envoie-le-toi) : c'est le seul moyen de modifier ton profil plus tard.",
@@ -243,6 +249,7 @@ fr: { name:"Français",
   me_note:"Pas encore inscrit ? <a href=\"#/join\">Rejoins ici</a>. Lien perdu ? Demande à l'admin.",
   err_name_len:"Le pseudo doit faire entre 2 et 30 caractères.", err_name_taken:"Ce pseudo est déjà pris.", err_full:"L'alliance est complète.", err_link:"Lien invalide.", err_too_many:"Trop d'unités (30 max)." },
 es: { name:"Español",
+  gs_prog:"Progreso · 30 días", gs_week:"Esta semana", gs_units:"Unidades",
   f_kills:"Kills totales (hoy)", f_kills_hint:"Tus kills totales actuales, de tu perfil en el juego. Mantiene tus estadísticas al día entre sincronizaciones (afuns.cc va ~6 días de retraso).", err_kills_low:"Tus kills no pueden ser menores que tu último total registrado.", src_self:"declarado", src_afuns:"afuns.cc",
   gs_title:"Estadísticas del juego", gs_score:"Puntos de batalla", gs_deaths:"Bajas", gs_k7:"Kills · últimos 7 días", gs_data:"Datos del {d} · fuente afuns.cc", gs_none:"Aún no hay datos del juego para este ID; suelen aparecer en unos días.", gs_trend:"Últimos 30 días", gs_server:"Servidor", back:"← Volver",
   f_gid_hint:"Obligatorio: el ONLINE ID que aparece en tu perfil de comandante en el juego.", err_gid_required:"El ID del juego es obligatorio (solo números).", my_stats:"Mis estadísticas del juego", upd_stats:"Actualizar mis estadísticas", upd_done:"¡Actualizado! Últimos datos: {d}.", upd_none:"Aún no hay datos para tu ID. Revísalo o vuelve a intentarlo mañana.", upd_fail:"La actualización falló, inténtalo más tarde.",
@@ -251,16 +258,16 @@ es: { name:"Español",
   units_rule:"<b>Indica solo tus unidades más fuertes.</b> Las unidades de poco poder aguantan poco en combate y sobre todo le regalan kills al enemigo.",
   nav_roster:"Miembros", nav_stats:"Estadísticas", nav_me:"Mi perfil", nav_join:"Unirse", loading:"Cargando…", load_error:"No se pudieron cargar los datos:",
   roster_title:"Miembros", roster_sub:"{n} / {max} jugadores · {left} plazas libres", search_ph:"Buscar un jugador…", all_units:"Todos los tipos de unidad", all_factions:"Todas las facciones",
-  sort_total:"Ordenar: poder total", sort_unit:"Ordenar: poder de unidad", sort_name:"Ordenar: nombre", sort_count:"Ordenar: número de unidades",
-  th_player:"Jugador", th_units:"Unidades", th_total:"Poder total", best_unit:"Mejor unidad", x_power:"Poder {x}",
+  sort_total:"Ordenar: poder histórico", sort_unit:"Ordenar: poder de unidad", sort_name:"Ordenar: nombre", sort_count:"Ordenar: número de unidades",
+  th_player:"Jugador", th_units:"Unidades", th_total:"Poder histórico", best_unit:"Mejor unidad", x_power:"Poder {x}",
   no_match:"Ningún jugador coincide.", no_players:"Aún no hay jugadores. ¡Sé el primero!",
-  stats_title:"Estadísticas", stats_sub:"Tipos de unidad usados en la alianza", k_players:"Jugadores", k_spots:"Plazas libres", k_total:"Poder total", k_avg:"Poder medio",
+  stats_title:"Estadísticas", stats_sub:"Tipos de unidad usados en la alianza", k_players:"Jugadores", k_spots:"Plazas libres", k_total:"Poder acumulado", k_avg:"Poder medio",
   c_players_type:"Jugadores por tipo de unidad", c_power_type:"Poder por tipo de unidad", c_units_faction:"Unidades por facción",
   th_unit_type:"Tipo de unidad", th_players:"Jugadores", th_pct:"% de jugadores", th_total_unit:"Poder total de unidades", th_best:"Mejor", no_data:"Aún no hay datos.",
   cat_Land:"Tierra", cat_Air:"Aire", cat_Naval:"Mar",
   unit_ph:"Elige un tipo de unidad…", faction_ph:"Facción…", power_ph:"ej. 6,7", power_tip:"El poder va en <b>millones</b>: escribe 29,6 para 29.600.000. Comprueba el número completo que aparece bajo cada casilla.",
   me_title:"Mi perfil", join_title:"Unirse a la lista", edit_sub:"Actualiza tus unidades y tu poder cuando quieras.", join_sub:"No necesitas cuenta. Recibirás un enlace personal para editar tu perfil más tarde.",
-  f_name:"Nombre de jugador", f_total:"Poder total (en millones)", f_total_ph:"ej. 29,6", f_gid:"ID del juego", optional:"(opcional)", f_units:"Unidades",
+  f_name:"Nombre de jugador", f_total:"Poder histórico (en millones)", f_total_ph:"ej. 29,6", f_gid:"ID del juego", optional:"(opcional)", f_units:"Unidades",
   add_unit:"+ Añadir unidad", del_profile:"Eliminar mi perfil", save:"Guardar cambios", join_btn:"Unirse",
   e_no_unit:"Añade al menos una unidad.", e_faction:"Elige una facción para {u}.", saved:"Guardado ✔", confirm_del:"Haz clic otra vez para confirmar",
   welcome_title:"¡Ya estás dentro!", welcome_link:"<b>Este es tu enlace personal de edición.</b> Guárdalo (en marcadores o envíatelo): es la única forma de editar tu perfil más tarde.",
@@ -269,6 +276,7 @@ es: { name:"Español",
   me_note:"¿Aún no estás en la lista? <a href=\"#/join\">Únete aquí</a>. ¿Perdiste tu enlace? Pregunta al admin.",
   err_name_len:"El nombre debe tener entre 2 y 30 caracteres.", err_name_taken:"Este nombre ya está en uso.", err_full:"La alianza está completa.", err_link:"Enlace no válido.", err_too_many:"Demasiadas unidades (máx. 30)." },
 pl: { name:"Polski",
+  gs_prog:"Postęp · 30 dni", gs_week:"W tym tygodniu", gs_units:"Jednostki",
   f_kills:"Łączne killi (dziś)", f_kills_hint:"Twoja obecna liczba killi z profilu w grze. Utrzymuje statystyki aktualne między synchronizacjami (afuns.cc ma ok. 6 dni opóźnienia).", err_kills_low:"Liczba killi nie może być niższa niż ostatnio zapisana.", src_self:"podane", src_afuns:"afuns.cc",
   gs_title:"Statystyki z gry", gs_score:"Punkty bitewne", gs_deaths:"Straty", gs_k7:"Killi · ostatnie 7 dni", gs_data:"Dane z {d} · źródło afuns.cc", gs_none:"Brak danych z gry dla tego ID — zwykle pojawiają się w ciągu kilku dni.", gs_trend:"Ostatnie 30 dni", gs_server:"Serwer", back:"← Wróć",
   f_gid_hint:"Wymagane: ONLINE ID z profilu dowódcy w grze.", err_gid_required:"ID z gry jest wymagane (tylko cyfry).", my_stats:"Moje statystyki z gry", upd_stats:"Aktualizuj moje statystyki", upd_done:"Zaktualizowano! Najnowsze dane: {d}.", upd_none:"Brak danych dla Twojego ID. Sprawdź je lub spróbuj jutro.", upd_fail:"Aktualizacja nie powiodła się, spróbuj później.",
@@ -277,16 +285,16 @@ pl: { name:"Polski",
   units_rule:"<b>Podawaj tylko swoje najsilniejsze jednostki.</b> Słabe jednostki krótko wytrzymują w walce i dają przeciwnikowi głównie darmowe killi.",
   nav_roster:"Członkowie", nav_stats:"Statystyki", nav_me:"Mój profil", nav_join:"Dołącz", loading:"Ładowanie…", load_error:"Nie udało się wczytać danych:",
   roster_title:"Członkowie", roster_sub:"{n} / {max} graczy · wolnych miejsc: {left}", search_ph:"Szukaj gracza…", all_units:"Wszystkie typy jednostek", all_factions:"Wszystkie frakcje",
-  sort_total:"Sortuj: moc całkowita", sort_unit:"Sortuj: moc jednostki", sort_name:"Sortuj: nazwa", sort_count:"Sortuj: liczba jednostek",
-  th_player:"Gracz", th_units:"Jednostki", th_total:"Moc całkowita", best_unit:"Najlepsza jednostka", x_power:"Moc: {x}",
+  sort_total:"Sortuj: moc historyczna", sort_unit:"Sortuj: moc jednostki", sort_name:"Sortuj: nazwa", sort_count:"Sortuj: liczba jednostek",
+  th_player:"Gracz", th_units:"Jednostki", th_total:"Moc historyczna", best_unit:"Najlepsza jednostka", x_power:"Moc: {x}",
   no_match:"Brak pasujących graczy.", no_players:"Brak graczy — dołącz jako pierwszy!",
-  stats_title:"Statystyki", stats_sub:"Typy jednostek w sojuszu", k_players:"Gracze", k_spots:"Wolne miejsca", k_total:"Moc całkowita", k_avg:"Średnia moc",
+  stats_title:"Statystyki", stats_sub:"Typy jednostek w sojuszu", k_players:"Gracze", k_spots:"Wolne miejsca", k_total:"Łączna moc", k_avg:"Średnia moc",
   c_players_type:"Gracze według typu jednostki", c_power_type:"Moc według typu jednostki", c_units_faction:"Jednostki według frakcji",
   th_unit_type:"Typ jednostki", th_players:"Gracze", th_pct:"% graczy", th_total_unit:"Łączna moc jednostek", th_best:"Najlepsza", no_data:"Brak danych.",
   cat_Land:"Ląd", cat_Air:"Powietrze", cat_Naval:"Morze",
   unit_ph:"Wybierz typ jednostki…", faction_ph:"Frakcja…", power_ph:"np. 6,7", power_tip:"Moc podawaj w <b>milionach</b>: wpisz 29,6 dla 29 600 000. Sprawdź pełną liczbę pod każdym polem.",
   me_title:"Mój profil", join_title:"Dołącz do listy", edit_sub:"Aktualizuj swoje jednostki i moc, kiedy chcesz.", join_sub:"Nie potrzebujesz konta. Dostaniesz osobisty link do późniejszej edycji profilu.",
-  f_name:"Nazwa gracza", f_total:"Moc całkowita (w milionach)", f_total_ph:"np. 29,6", f_gid:"ID w grze", optional:"(opcjonalnie)", f_units:"Jednostki",
+  f_name:"Nazwa gracza", f_total:"Moc historyczna (w milionach)", f_total_ph:"np. 29,6", f_gid:"ID w grze", optional:"(opcjonalnie)", f_units:"Jednostki",
   add_unit:"+ Dodaj jednostkę", del_profile:"Usuń mój profil", save:"Zapisz zmiany", join_btn:"Dołącz",
   e_no_unit:"Dodaj co najmniej jedną jednostkę.", e_faction:"Wybierz frakcję dla: {u}.", saved:"Zapisano ✔", confirm_del:"Kliknij ponownie, aby potwierdzić",
   welcome_title:"Jesteś na liście!", welcome_link:"<b>To jest Twój osobisty link do edycji.</b> Zapisz go (w zakładkach lub wyślij sobie): to jedyny sposób, aby później edytować profil.",
@@ -295,6 +303,7 @@ pl: { name:"Polski",
   me_note:"Nie ma Cię jeszcze na liście? <a href=\"#/join\">Dołącz tutaj</a>. Zgubiłeś link? Zapytaj admina.",
   err_name_len:"Nazwa musi mieć od 2 do 30 znaków.", err_name_taken:"Ta nazwa jest już zajęta.", err_full:"Sojusz jest pełny.", err_link:"Nieprawidłowy link.", err_too_many:"Za dużo jednostek (maks. 30)." },
 ru: { name:"Русский",
+  gs_prog:"Прогресс · 30 дней", gs_week:"За неделю", gs_units:"Отряды",
   f_kills:"Всего киллов (сегодня)", f_kills_hint:"Твоё текущее общее число киллов из профиля в игре. Поддерживает статистику актуальной между синхронизациями (afuns.cc отстаёт ~на 6 дней).", err_kills_low:"Число киллов не может быть меньше последнего сохранённого.", src_self:"указано", src_afuns:"afuns.cc",
   gs_title:"Игровая статистика", gs_score:"Очки сражений", gs_deaths:"Потери", gs_k7:"Киллы · последние 7 дней", gs_data:"Данные за {d} · источник afuns.cc", gs_none:"Пока нет игровых данных по этому ID — обычно они появляются через несколько дней.", gs_trend:"Последние 30 дней", gs_server:"Сервер", back:"← Назад",
   f_gid_hint:"Обязательно: ONLINE ID из профиля командира в игре.", err_gid_required:"ID в игре обязателен (только цифры).", my_stats:"Моя игровая статистика", upd_stats:"Обновить мою статистику", upd_done:"Обновлено! Последние данные: {d}.", upd_none:"Пока нет данных по твоему ID. Проверь его или попробуй завтра.", upd_fail:"Не удалось обновить, попробуй позже.",
@@ -303,16 +312,16 @@ ru: { name:"Русский",
   units_rule:"<b>Указывай только свои самые сильные отряды.</b> Слабые отряды недолго держатся в бою и в основном дарят врагу бесплатные киллы.",
   nav_roster:"Участники", nav_stats:"Статистика", nav_me:"Мой профиль", nav_join:"Вступить", loading:"Загрузка…", load_error:"Не удалось загрузить данные:",
   roster_title:"Участники", roster_sub:"{n} / {max} игроков · свободно мест: {left}", search_ph:"Найти игрока…", all_units:"Все типы войск", all_factions:"Все фракции",
-  sort_total:"Сортировка: общая мощь", sort_unit:"Сортировка: мощь отряда", sort_name:"Сортировка: имя", sort_count:"Сортировка: число отрядов",
-  th_player:"Игрок", th_units:"Отряды", th_total:"Общая мощь", best_unit:"Лучший отряд", x_power:"Мощь: {x}",
+  sort_total:"Сортировка: историческая мощь", sort_unit:"Сортировка: мощь отряда", sort_name:"Сортировка: имя", sort_count:"Сортировка: число отрядов",
+  th_player:"Игрок", th_units:"Отряды", th_total:"Историческая мощь", best_unit:"Лучший отряд", x_power:"Мощь: {x}",
   no_match:"Игроки не найдены.", no_players:"Пока нет игроков — будь первым!",
-  stats_title:"Статистика", stats_sub:"Типы войск в альянсе", k_players:"Игроки", k_spots:"Свободно мест", k_total:"Общая мощь", k_avg:"Средняя мощь",
+  stats_title:"Статистика", stats_sub:"Типы войск в альянсе", k_players:"Игроки", k_spots:"Свободно мест", k_total:"Суммарная мощь", k_avg:"Средняя мощь",
   c_players_type:"Игроки по типу войск", c_power_type:"Мощь по типу войск", c_units_faction:"Отряды по фракциям",
   th_unit_type:"Тип войск", th_players:"Игроки", th_pct:"% игроков", th_total_unit:"Общая мощь отрядов", th_best:"Лучший", no_data:"Пока нет данных.",
   cat_Land:"Суша", cat_Air:"Воздух", cat_Naval:"Флот",
   unit_ph:"Выбери тип войск…", faction_ph:"Фракция…", power_ph:"напр. 6.7", power_tip:"Мощь указывается в <b>миллионах</b>: пиши 29.6 для 29 600 000. Проверь полное число под каждым полем.",
   me_title:"Мой профиль", join_title:"Вступить в список", edit_sub:"Обновляй свои отряды и мощь в любое время.", join_sub:"Аккаунт не нужен. Ты получишь личную ссылку для редактирования профиля.",
-  f_name:"Имя игрока", f_total:"Общая мощь (в миллионах)", f_total_ph:"напр. 29.6", f_gid:"ID в игре", optional:"(необязательно)", f_units:"Отряды",
+  f_name:"Имя игрока", f_total:"Историческая мощь (в миллионах)", f_total_ph:"напр. 29.6", f_gid:"ID в игре", optional:"(необязательно)", f_units:"Отряды",
   add_unit:"+ Добавить отряд", del_profile:"Удалить мой профиль", save:"Сохранить", join_btn:"Вступить",
   e_no_unit:"Добавь хотя бы один отряд.", e_faction:"Выбери фракцию для {u}.", saved:"Сохранено ✔", confirm_del:"Нажми ещё раз для подтверждения",
   welcome_title:"Ты в списке!", welcome_link:"<b>Это твоя личная ссылка для редактирования.</b> Сохрани её (в закладки или отправь себе): только по ней можно потом изменить профиль.",
@@ -321,6 +330,7 @@ ru: { name:"Русский",
   me_note:"Ещё не в списке? <a href=\"#/join\">Вступить</a>. Потерял ссылку? Напиши админу.",
   err_name_len:"Имя должно содержать от 2 до 30 символов.", err_name_taken:"Это имя уже занято.", err_full:"Альянс заполнен.", err_link:"Недействительная ссылка.", err_too_many:"Слишком много отрядов (макс. 30)." },
 de: { name:"Deutsch",
+  gs_prog:"Verlauf · 30 Tage", gs_week:"Diese Woche", gs_units:"Einheiten",
   f_kills:"Gesamte Kills (heute)", f_kills_hint:"Deine aktuellen Gesamt-Kills aus deinem Spielprofil. Hält deine Statistik zwischen den Synchronisierungen aktuell (afuns.cc ist ~6 Tage verzögert).", err_kills_low:"Deine Kills können nicht niedriger sein als dein letzter gespeicherter Wert.", src_self:"angegeben", src_afuns:"afuns.cc",
   gs_title:"Spielstatistiken", gs_score:"Kampfpunkte", gs_deaths:"Verluste", gs_k7:"Kills · letzte 7 Tage", gs_data:"Daten vom {d} · Quelle afuns.cc", gs_none:"Noch keine Spieldaten für diese ID — sie erscheinen meist innerhalb weniger Tage.", gs_trend:"Letzte 30 Tage", gs_server:"Server", back:"← Zurück",
   f_gid_hint:"Pflichtfeld: die ONLINE ID aus deinem Kommandantenprofil im Spiel.", err_gid_required:"Die Spiel-ID ist Pflicht (nur Ziffern).", my_stats:"Meine Spielstatistiken", upd_stats:"Meine Spielstatistiken aktualisieren", upd_done:"Aktualisiert! Neueste Daten: {d}.", upd_none:"Noch keine Daten für deine ID. Prüfe sie oder versuche es morgen erneut.", upd_fail:"Aktualisierung fehlgeschlagen, versuche es später.",
@@ -329,8 +339,8 @@ de: { name:"Deutsch",
   units_rule:"<b>Trage nur deine stärksten Einheiten ein.</b> Schwache Einheiten halten im Kampf nicht lange durch und schenken dem Gegner vor allem kostenlose Kills.",
   nav_roster:"Mitglieder", nav_stats:"Statistiken", nav_me:"Mein Profil", nav_join:"Beitreten", loading:"Wird geladen…", load_error:"Daten konnten nicht geladen werden:",
   roster_title:"Mitglieder", roster_sub:"{n} / {max} Spieler · {left} Plätze frei", search_ph:"Spieler suchen…", all_units:"Alle Einheitentypen", all_factions:"Alle Fraktionen",
-  sort_total:"Sortieren: Gesamtstärke", sort_unit:"Sortieren: Einheitenstärke", sort_name:"Sortieren: Name", sort_count:"Sortieren: Anzahl Einheiten",
-  th_player:"Spieler", th_units:"Einheiten", th_total:"Gesamtstärke", best_unit:"Beste Einheit", x_power:"Stärke {x}",
+  sort_total:"Sortieren: historische Stärke", sort_unit:"Sortieren: Einheitenstärke", sort_name:"Sortieren: Name", sort_count:"Sortieren: Anzahl Einheiten",
+  th_player:"Spieler", th_units:"Einheiten", th_total:"Historische Stärke", best_unit:"Beste Einheit", x_power:"Stärke {x}",
   no_match:"Kein Spieler gefunden.", no_players:"Noch keine Spieler — sei der Erste!",
   stats_title:"Statistiken", stats_sub:"Gespielte Einheitentypen in der Allianz", k_players:"Spieler", k_spots:"Freie Plätze", k_total:"Gesamtstärke", k_avg:"Durchschnittliche Stärke",
   c_players_type:"Spieler pro Einheitentyp", c_power_type:"Stärke pro Einheitentyp", c_units_faction:"Einheiten pro Fraktion",
@@ -338,7 +348,7 @@ de: { name:"Deutsch",
   cat_Land:"Land", cat_Air:"Luft", cat_Naval:"See",
   unit_ph:"Einheitentyp wählen…", faction_ph:"Fraktion…", power_ph:"z. B. 6,7", power_tip:"Stärke in <b>Millionen</b> angeben: 29,6 für 29.600.000. Prüfe die vollständige Zahl unter jedem Feld.",
   me_title:"Mein Profil", join_title:"Der Liste beitreten", edit_sub:"Aktualisiere deine Einheiten und Stärke, wann du willst.", join_sub:"Kein Konto nötig. Du bekommst einen persönlichen Link, um dein Profil später zu bearbeiten.",
-  f_name:"Spielername", f_total:"Gesamtstärke (in Millionen)", f_total_ph:"z. B. 29,6", f_gid:"Spiel-ID", optional:"(optional)", f_units:"Einheiten",
+  f_name:"Spielername", f_total:"Historische Stärke (in Millionen)", f_total_ph:"z. B. 29,6", f_gid:"Spiel-ID", optional:"(optional)", f_units:"Einheiten",
   add_unit:"+ Einheit hinzufügen", del_profile:"Mein Profil löschen", save:"Speichern", join_btn:"Beitreten",
   e_no_unit:"Füge mindestens eine Einheit hinzu.", e_faction:"Wähle eine Fraktion für {u}.", saved:"Gespeichert ✔", confirm_del:"Zum Bestätigen erneut klicken",
   welcome_title:"Du bist dabei!", welcome_link:"<b>Das ist dein persönlicher Bearbeitungslink.</b> Speichere ihn (als Lesezeichen oder schick ihn dir selbst): Nur damit kannst du dein Profil später bearbeiten.",
@@ -347,6 +357,7 @@ de: { name:"Deutsch",
   me_note:"Noch nicht auf der Liste? <a href=\"#/join\">Hier beitreten</a>. Link verloren? Frag den Admin.",
   err_name_len:"Der Name muss 2 bis 30 Zeichen lang sein.", err_name_taken:"Dieser Name ist bereits vergeben.", err_full:"Die Allianz ist voll.", err_link:"Ungültiger Link.", err_too_many:"Zu viele Einheiten (max. 30)." },
 tr: { name:"Türkçe",
+  gs_prog:"İlerleme · 30 gün", gs_week:"Bu hafta", gs_units:"Birlikler",
   f_kills:"Toplam kill (bugün)", f_kills_hint:"Oyun içi profilindeki güncel toplam kill sayın. Senkronizasyonlar arasında istatistiklerini güncel tutar (afuns.cc ~6 gün gecikmeli).", err_kills_low:"Kill sayın son kaydedilen toplamdan düşük olamaz.", src_self:"girildi", src_afuns:"afuns.cc",
   gs_title:"Oyun istatistikleri", gs_score:"Savaş puanı", gs_deaths:"Kayıplar", gs_k7:"Kill · son 7 gün", gs_data:"{d} verisi · kaynak afuns.cc", gs_none:"Bu ID için henüz oyun verisi yok — genelde birkaç gün içinde görünür.", gs_trend:"Son 30 gün", gs_server:"Sunucu", back:"← Geri",
   f_gid_hint:"Zorunlu: oyundaki komutan profilinde görünen ONLINE ID.", err_gid_required:"Oyun içi ID zorunludur (sadece rakam).", my_stats:"Oyun istatistiklerim", upd_stats:"Oyun istatistiklerimi güncelle", upd_done:"Güncellendi! Son veriler: {d}.", upd_none:"ID'n için henüz veri yok. Kontrol et veya yarın tekrar dene.", upd_fail:"Güncelleme başarısız, daha sonra tekrar dene.",
@@ -355,8 +366,8 @@ tr: { name:"Türkçe",
   units_rule:"<b>Sadece en güçlü birliklerini yaz.</b> Düşük güçlü birlikler savaşta uzun dayanmaz ve rakibe çoğunlukla bedava kill verir.",
   nav_roster:"Üyeler", nav_stats:"İstatistikler", nav_me:"Profilim", nav_join:"Katıl", loading:"Yükleniyor…", load_error:"Veriler yüklenemedi:",
   roster_title:"Üyeler", roster_sub:"{n} / {max} oyuncu · {left} boş yer", search_ph:"Oyuncu ara…", all_units:"Tüm birlik türleri", all_factions:"Tüm fraksiyonlar",
-  sort_total:"Sırala: toplam güç", sort_unit:"Sırala: birlik gücü", sort_name:"Sırala: isim", sort_count:"Sırala: birlik sayısı",
-  th_player:"Oyuncu", th_units:"Birlikler", th_total:"Toplam güç", best_unit:"En iyi birlik", x_power:"{x} gücü",
+  sort_total:"Sırala: tarihi güç", sort_unit:"Sırala: birlik gücü", sort_name:"Sırala: isim", sort_count:"Sırala: birlik sayısı",
+  th_player:"Oyuncu", th_units:"Birlikler", th_total:"Tarihi güç", best_unit:"En iyi birlik", x_power:"{x} gücü",
   no_match:"Eşleşen oyuncu yok.", no_players:"Henüz oyuncu yok — ilk sen katıl!",
   stats_title:"İstatistikler", stats_sub:"İttifakta oynanan birlik türleri", k_players:"Oyuncular", k_spots:"Boş yer", k_total:"Toplam güç", k_avg:"Ortalama güç",
   c_players_type:"Birlik türüne göre oyuncular", c_power_type:"Birlik türüne göre güç", c_units_faction:"Fraksiyona göre birlikler",
@@ -364,7 +375,7 @@ tr: { name:"Türkçe",
   cat_Land:"Kara", cat_Air:"Hava", cat_Naval:"Deniz",
   unit_ph:"Birlik türü seç…", faction_ph:"Fraksiyon…", power_ph:"örn. 6.7", power_tip:"Güç <b>milyon</b> cinsinden: 29.600.000 için 29.6 yaz. Her kutunun altındaki tam sayıyı kontrol et.",
   me_title:"Profilim", join_title:"Listeye katıl", edit_sub:"Birliklerini ve gücünü istediğin zaman güncelle.", join_sub:"Hesap gerekmez. Profilini sonra düzenlemen için kişisel bir bağlantı alacaksın.",
-  f_name:"Oyuncu adı", f_total:"Toplam güç (milyon olarak)", f_total_ph:"örn. 29.6", f_gid:"Oyun içi ID", optional:"(isteğe bağlı)", f_units:"Birlikler",
+  f_name:"Oyuncu adı", f_total:"Tarihi güç (milyon olarak)", f_total_ph:"örn. 29.6", f_gid:"Oyun içi ID", optional:"(isteğe bağlı)", f_units:"Birlikler",
   add_unit:"+ Birlik ekle", del_profile:"Profilimi sil", save:"Kaydet", join_btn:"Katıl",
   e_no_unit:"En az bir birlik ekle.", e_faction:"{u} için bir fraksiyon seç.", saved:"Kaydedildi ✔", confirm_del:"Onaylamak için tekrar tıkla",
   welcome_title:"Listeye katıldın!", welcome_link:"<b>Bu senin kişisel düzenleme bağlantın.</b> Kaydet (yer imlerine ekle veya kendine gönder): profilini daha sonra düzenlemenin tek yolu bu.",
@@ -373,6 +384,7 @@ tr: { name:"Türkçe",
   me_note:"Henüz listede değil misin? <a href=\"#/join\">Buradan katıl</a>. Bağlantını mı kaybettin? Yöneticiye sor.",
   err_name_len:"İsim 2 ile 30 karakter arasında olmalı.", err_name_taken:"Bu isim zaten alınmış.", err_full:"İttifak dolu.", err_link:"Geçersiz bağlantı.", err_too_many:"Çok fazla birlik (en fazla 30)." },
 ar: { name:"العربية",
+  gs_prog:"التقدّم · 30 يوماً", gs_week:"هذا الأسبوع", gs_units:"الوحدات",
   f_kills:"إجمالي القتلات (اليوم)", f_kills_hint:"إجمالي قتلاتك الحالي من ملفك داخل اللعبة. يحافظ على تحديث إحصائياتك بين المزامنات (afuns.cc متأخر بنحو 6 أيام).", err_kills_low:"لا يمكن أن تكون قتلاتك أقل من آخر إجمالي مسجّل.", src_self:"مُدخل", src_afuns:"afuns.cc",
   gs_title:"إحصائيات اللعبة", gs_score:"نقاط المعركة", gs_deaths:"الخسائر", gs_k7:"القتلات · آخر 7 أيام", gs_data:"بيانات {d} · المصدر afuns.cc", gs_none:"لا توجد بيانات للعبة لهذا المعرّف بعد — تظهر عادة خلال أيام قليلة.", gs_trend:"آخر 30 يوماً", gs_server:"الخادم", back:"→ رجوع",
   f_gid_hint:"إلزامي: معرّف ONLINE ID الظاهر في ملف القائد داخل اللعبة.", err_gid_required:"المعرّف داخل اللعبة إلزامي (أرقام فقط).", my_stats:"إحصائياتي في اللعبة", upd_stats:"تحديث إحصائياتي", upd_done:"تم التحديث! أحدث البيانات: {d}.", upd_none:"لا توجد بيانات لمعرّفك بعد. تحقّق منه أو حاول غداً.", upd_fail:"فشل التحديث، حاول لاحقاً.",
@@ -381,16 +393,16 @@ ar: { name:"العربية",
   units_rule:"<b>أضف أقوى وحداتك فقط.</b> الوحدات ذات القوة المنخفضة لا تصمد طويلاً في المعركة وتمنح العدو غالباً قتلات مجانية.",
   nav_roster:"الأعضاء", nav_stats:"الإحصائيات", nav_me:"ملفي", nav_join:"انضم", loading:"جارٍ التحميل…", load_error:"تعذّر تحميل البيانات:",
   roster_title:"الأعضاء", roster_sub:"{n} / {max} لاعب · {left} مكان متبقٍ", search_ph:"ابحث عن لاعب…", all_units:"كل أنواع الوحدات", all_factions:"كل الفصائل",
-  sort_total:"ترتيب: القوة الإجمالية", sort_unit:"ترتيب: قوة الوحدة", sort_name:"ترتيب: الاسم", sort_count:"ترتيب: عدد الوحدات",
-  th_player:"اللاعب", th_units:"الوحدات", th_total:"القوة الإجمالية", best_unit:"أفضل وحدة", x_power:"قوة {x}",
+  sort_total:"ترتيب: القوة التاريخية", sort_unit:"ترتيب: قوة الوحدة", sort_name:"ترتيب: الاسم", sort_count:"ترتيب: عدد الوحدات",
+  th_player:"اللاعب", th_units:"الوحدات", th_total:"القوة التاريخية", best_unit:"أفضل وحدة", x_power:"قوة {x}",
   no_match:"لا يوجد لاعب مطابق.", no_players:"لا يوجد لاعبون بعد — كن أول من ينضم!",
-  stats_title:"الإحصائيات", stats_sub:"أنواع الوحدات المستخدمة في التحالف", k_players:"اللاعبون", k_spots:"الأماكن المتبقية", k_total:"القوة الإجمالية", k_avg:"متوسط القوة",
+  stats_title:"الإحصائيات", stats_sub:"أنواع الوحدات المستخدمة في التحالف", k_players:"اللاعبون", k_spots:"الأماكن المتبقية", k_total:"القوة المجمّعة", k_avg:"متوسط القوة",
   c_players_type:"اللاعبون حسب نوع الوحدة", c_power_type:"القوة حسب نوع الوحدة", c_units_faction:"الوحدات حسب الفصيل",
   th_unit_type:"نوع الوحدة", th_players:"اللاعبون", th_pct:"% من اللاعبين", th_total_unit:"إجمالي قوة الوحدات", th_best:"الأفضل", no_data:"لا توجد بيانات بعد.",
   cat_Land:"بري", cat_Air:"جوي", cat_Naval:"بحري",
   unit_ph:"اختر نوع الوحدة…", faction_ph:"الفصيل…", power_ph:"مثال: 6.7", power_tip:"القوة تُكتب <b>بالملايين</b>: اكتب 29.6 لتعني 29,600,000. تحقّق من الرقم الكامل الظاهر تحت كل خانة.",
   me_title:"ملفي", join_title:"انضم إلى القائمة", edit_sub:"حدّث وحداتك وقوتك متى شئت.", join_sub:"لا حاجة لحساب. ستحصل على رابط شخصي لتعديل ملفك لاحقاً.",
-  f_name:"اسم اللاعب", f_total:"القوة الإجمالية (بالملايين)", f_total_ph:"مثال: 29.6", f_gid:"المعرّف داخل اللعبة", optional:"(اختياري)", f_units:"الوحدات",
+  f_name:"اسم اللاعب", f_total:"القوة التاريخية (بالملايين)", f_total_ph:"مثال: 29.6", f_gid:"المعرّف داخل اللعبة", optional:"(اختياري)", f_units:"الوحدات",
   add_unit:"+ أضف وحدة", del_profile:"احذف ملفي", save:"حفظ التغييرات", join_btn:"انضم",
   e_no_unit:"أضف وحدة واحدة على الأقل.", e_faction:"اختر فصيلاً لـ {u}.", saved:"تم الحفظ ✔", confirm_del:"اضغط مرة أخرى للتأكيد",
   welcome_title:"لقد انضممت!", welcome_link:"<b>هذا رابط التعديل الشخصي الخاص بك.</b> احفظه (في المفضلة أو أرسله لنفسك): إنه الطريقة الوحيدة لتعديل ملفك لاحقاً.",
@@ -399,6 +411,7 @@ ar: { name:"العربية",
   me_note:"لست في القائمة بعد؟ <a href=\"#/join\">انضم من هنا</a>. فقدت رابطك؟ اسأل المشرف.",
   err_name_len:"يجب أن يتكون الاسم من 2 إلى 30 حرفاً.", err_name_taken:"هذا الاسم مستخدم بالفعل.", err_full:"التحالف ممتلئ.", err_link:"رابط غير صالح.", err_too_many:"عدد كبير جداً من الوحدات (30 كحد أقصى)." },
 vi: { name:"Tiếng Việt",
+  gs_prog:"Tiến độ · 30 ngày", gs_week:"Tuần này", gs_units:"Đơn vị",
   f_kills:"Tổng kill (hôm nay)", f_kills_hint:"Tổng kill hiện tại trong hồ sơ game của bạn. Giúp chỉ số luôn mới giữa các lần đồng bộ (afuns.cc trễ khoảng 6 ngày).", err_kills_low:"Số kill không thể thấp hơn tổng đã ghi nhận lần trước.", src_self:"tự nhập", src_afuns:"afuns.cc",
   gs_title:"Chỉ số trong game", gs_score:"Điểm chiến đấu", gs_deaths:"Thương vong", gs_k7:"Kill · 7 ngày qua", gs_data:"Dữ liệu ngày {d} · nguồn afuns.cc", gs_none:"Chưa có dữ liệu game cho ID này — thường sẽ có sau vài ngày.", gs_trend:"30 ngày qua", gs_server:"Máy chủ", back:"← Quay lại",
   f_gid_hint:"Bắt buộc: ONLINE ID hiển thị trong hồ sơ chỉ huy trong game.", err_gid_required:"ID trong game là bắt buộc (chỉ chữ số).", my_stats:"Chỉ số game của tôi", upd_stats:"Cập nhật chỉ số game", upd_done:"Đã cập nhật! Dữ liệu mới nhất: {d}.", upd_none:"Chưa có dữ liệu cho ID của bạn. Hãy kiểm tra hoặc thử lại vào ngày mai.", upd_fail:"Cập nhật thất bại, hãy thử lại sau.",
@@ -407,8 +420,8 @@ vi: { name:"Tiếng Việt",
   units_rule:"<b>Chỉ ghi những đơn vị mạnh nhất của bạn.</b> Đơn vị lực chiến thấp không trụ được lâu trong trận và chủ yếu tặng kill miễn phí cho đối thủ.",
   nav_roster:"Thành viên", nav_stats:"Thống kê", nav_me:"Hồ sơ của tôi", nav_join:"Tham gia", loading:"Đang tải…", load_error:"Không thể tải dữ liệu:",
   roster_title:"Thành viên", roster_sub:"{n} / {max} người chơi · còn {left} chỗ", search_ph:"Tìm người chơi…", all_units:"Tất cả loại quân", all_factions:"Tất cả phe",
-  sort_total:"Sắp xếp: tổng lực chiến", sort_unit:"Sắp xếp: lực chiến đơn vị", sort_name:"Sắp xếp: tên", sort_count:"Sắp xếp: số đơn vị",
-  th_player:"Người chơi", th_units:"Đơn vị", th_total:"Tổng lực chiến", best_unit:"Đơn vị mạnh nhất", x_power:"Lực chiến {x}",
+  sort_total:"Sắp xếp: lực chiến lịch sử", sort_unit:"Sắp xếp: lực chiến đơn vị", sort_name:"Sắp xếp: tên", sort_count:"Sắp xếp: số đơn vị",
+  th_player:"Người chơi", th_units:"Đơn vị", th_total:"Lực chiến lịch sử", best_unit:"Đơn vị mạnh nhất", x_power:"Lực chiến {x}",
   no_match:"Không tìm thấy người chơi.", no_players:"Chưa có ai — hãy là người đầu tiên!",
   stats_title:"Thống kê", stats_sub:"Các loại quân trong liên minh", k_players:"Người chơi", k_spots:"Chỗ trống", k_total:"Tổng lực chiến", k_avg:"Lực chiến trung bình",
   c_players_type:"Người chơi theo loại quân", c_power_type:"Lực chiến theo loại quân", c_units_faction:"Đơn vị theo phe",
@@ -416,7 +429,7 @@ vi: { name:"Tiếng Việt",
   cat_Land:"Mặt đất", cat_Air:"Trên không", cat_Naval:"Hải quân",
   unit_ph:"Chọn loại quân…", faction_ph:"Phe…", power_ph:"vd. 6.7", power_tip:"Lực chiến tính bằng <b>triệu</b>: nhập 29.6 cho 29.600.000. Kiểm tra số đầy đủ hiện dưới mỗi ô.",
   me_title:"Hồ sơ của tôi", join_title:"Tham gia danh sách", edit_sub:"Cập nhật đơn vị và lực chiến bất cứ lúc nào.", join_sub:"Không cần tài khoản. Bạn sẽ nhận một liên kết riêng để sửa hồ sơ sau này.",
-  f_name:"Tên người chơi", f_total:"Tổng lực chiến (triệu)", f_total_ph:"vd. 29.6", f_gid:"ID trong game", optional:"(không bắt buộc)", f_units:"Đơn vị",
+  f_name:"Tên người chơi", f_total:"Lực chiến lịch sử (triệu)", f_total_ph:"vd. 29.6", f_gid:"ID trong game", optional:"(không bắt buộc)", f_units:"Đơn vị",
   add_unit:"+ Thêm đơn vị", del_profile:"Xóa hồ sơ của tôi", save:"Lưu thay đổi", join_btn:"Tham gia",
   e_no_unit:"Hãy thêm ít nhất một đơn vị.", e_faction:"Hãy chọn phe cho {u}.", saved:"Đã lưu ✔", confirm_del:"Nhấn lần nữa để xác nhận",
   welcome_title:"Bạn đã tham gia!", welcome_link:"<b>Đây là liên kết riêng để sửa hồ sơ của bạn.</b> Hãy lưu lại (đánh dấu trang hoặc gửi cho chính mình): đây là cách duy nhất để sửa hồ sơ sau này.",
@@ -517,64 +530,72 @@ const unitOptions = sel => ["Land","Air","Naval"].concat([...new Set(unitTypes.m
     `<option value="${t.id}" ${sel === t.id ? "selected" : ""}>${esc(t.name)}</option>`).join("")}</optgroup>` : ""; }).join("");
 
 /* ---------------- GAME STATS CARD ---------------- */
-async function renderGameCard(el, gid, pid){
-  if (!gid) { el.innerHTML = ""; return; }
-  const since = new Date(); since.setDate(since.getDate() - 45);
-  const [{ data }, rep] = await Promise.all([
-    sb.from("game_stats").select("*").eq("game_id", gid).gte("day", since.toISOString().slice(0, 10)).order("day"),
-    pid ? sb.from("player_reports").select("*").eq("player_id", pid).order("day", { ascending: false }).limit(1) : Promise.resolve({ data: [] })
-  ]);
-  const rows = data || [];
-  const mine = rep.data && rep.data[0];
+async function renderGameCard(el, gid, pid, title){
   const pl = players.find(x => x.id === pid);
-  const srcBlock = last => (mine || (pl && pl.total_power != null)) ? `<div class="gs2">
-      <div><small>${t("src_self")}${mine ? " · " + fmtDate(mine.day) : ""}</small>${t("th_kills")} <b>${mine ? fmt(mine.kills) : "—"}</b> · ${t("th_total")} <b>${fmt(pl ? pl.total_power : null)}</b></div>
-      ${last ? `<div><small>${t("src_afuns")} · ${fmtDate(last.day)}</small>${t("th_kills")} <b>${fmt(last.kills)}</b> · ${t("th_total")} <b>${fmt(last.power)}</b></div>` : ""}</div>` : "";
-  if (!rows.length && mine) { el.innerHTML = `<div class="gcard">${srcBlock(null)}<div class="gf">${t("gs_none")}</div></div>`; return; }
-  if (!rows.length) { el.innerHTML = `<div class="gcard"><div class="gf" style="padding:16px 18px">${t("gs_none")}</div></div>`; return; }
-  const last = rows[rows.length - 1];
-  const d7 = new Date(last.day + "T12:00:00"); d7.setDate(d7.getDate() - 7);
-  const base = [...rows].reverse().find(r => new Date(r.day + "T12:00:00") <= d7);
-  const k7 = base ? last.kills - base.kills : null;
-  el.innerHTML = `<div class="gcard">
-    <div class="gh"><div>${last.alliance ? `<span class="tag">${esc(last.alliance)}</span>` : ""}<b>${esc(last.nick || "")}</b></div>
-      <small>ID ${esc(gid)}</small></div>
-    <div class="gt">
-      <div><small>${t("th_total")}</small><b>${fmt(last.power)}</b></div>
-      <div><small>${t("th_kills")}</small><b>${fmt(last.kills)}</b>${k7 != null ? `<em>+${fmt(k7)} · 7j</em>` : ""}</div>
-      <div><small>${t("gs_score")}</small><b>${fmt(last.score)}</b></div>
-      <div><small>${t("gs_deaths")}</small><b>${fmt(last.deaths)}</b></div>
+  const since = new Date(); since.setDate(since.getDate() - 45);
+  const [gs, rp] = await Promise.all([
+    gid ? sb.from("game_stats").select("*").eq("game_id", gid).gte("day", since.toISOString().slice(0, 10)).order("day") : Promise.resolve({ data: [] }),
+    pid ? sb.from("player_reports").select("*").eq("player_id", pid).gte("day", since.toISOString().slice(0, 10)).order("day") : Promise.resolve({ data: [] })
+  ]);
+  const rows = gs.data || [], reps = rp.data || [];
+  const last = rows[rows.length - 1] || null, mine = reps[reps.length - 1] || null;
+  // kills timeline from both sources (declared entries are more recent)
+  const kt = {}; rows.forEach(r => kt[r.day] = r.kills); reps.forEach(r => kt[r.day] = r.kills);
+  const kd = Object.keys(kt).sort(), klast = kd.length ? kd[kd.length - 1] : null;
+  const kNow = klast ? kt[klast] : null;
+  const wk = new Date((klast || "2000-01-01") + "T12:00:00"); wk.setDate(wk.getDate() - 7);
+  const kBase = [...kd].reverse().find(d => new Date(d + "T12:00:00") <= wk);
+  const k7 = kBase != null ? kNow - kt[kBase] : null;
+  const hp = last && last.max_power ? last.max_power : (pl ? pl.total_power : null);
+  const sub = [last && last.nick && last.nick !== title ? esc(last.nick) : "", gid ? "ID " + esc(gid) : ""].filter(Boolean).join(" · ");
+  const srcLine = [mine ? `${t("th_kills")} : ${t("src_self")} ${fmtDate(mine.day)}` : "", last ? `afuns.cc ${fmtDate(last.day)}` : ""].filter(Boolean).join(" · ");
+  el.innerHTML = `<div class="pcard">
+    <div class="ph">
+      <div class="pav">${esc(((title || (last && last.nick) || "?").replace(/[^\p{L}\p{N}]/gu, "") || "?").slice(0, 1).toUpperCase())}</div>
+      <div><div class="pn">${last && last.alliance ? `<span class="tag">${esc(last.alliance)}</span>` : ""}${esc(title || (last && last.nick) || "")}</div>
+      ${sub ? `<div class="ps">${sub}</div>` : ""}</div>
     </div>
-    ${srcBlock(last)}
-    ${rows.length > 1 && window.Chart ? `<div class="gc"><small class="note">${t("gs_trend")}</small><div class="chartbox"><canvas></canvas></div></div>` : ""}
-    <div class="gf">${t("gs_data", { d: fmtDate(last.day) })}</div></div>`;
-  if (k7 != null) el.querySelector(".gt em").textContent = "+" + fmt(k7) + " · " + t("gs_k7").split("·").pop().trim();
+    <div class="pk">
+      <div><small>${t("th_total")}</small><b>${fmt(hp)}</b></div>
+      <div><small>${t("th_kills")}</small><b>${fmt(kNow)}</b>${k7 != null ? `<em>+${fmt(k7)} · ${t("gs_week").toLowerCase()}</em>` : ""}</div>
+      <div><small>${t("gs_score")}</small><b>${fmt(last ? last.score : null)}</b></div>
+      <div><small>${t("gs_deaths")}</small><b>${fmt(last ? last.deaths : null)}</b></div>
+    </div>
+    ${kd.length > 1 && window.Chart ? `<div class="pc">
+      <div class="pct"><span>${t("gs_prog")}</span><span class="seg"><button data-m="k" class="on">${t("th_kills")}</button><button data-m="p">${t("th_total")}</button></span></div>
+      <div class="chartbox"><canvas></canvas></div></div>` : ""}
+    ${!rows.length && !mine ? `<div class="pf">${t("gs_none")}</div>` : `<div class="pf">${srcLine}</div>`}
+  </div>`;
   const cv = el.querySelector("canvas");
-  if (cv) {
-    const r30 = rows.slice(-30);
-    charts.push(new Chart(cv, { type: "line",
-      data: { labels: r30.map(r => fmtDate(r.day)), datasets: [
-        { label: t("th_total"), data: r30.map(r => r.power), borderColor: "#101415", backgroundColor: "#101415", yAxisID: "y", tension: .25, pointRadius: 0, borderWidth: 2 },
-        { label: t("th_kills"), data: r30.map(r => r.kills), borderColor: "#1f9e9a", backgroundColor: "#1f9e9a", yAxisID: "y1", tension: .25, pointRadius: 0, borderWidth: 2 } ] },
+  if (!cv) return;
+  let ch;
+  const draw = m => {
+    if (ch) ch.destroy();
+    const pts = m === "k" ? kd.slice(-30).map(d => ({ d, v: kt[d] })) : rows.slice(-30).filter(r => r.max_power != null).map(r => ({ d: r.day, v: r.max_power }));
+    const col = m === "k" ? "#1f9e9a" : "#101415";
+    ch = new Chart(cv, { type: "line",
+      data: { labels: pts.map(x => fmtDate(x.d)), datasets: [{ data: pts.map(x => x.v), borderColor: col, backgroundColor: col + "1f", fill: true, tension: .3, pointRadius: 0, pointHoverRadius: 4, borderWidth: 2.5 }] },
       options: { maintainAspectRatio: false, interaction: { mode: "index", intersect: false },
-        plugins: { legend: { position: "bottom", labels: { boxWidth: 10, font: { size: 11 } } },
-          tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${fmt(c.parsed.y)}` } } },
-        scales: { x: { ticks: { maxTicksLimit: 6, font: { size: 10 } }, grid: { display: false } },
-          y: { position: "left", ticks: { callback: v => compact(v), font: { size: 10 } } },
-          y1: { position: "right", grid: { display: false }, ticks: { callback: v => compact(v), font: { size: 10 }, color: "#178581" } } } } }));
-  }
+        plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => " " + fmt(c.parsed.y) } } },
+        scales: { x: { ticks: { maxTicksLimit: 5, font: { size: 10 } }, grid: { display: false } },
+                  y: { ticks: { callback: v => compact(v), font: { size: 10 }, maxTicksLimit: 5 }, grid: { color: "#eef1f1" } } } } });
+    charts.push(ch);
+  };
+  el.querySelectorAll(".seg button").forEach(b => b.onclick = () => { el.querySelectorAll(".seg button").forEach(x => x.classList.toggle("on", x === b)); draw(b.dataset.m); });
+  draw("k");
 }
 
 /* ---------------- PLAYER PAGE ---------------- */
 async function renderPlayer(id){
   const p = players.find(x => x.id === id);
   if (!p) { location.hash = "#/"; return; }
-  app.innerHTML = `<p><a href="#/" class="note">${t("back")}</a></p>
-    <h1>${esc(p.name)}</h1>
-    <p class="sub">${t("th_total")} : <b>${fmt(p.total_power)}</b></p>
-    <div class="panel"><div class="chips">${p.units.map(u => `<span class="chip">${esc(unitName(u.unit_type_id))}${facTag(u.faction)}${u.power != null ? `<em>${fmt(u.power)}</em>` : ""}</span>`).join("")}</div></div>
-    <div id="gcard"></div>`;
-  renderGameCard(app.querySelector("#gcard"), p.game_id, p.id);
+  app.innerHTML = `<p style="margin:0 0 14px"><a href="#/" class="note">${t("back")}</a></p>
+    <div id="gcard"></div>
+    <div class="panel ulist"><h2>${t("gs_units")}</h2>
+      ${p.units.map(u => `<div class="urow"><span>${esc(unitName(u.unit_type_id))}${facTag(u.faction)}</span><b>${fmt(u.power)}</b></div>`).join("")}
+      <div class="urow utot"><span>${t("th_total")} <span class="note">(${t("src_self")})</span></span><b>${fmt(p.total_power)}</b></div>
+    </div>`;
+  renderGameCard(app.querySelector("#gcard"), p.game_id, p.id, p.name);
 }
 
 /* ---------------- ROUTER ---------------- */
@@ -621,17 +642,18 @@ function renderRoster(){
         <th class="hide-sm">#</th>
         <th data-k="name">${t("th_player")}</th>
         <th class="units-h" data-k="count">${t("th_units")}</th>
-        <th class="num" data-k="unit" id="unit-th"></th>
+        <th class="num" data-k="unit" id="unit-th" ${filterUnit || filterFac ? "" : 'style="display:none"'}></th>
         <th class="num" data-k="kills">${t("th_kills")}</th>
         <th class="num" data-k="total">${t("th_total")}</th>
       </tr></thead>
       <tbody id="tb"></tbody>
     </table></div>`;
   const q = app.querySelector("#q"), us = app.querySelector("#unit"), ss = app.querySelector("#sort"), fs = app.querySelector("#fac");
-  fs.onchange = () => { filterFac = fs.value; drawRows(); };
+  fs.onchange = () => { filterFac = fs.value; reRoster(); drawRows(); };
   ss.value = sortKey;
   q.oninput = () => { search = q.value; drawRows(); };
-  us.onchange = () => { filterUnit = us.value; if (filterUnit && sortKey === "total") { sortKey = "unit"; sortDir = -1; ss.value = "unit"; } drawRows(); };
+  us.onchange = () => { filterUnit = us.value; if (filterUnit && sortKey === "total") { sortKey = "unit"; sortDir = -1; ss.value = "unit"; } reRoster(); drawRows(); };
+  const reRoster = () => { const th = document.getElementById("unit-th"); th.style.display = (filterUnit || filterFac) ? "" : "none"; };
   ss.onchange = () => { sortKey = ss.value; sortDir = sortKey === "name" ? 1 : -1; drawRows(); };
   app.querySelectorAll("th[data-k]").forEach(th => th.onclick = () => {
     const k = th.dataset.k;
@@ -679,10 +701,10 @@ function drawRows(){
   tb.innerHTML = rows.map((p, i) => `
     <tr class="${i === 0 ? "top1" : ""} clickrow" data-pid="${esc(p.id)}">
       <td class="rank hide-sm">${i + 1}</td>
-      <td class="name"><a href="#/player/${esc(p.id)}">${esc(p.name)}</a>${p.game_id ? `<div class="note">ID ${esc(p.game_id)}${p.stat && p.stat.nick && p.stat.nick !== p.name ? " · " + esc(p.stat.nick) : ""}</div>` : ""}</td>
+      <td class="name"><a href="#/player/${esc(p.id)}">${esc(p.name)}</a></td>
       <td class="units"><div class="chips">${p.units.map(u =>
         `<span class="chip ${(filterUnit || filterFac) && matchU(u) ? "hl" : ""}">${esc(unitName(u.unit_type_id))}${facTag(u.faction)}${u.power != null ? `<em>${fmt(u.power)}</em>` : ""}</span>`).join("")}</div></td>
-      <td class="num">${fmt(unitPowerOf(p))}</td>
+      ${filterUnit || filterFac ? `<td class="num">${fmt(unitPowerOf(p))}</td>` : ""}
       <td class="num" title="${p.latest ? esc(fmtDate(p.latest.day) + " · " + t(p.latest.src === "self" ? "src_self" : "src_afuns")) : ""}">${fmt(p.latest ? p.latest.kills : null)}</td>
       <td class="num">${fmt(p.total_power)}</td>
     </tr>`).join("");
@@ -797,7 +819,7 @@ function renderForm(profile, token){
       <p class="note" style="margin:-2px 0 10px">${t("power_tip")}</p>
       <div id="units">${(profile?.units?.length ? profile.units : [null]).map(unitRowHTML).join("")}</div>
       <button type="button" class="btn ghost" id="add">${t("add_unit")}</button>
-      ${editing ? `<div id="mystats"></div>` : ""}
+      ${editing ? `<div id="mystats" style="margin-top:18px"></div>` : ""}
       <div class="actions">
         ${editing ? `<button type="button" class="btn danger" id="del">${t("del_profile")}</button>` : `<span></span>`}
         <button class="btn gold" id="save">${editing ? t("save") : t("join_btn")}</button>
@@ -851,19 +873,19 @@ function renderForm(profile, token){
       const kr = await sb.rpc("report_stats", { p_token: editing ? token : res.data, p_kills: Number(kv) });
       if (kr.error && editing) return msg(trErr(kr.error.message));
     }
-    if (editing) { msg(t("saved"), "ok"); const gc = app.querySelector("#mystats"); if (gc) renderGameCard(gc, app.querySelector("#gid").value.trim(), profile.id); return; }
+    if (editing) { msg(t("saved"), "ok"); const gc = app.querySelector("#mystats"); if (gc) { await loadAll(); renderGameCard(gc, app.querySelector("#gid").value.trim(), profile.id, app.querySelector("#name").value.trim()); } return; }
     store.set("warpath_token", res.data);
     renderWelcome(res.data);
   };
   if (editing) {
     const box = app.querySelector("#mystats");
     const me = players.find(x => x.id === profile.id);
-    renderGameCard(box, profile.game_id, profile.id);
+    renderGameCard(box, profile.game_id, profile.id, profile.name);
     // refresh this player's game stats in the background (through our server), then redraw
     const lastSync = me && me.stat ? new Date(me.stat.day + "T12:00:00") : null;
     if (profile.game_id && (!lastSync || Date.now() - lastSync > 36 * 3600e3)) {
       fetch("/api/sync", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ token }) })
-        .then(r => r.json()).then(j => { if (j && j.found && document.body.contains(box)) renderGameCard(box, profile.game_id, profile.id); }).catch(() => {});
+        .then(r => r.json()).then(j => { if (j && j.found && document.body.contains(box)) renderGameCard(box, profile.game_id, profile.id, profile.name); }).catch(() => {});
     }
   }
   if (editing) app.querySelector("#del").onclick = async () => {
@@ -985,7 +1007,7 @@ async function renderAdmin(tokenFromUrl){
       try {
         const r = await fetch("/api/afuns?pid=" + encodeURIComponent(ids[i])).then(x => x.json());
         const rows = (r && r.Data || []).map(d => ({ game_id: String(d.pid), day: String(d.day).replace(/(\d{4})(\d{2})(\d{2})/, "$1-$2-$3"),
-          nick: d.nick, alliance: d.gnick, power: d.power, kills: d.sumkill, deaths: d.die, score: d.score }));
+          nick: d.nick, alliance: d.gnick, power: d.power, max_power: d.maxpower, kills: d.sumkill, deaths: d.die, score: d.score }));
         if (rows.length) { const s2 = await sb.rpc("admin_store_stats", { p_token: tok, p_rows: rows }); if (!s2.error) ok++; }
       } catch (err) {}
       await new Promise(res => setTimeout(res, 700));
