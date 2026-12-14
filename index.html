@@ -28,8 +28,8 @@
   nav a.cta{background:var(--teal);color:#fff}
   nav a.cta:hover{background:var(--teal2)}
   .langbox{display:flex;align-items:center;gap:6px;margin:0 0 0 8px;background:#1c2324;border:1px solid #3a4647;border-radius:8px;padding:0 4px 0 10px;color:#fff;font-size:15px;text-transform:none;letter-spacing:0}
-  #lang{background:transparent;color:#fff;border:0;padding:8px 4px;font-size:13px;font-weight:600}
-  #lang option{color:#111}
+  #lang,.lang-sel{background:transparent;color:#fff;border:0;padding:8px 4px;font-size:13px;font-weight:600}
+  #lang option,.lang-sel option{color:#111}
   main{max-width:1100px;margin:0 auto;padding:28px 20px 60px}
   h1{font-weight:700;margin:0 0 4px;font-size:26px}
   .sub{color:var(--muted);margin:0 0 22px}
@@ -153,23 +153,81 @@
     td.units,.units-h{display:none}
     .hide-sm{display:none}
   }
+
+  /* ===== layout v2 ===== */
+  body{background:#f3f5f5}
+  #side{position:fixed;inset:0 auto 0 0;width:236px;background:#0f1314;color:#cfd8d8;display:flex;flex-direction:column;padding:22px 14px;gap:6px;z-index:10}
+  #side .brand,.mtop .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;padding:4px 10px 22px}
+  .brand .mark{width:36px;height:36px;border:2px solid var(--teal);border-radius:9px;display:grid;place-items:center;color:var(--teal);font-weight:800;font-size:18px;flex:none}
+  #side .brand b{display:block;font-size:16px}
+  #side .brand small{display:block;color:#6f7f80;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;margin-top:2px}
+  #side nav{display:flex;flex-direction:column;gap:4px;margin:0}
+  #side nav a,#side .cta{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;color:#a9b6b7;text-decoration:none;font-weight:500;font-size:14.5px}
+  #side nav a:hover{background:#1a2122;color:#fff}
+  #side nav a.active{background:#1c2a2a;color:#fff;box-shadow:inset 3px 0 0 var(--teal)}
+  #side svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  #side .cta{margin-top:14px;background:var(--teal);color:#fff;font-weight:600;justify-content:center}
+  #side .cta:hover{background:var(--teal2)}
+  #side .side-foot{margin-top:auto}
+  #side .langbox,.mtop .langbox{margin:0;width:100%;background:#1a2122;border-color:#263031}
+  .mtop{display:none}
+  main.wrap{margin-left:236px;max-width:1120px;padding:44px 48px 80px}
+  main.wrap h1{font-size:28px;margin:0 0 6px;letter-spacing:-.3px}
+  main.wrap .sub{margin:0 0 28px}
+  main.wrap .panel,main.wrap .kpis,main.wrap .grid2,main.wrap .tools,main.wrap .pcard{margin-bottom:22px}
+  .panel{border-radius:14px;padding:24px}
+  .kpis{gap:16px}
+  .kpi{border-radius:14px;padding:18px 20px}
+  .grid2{gap:20px}
+  .seg2{display:inline-flex;background:#e6ebeb;border-radius:10px;padding:4px;gap:2px;margin:0 0 26px;flex-wrap:wrap}
+  .seg2 button{border:0;background:transparent;font:inherit;font-weight:600;font-size:13.5px;padding:8px 16px;border-radius:8px;cursor:pointer;color:var(--muted)}
+  .seg2 button.on{background:#fff;color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  .menu{position:relative;display:inline-block}
+  .menu summary{list-style:none;cursor:pointer;width:34px;height:34px;border-radius:8px;display:grid;place-items:center;border:1px solid var(--line);background:#fff;font-weight:700;color:var(--muted)}
+  .menu summary::-webkit-details-marker{display:none}
+  .menu[open] summary{border-color:var(--teal);color:var(--teal2)}
+  .menu .mlist{position:absolute;right:0;top:40px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.12);padding:6px;min-width:190px;z-index:5;display:flex;flex-direction:column}
+  .menu .mlist button{border:0;background:transparent;text-align:left;font:inherit;font-size:13.5px;padding:9px 12px;border-radius:7px;cursor:pointer;color:var(--text)}
+  .menu .mlist button:hover{background:var(--panel2)}
+  .menu .mlist button.danger{color:var(--red)}
+  .listrow{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+  .listrow:last-child{border-bottom:0}
+  @media (max-width:860px){
+    #side{inset:auto 0 0 0;width:auto;height:64px;flex-direction:row;padding:6px 8px;gap:0;justify-content:space-around;align-items:center;border-top:1px solid #222b2c}
+    #side .brand,#side .side-foot{display:none}
+    #side nav{flex-direction:row;gap:0;flex:1;justify-content:space-around}
+    #side nav a,#side .cta{flex-direction:column;gap:3px;font-size:10.5px;padding:6px 8px;margin:0;background:transparent;box-shadow:none}
+    #side nav a.active{background:transparent;color:var(--teal);box-shadow:none}
+    #side .cta{color:var(--teal)}
+    .mtop{display:flex;justify-content:space-between;align-items:center;background:#0f1314;padding:10px 14px;position:sticky;top:0;z-index:9}
+    .mtop .brand{padding:0}
+    .mtop .brand b{font-size:15px}
+    .mtop .langbox{width:auto}
+    main.wrap{margin-left:0;padding:24px 16px 96px}
+    main.wrap .tools select{flex:1 1 calc(50% - 6px)}
+    main.wrap td.num{font-size:13.5px}
+    main.wrap td,main.wrap th{padding-left:8px;padding-right:8px}
+    .panel{padding:16px}
+  }
+  [dir=rtl] #side{inset:0 0 0 auto}
+  [dir=rtl] main.wrap{margin-left:0;margin-right:236px}
+  @media (max-width:860px){[dir=rtl] #side{inset:auto 0 0 0}[dir=rtl] main.wrap{margin-right:0}}
 </style>
 </head>
 <body>
-<header>
-  <div class="bar">
-    <div class="logo"><div class="mark">W</div><div>[W] W220<small>Warpath · Server 220</small></div></div>
-    <nav>
-      <a href="#/" data-nav="roster" data-i18n="nav_roster">Roster</a>
-      <a href="#/stats" data-nav="stats" data-i18n="nav_stats">Stats</a>
-      <a href="#/me" data-nav="me" id="nav-me" data-i18n="nav_me">My profile</a>
-      <a href="#/admin" data-nav="admin" id="nav-admin" data-i18n="nav_admin" hidden>Admin</a>
-      <a href="#/join" data-nav="join" class="cta" data-i18n="nav_join">Join</a>
-      <label class="langbox" title="Language"><span aria-hidden="true">🌐</span><select id="lang" aria-label="Language"></select></label>
-    </nav>
-  </div>
-</header>
-<main id="app"><p class="note">…</p></main>
+<aside id="side">
+  <a class="brand" href="#/"><div class="mark">W</div><div><b>[W] W220</b><small>Warpath · S220</small></div></a>
+  <nav>
+    <a href="#/" data-nav="roster"><svg viewBox="0 0 24 24"><path d="M16 19v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1"/><circle cx="9" cy="7" r="3.5"/><path d="M22 19v-1a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span data-i18n="nav_roster">Roster</span></a>
+    <a href="#/stats" data-nav="stats"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span data-i18n="nav_stats">Stats</span></a>
+    <a href="#/me" data-nav="me" id="nav-me"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span data-i18n="nav_me">My profile</span></a>
+    <a href="#/admin" data-nav="admin" id="nav-admin" hidden><svg viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/></svg><span data-i18n="nav_admin">Admin</span></a>
+  </nav>
+  <a href="#/join" data-nav="join" class="cta"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span data-i18n="nav_join">Join</span></a>
+  <div class="side-foot"><label class="langbox"><span aria-hidden="true">🌐</span><select class="lang-sel" id="lang" aria-label="Language"></select></label></div>
+</aside>
+<div class="mtop"><a class="brand" href="#/"><div class="mark">W</div><b>[W] W220</b></a><label class="langbox"><span aria-hidden="true">🌐</span><select class="lang-sel" aria-label="Language"></select></label></div>
+<main id="app" class="wrap"><p class="note">…</p></main>
 
 <script>
 /* =========================================================
@@ -188,7 +246,7 @@ en: { name:"English",
   th_kills:"Kills", sort_kills:"Sort: kills", stats_src:"Kills from afuns.cc · data of {d} · last sync {s}", kb_title:"Kills between two dates (ToC)", kb_from:"From", kb_to:"To", kb_none:"No game data for these dates yet.", kb_note:"Pick the day before and the day after the ToC. Data comes from afuns.cc and can be a few days late.", kb_gain:"Kills made",
   err_gid_taken:"This in-game ID is already registered.",
   units_rule:"<b>Only list your strongest units.</b> Low-power units don't last long in battle and mostly give the enemy free kills.",
-  nav_admin:"Admin", adm_title:"Admin", adm_super:"Super admin", adm_admin:"Admin", adm_paste:"Paste your admin link here:", adm_sync:"Sync game stats (afuns.cc)", adm_sync_run:"Syncing {i}/{n}…", adm_sync_done:"Game stats updated: {ok}/{n} players found on afuns.cc.", adm_sync_note:"Fetches kills, power and in-game name for every player with an in-game ID. Takes about a second per player.", tab_players:"Players", tab_black:"Blacklist", bl_sub:"Private list, visible to admins only.", bl_name:"Player name", bl_reason:"Reason", bl_add:"Add to blacklist", bl_by:"Added by", bl_date:"Date", bl_empty:"Nobody on the blacklist.", bl_added:"{n} added to the blacklist.", bl_flag:"Blacklisted",
+  nav_admin:"Admin", adm_title:"Admin", adm_super:"Super admin", adm_admin:"Admin", adm_paste:"Paste your admin link here:", tab_overview:"Overview", tab_kills:"Kills", k_admins:"Admins", k_black:"Blacklist", k_sync:"Last sync", k_incomplete:"Incomplete profiles", no_id:"no in-game ID", no_units:"no units", all_good:"All profiles are complete.", adm_logout_s:"Leave admin mode", adm_sync:"Sync game stats (afuns.cc)", adm_sync_run:"Syncing {i}/{n}…", adm_sync_done:"Game stats updated: {ok}/{n} players found on afuns.cc.", adm_sync_note:"Fetches kills, power and in-game name for every player with an in-game ID. Takes about a second per player.", tab_players:"Players", tab_black:"Blacklist", bl_sub:"Private list, visible to admins only.", bl_name:"Player name", bl_reason:"Reason", bl_add:"Add to blacklist", bl_by:"Added by", bl_date:"Date", bl_empty:"Nobody on the blacklist.", bl_added:"{n} added to the blacklist.", bl_flag:"Blacklisted",
   adm_sub:"Remove players, recover their edit link, and appoint admins.", th_actions:"Actions",
   copy_link:"Edit link", new_link:"New link", make_admin:"Make admin", remove_admin:"Remove admin", admin_link:"Admin link", remove:"Remove",
   link_ready:"Edit link of {n} — send it to this player:", new_link_ready:"New edit link of {n} (the old one no longer works):",
@@ -222,7 +280,7 @@ fr: { name:"Français",
   th_kills:"Kills", sort_kills:"Tri : kills", stats_src:"Kills via afuns.cc · données du {d} · dernière synchro {s}", kb_title:"Kills entre deux dates (ToC)", kb_from:"Du", kb_to:"Au", kb_none:"Pas encore de données du jeu pour ces dates.", kb_note:"Choisis la veille et le lendemain de la ToC. Les données viennent d'afuns.cc et peuvent avoir quelques jours de retard.", kb_gain:"Kills faits",
   err_gid_taken:"Cet ID en jeu est déjà inscrit.",
   units_rule:"<b>Indique seulement tes unités les plus fortes.</b> Les unités à faible puissance tiennent peu en combat et offrent surtout des kills gratuits à l'adversaire.",
-  nav_admin:"Admin", adm_title:"Admin", adm_super:"Super admin", adm_admin:"Admin", adm_paste:"Colle ton lien admin ici :", adm_sync:"Synchroniser les stats du jeu (afuns.cc)", adm_sync_run:"Synchronisation {i}/{n}…", adm_sync_done:"Stats du jeu mises à jour : {ok}/{n} joueurs trouvés sur afuns.cc.", adm_sync_note:"Récupère les kills, la puissance et le pseudo en jeu de chaque joueur qui a renseigné son ID. Compte environ une seconde par joueur.", tab_players:"Joueurs", tab_black:"Liste noire", bl_sub:"Liste privée, visible uniquement par les admins.", bl_name:"Pseudo", bl_reason:"Raison", bl_add:"Ajouter à la liste noire", bl_by:"Ajouté par", bl_date:"Date", bl_empty:"Personne sur la liste noire.", bl_added:"{n} ajouté à la liste noire.", bl_flag:"Liste noire",
+  nav_admin:"Admin", adm_title:"Admin", adm_super:"Super admin", adm_admin:"Admin", adm_paste:"Colle ton lien admin ici :", tab_overview:"Vue d'ensemble", tab_kills:"Kills", k_admins:"Admins", k_black:"Liste noire", k_sync:"Dernière synchro", k_incomplete:"Profils incomplets", no_id:"pas d'ID en jeu", no_units:"pas d'unités", all_good:"Tous les profils sont complets.", adm_logout_s:"Quitter le mode admin", adm_sync:"Synchroniser les stats du jeu (afuns.cc)", adm_sync_run:"Synchronisation {i}/{n}…", adm_sync_done:"Stats du jeu mises à jour : {ok}/{n} joueurs trouvés sur afuns.cc.", adm_sync_note:"Récupère les kills, la puissance et le pseudo en jeu de chaque joueur qui a renseigné son ID. Compte environ une seconde par joueur.", tab_players:"Joueurs", tab_black:"Liste noire", bl_sub:"Liste privée, visible uniquement par les admins.", bl_name:"Pseudo", bl_reason:"Raison", bl_add:"Ajouter à la liste noire", bl_by:"Ajouté par", bl_date:"Date", bl_empty:"Personne sur la liste noire.", bl_added:"{n} ajouté à la liste noire.", bl_flag:"Liste noire",
   adm_sub:"Retire des joueurs, retrouve leur lien de modification et nomme des admins.", th_actions:"Actions",
   copy_link:"Lien profil", new_link:"Nouveau lien", make_admin:"Nommer admin", remove_admin:"Retirer admin", admin_link:"Lien admin", remove:"Retirer",
   link_ready:"Lien de modification de {n} — envoie-le à ce joueur :", new_link_ready:"Nouveau lien de {n} (l'ancien ne marche plus) :",
@@ -456,10 +514,9 @@ function applyStatic(){
   document.documentElement.dir = LANG === "ar" ? "rtl" : "ltr";
   document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = t(el.dataset.i18n));
   document.getElementById("nav-admin").hidden = !store0("w220_admin");
-  const ls = document.getElementById("lang");
-  ls.innerHTML = Object.keys(I18N).map(l => `<option value="${l}" ${l === LANG ? "selected" : ""}>${l.toUpperCase()} · ${I18N[l].name}</option>`).join("");
+  document.querySelectorAll(".lang-sel").forEach(ls => ls.innerHTML = Object.keys(I18N).map(l => `<option value="${l}" ${l === LANG ? "selected" : ""}>${l.toUpperCase()} · ${I18N[l].name}</option>`).join(""));
 }
-document.getElementById("lang").onchange = e => { LANG = e.target.value; try { localStorage.setItem("w220_lang", LANG); } catch(_){} applyStatic(); route(); };
+document.querySelectorAll(".lang-sel").forEach(x => x.onchange = e => { LANG = e.target.value; try { localStorage.setItem("w220_lang", LANG); } catch(_){} applyStatic(); route(); });
 applyStatic();
 const app = document.getElementById("app");
 const fmt = n => (n === null || n === undefined || n === "") ? "—" : Number(n).toLocaleString(LOCALES[LANG] || "en-US");
@@ -604,7 +661,7 @@ async function route(){
   const h = location.hash.replace(/^#/, "") || "/";
   const parts = h.split("/").filter(Boolean);
   const view = parts[0] || "roster";
-  document.querySelectorAll("nav a").forEach(a => a.classList.toggle("active",
+  document.querySelectorAll("[data-nav]").forEach(a => a.classList.toggle("active",
     a.dataset.nav === view || (view === "edit" && a.dataset.nav === "me")));
   if (!configured) return renderSetup();
   try { await loadAll(); }
@@ -624,7 +681,7 @@ let sortKey = "total", sortDir = -1, filterUnit = "", filterFac = "", search = "
 function renderRoster(){
   app.innerHTML = `
     <h1>${t("roster_title")}</h1>
-    <p class="sub">${t("roster_sub", { n: players.length, max: maxPlayers, left: Math.max(0, maxPlayers - players.length) })}${lastStatDay() ? `<br><span class="note">${t("stats_src", { d: fmtDate(lastStatDay()), s: statsSyncedAt ? new Date(statsSyncedAt).toLocaleString(LOCALES[LANG] || "en-US", { dateStyle: "short", timeStyle: "short" }) : "—" })}</span>` : ""}</p>
+    <p class="sub">${t("roster_sub", { n: players.length, max: maxPlayers, left: Math.max(0, maxPlayers - players.length) })}</p>
     <div class="tools">
       <input id="q" placeholder="${t("search_ph")}" value="${esc(search)}">
       <select id="unit"><option value="">${t("all_units")}</option>${unitOptions(Number(filterUnit))}</select>
@@ -724,7 +781,7 @@ function renderStats(){
   const allUnits = players.flatMap(p => p.units);
   const facStats = FACTIONS.map(f => ({ name: f, n: allUnits.filter(u => u.faction === f).length })).filter(x => x.n > 0);
   app.innerHTML = `
-    <h1>${t("stats_title")}</h1><p class="sub">${t("stats_sub")}</p>
+    <h1 style="margin-bottom:28px">${t("stats_title")}</h1>
     <div class="kpis">
       <div class="kpi"><small>${t("k_players")}</small><b>${players.length} / ${maxPlayers}</b></div>
       <div class="kpi"><small>${t("k_spots")}</small><b>${Math.max(0, maxPlayers - players.length)}</b></div>
@@ -742,30 +799,7 @@ function renderStats(){
       <tbody>${stats.map(s => `<tr><td class="name">${esc(s.name)}</td><td class="num">${s.players}</td>
         <td class="num">${players.length ? Math.round(s.players / players.length * 100) : 0}%</td>
         <td class="num">${fmt(s.power || null)}</td><td class="num">${fmt(s.best)}</td></tr>`).join("")}</tbody>
-    </table></div>` : `<div class="panel empty">${t("no_data")}</div>`}
-    ${lastStatDay() ? `<div class="panel" style="margin-top:16px">
-      <h2>${t("kb_title")}</h2>
-      <p class="note" style="margin-top:-6px">${t("kb_note")}</p>
-      <div class="tools"><label style="margin:0">${t("kb_from")}<input type="date" id="kbf"></label><label style="margin:0">${t("kb_to")}<input type="date" id="kbt"></label></div>
-      <div id="kbr" style="overflow-x:auto"></div></div>` : ""}`;
-  if (lastStatDay()) {
-    const nowD = new Date(), to = new Date(nowD.getTime() - nowD.getTimezoneOffset() * 6e4).toISOString().slice(0, 10), fd = new Date(to + "T12:00:00"); fd.setDate(fd.getDate() - 7);
-    const f = app.querySelector("#kbf"), tt = app.querySelector("#kbt");
-    f.value = fd.toISOString().slice(0, 10); tt.value = to;
-    const run = async () => {
-      const box = app.querySelector("#kbr");
-      const { data, error } = await sb.rpc("kills_between", { p_from: f.value, p_to: tt.value });
-      if (error) { box.innerHTML = `<div class="msg err">${esc(error.message)}</div>`; return; }
-      const byGid = {}; players.forEach(p => { if (p.game_id) byGid[p.game_id] = p; });
-      const rows = (data || []).filter(r => byGid[r.game_id]).sort((a, b) => b.delta - a.delta);
-      box.innerHTML = rows.length ? `<table><thead><tr><th>#</th><th>${t("th_player")}</th><th class="num">${t("kb_from")}</th><th class="num">${t("kb_to")}</th><th class="num">${t("kb_gain")}</th></tr></thead><tbody>${rows.map((r, i) => `<tr class="${i === 0 ? "top1" : ""}">
-        <td class="rank">${i + 1}</td><td class="name">${esc(byGid[r.game_id].name)}</td>
-        <td class="num">${fmt(r.kills_from)}<div class="note">${fmtDate(r.day_from)} · ${t(r.src_from === "self" ? "src_self" : "src_afuns")}</div></td>
-        <td class="num">${fmt(r.kills_to)}<div class="note">${fmtDate(r.day_to)} · ${t(r.src_to === "self" ? "src_self" : "src_afuns")}</div></td>
-        <td class="num"><b>+${fmt(r.delta)}</b></td></tr>`).join("")}</tbody></table>` : `<p class="empty">${t("kb_none")}</p>`;
-    };
-    f.onchange = run; tt.onchange = run; run();
-  }
+    </table></div>` : `<div class="panel empty">${t("no_data")}</div>`}`;
   if (!stats.length || !window.Chart) return;
   Chart.defaults.color = "#33403f"; Chart.defaults.font.family = "Inter";
   const pie = (id, data, labels = stats.map(s => s.name), colors = stats.map((_, i) => PALETTE[i % PALETTE.length])) => charts.push(new Chart(document.getElementById(id), {
@@ -803,7 +837,7 @@ function renderForm(profile, token){
   const editing = !!profile;
   app.innerHTML = `
     <h1>${editing ? t("me_title") : t("join_title")}</h1>
-    <p class="sub">${editing ? t("edit_sub") : t("join_sub")}</p>
+    ${editing ? `<div style="height:22px"></div>` : `<p class="sub">${t("join_sub")}</p>`}
     <div id="msg"></div>
     <form class="panel" id="f" autocomplete="off">
       <div class="row">
@@ -811,12 +845,11 @@ function renderForm(profile, token){
         <label>${t("f_total")}<div class="pw"><input id="total" inputmode="decimal" placeholder="${t("f_total_ph")}" value="${profile?.total_power != null ? toM(profile.total_power) : ""}"><span class="pw-m">M</span><small class="pw-hint">${profile?.total_power != null ? "= " + fmt(profile.total_power) : ""}</small></div></label>
       </div>
       <div class="row">
-        <label>${t("f_gid")} *<input id="gid" maxlength="12" required inputmode="numeric" pattern="\\d{5,12}" title="${esc(t("err_gid_required"))}" value="${esc(profile?.game_id || "")}"><small class="note" style="display:block;margin-top:4px;text-transform:none;letter-spacing:0;font-weight:400">${t("f_gid_hint")}</small></label>
-        <label>${t("f_kills")}<input id="kills" inputmode="numeric" placeholder="123 456" value=""><small class="note" style="display:block;margin-top:4px;text-transform:none;letter-spacing:0;font-weight:400">${t("f_kills_hint")}</small></label>
+        <label>${t("f_gid")} *<input id="gid" maxlength="12" placeholder="ONLINE ID" required inputmode="numeric" pattern="\\d{5,12}" title="${esc(t("err_gid_required"))}" value="${esc(profile?.game_id || "")}"></label>
+        <label>${t("f_kills")}<input id="kills" inputmode="numeric" placeholder="123 456" value=""></label>
       </div>
       <label>${t("f_units")}</label>
       <div class="rule">${t("units_rule")}</div>
-      <p class="note" style="margin:-2px 0 10px">${t("power_tip")}</p>
       <div id="units">${(profile?.units?.length ? profile.units : [null]).map(unitRowHTML).join("")}</div>
       <button type="button" class="btn ghost" id="add">${t("add_unit")}</button>
       ${editing ? `<div id="mystats" style="margin-top:18px"></div>` : ""}
@@ -940,7 +973,7 @@ function renderMe(){
 }
 
 /* ---------------- ADMIN ---------------- */
-let adminTab = "players";
+let adminTab = "overview";
 async function renderAdmin(tokenFromUrl){
   const UUID = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i;
   if (tokenFromUrl && UUID.test(decodeURIComponent(tokenFromUrl))) tokenFromUrl = decodeURIComponent(tokenFromUrl).match(UUID)[0];
@@ -961,78 +994,130 @@ async function renderAdmin(tokenFromUrl){
     return;
   }
   const isSuper = who.role === "super";
+  const TABS = [["overview", "tab_overview"], ["kills", "tab_kills"], ["players", "tab_players"], ["black", "tab_black"]];
+  if (!TABS.some(x => x[0] === adminTab)) adminTab = "overview";
   const head = `<h1>${t("adm_title")}<span class="badge ${isSuper ? "super" : ""}">${t(isSuper ? "adm_super" : "adm_admin")}</span></h1>
-    <div class="tabs"><button data-tab="players" class="${adminTab === "players" ? "on" : ""}">${t("tab_players")}</button><button data-tab="black" class="${adminTab === "black" ? "on" : ""}">${t("tab_black")}</button></div>`;
+    <div style="height:18px"></div>
+    <div class="seg2">${TABS.map(([k, l]) => `<button data-tab="${k}" class="${adminTab === k ? "on" : ""}">${t(l)}</button>`).join("")}</div>`;
   const bindTabs = () => app.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { adminTab = b.dataset.tab; renderAdmin(); });
   if (adminTab === "black") return renderBlacklist(tok, isSuper, head, bindTabs);
+  if (adminTab === "kills") {
+    app.innerHTML = `${head}<div class="panel" id="kt"></div>`;
+    bindTabs(); renderKillsTool(app.querySelector("#kt")); return;
+  }
   const { data: list, error } = await sb.rpc("admin_list", { p_token: tok });
   if (error) { app.innerHTML = `<div class="msg err">${esc(trErr(error.message))}</div>`; return; }
-  app.innerHTML = `
-    ${head}
-    <p class="sub">${t("adm_sub")}${who.label ? " · " + esc(who.label) : ""}</p>
-    <div id="amsg"></div>
-    <div class="panel" style="padding:6px 8px;overflow-x:auto"><table>
-      <thead><tr><th>${t("th_player")}</th><th class="num">${t("th_total")}</th><th class="num">${t("th_actions")}</th></tr></thead>
-      <tbody>${list.length ? list.map(p => `<tr data-id="${esc(p.id)}">
-        <td class="name">${esc(p.name)}${p.admin_role ? `<span class="badge ${p.admin_role === "super" ? "super" : ""}">${t(p.admin_role === "super" ? "adm_super" : "adm_admin")}</span>` : ""}${p.blacklisted ? `<span class="badge red">${t("bl_flag")}</span>` : ""}</td>
-        <td class="num">${fmt(p.total_power)}</td>
-        <td><div class="acts">
-          <button class="btn sm" data-a="link">${t("copy_link")}</button>
-          <button class="btn sm" data-a="reset">${t("new_link")}</button>
-          ${p.admin_role === "super" ? "" : isSuper ? (p.admin_role ? `<button class="btn sm" data-a="alink">${t("admin_link")}</button><button class="btn sm" data-a="unadmin">${t("remove_admin")}</button>`
-                                    : `<button class="btn sm" data-a="admin">${t("make_admin")}</button>`) : ""}
-          ${p.admin_role === "super" ? "" : `<button class="btn sm danger" data-a="del">${t("remove")}</button>`}
-        </div></td></tr>`).join("") : `<tr><td colspan="3" class="empty">${t("no_players")}</td></tr>`}</tbody>
-    </table></div>
-    <div class="panel" style="margin-top:16px"><button class="btn gold" id="async">${t("adm_sync")}</button>
-      <span id="async_s" class="note" style="margin-left:10px"></span><p class="note" style="margin:8px 0 0">${t("adm_sync_note")}</p></div>
-    <p class="note" style="margin-top:14px">${t("adm_note")}</p>
-    <button class="btn ghost" id="alogout" style="margin-top:6px">${t("adm_logout")}</button>`;
-  bindTabs();
   const base = location.href.split("#")[0];
   const show = (text, link, kind = "ok") => {
-    app.querySelector("#amsg").innerHTML = `<div class="msg ${kind}">${esc(text)}${link ? `<div class="link-box" style="margin:8px 0 0"><input readonly value="${esc(link)}"><button class="btn gold" type="button">${t("copy")}</button></div>` : ""}</div>`;
-    const box = app.querySelector("#amsg .link-box");
+    const el = app.querySelector("#amsg"); if (!el) return;
+    el.innerHTML = `<div class="msg ${kind}">${esc(text)}${link ? `<div class="link-box" style="margin:8px 0 0"><input readonly value="${esc(link)}"><button class="btn gold" type="button">${t("copy")}</button></div>` : ""}</div>`;
+    const box = el.querySelector(".link-box");
     if (box) { const i = box.querySelector("input"), b = box.querySelector("button");
       b.onclick = async () => { i.select(); try { await navigator.clipboard.writeText(i.value); b.textContent = t("copied"); } catch(e){} };
       try { navigator.clipboard.writeText(link).catch(() => {}); } catch(e){} }
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
-  app.querySelector("#async").onclick = async e => {
-    const btn = e.target, st = app.querySelector("#async_s");
-    const ids = [...new Set(players.map(p => (p.game_id || "").trim()).filter(g => /^\d{5,12}$/.test(g)))];
-    btn.disabled = true; let ok = 0;
-    for (let i = 0; i < ids.length; i++) {
-      st.textContent = t("adm_sync_run", { i: i + 1, n: ids.length });
-      try {
-        const r = await fetch("/api/afuns?pid=" + encodeURIComponent(ids[i])).then(x => x.json());
-        const rows = (r && r.Data || []).map(d => ({ game_id: String(d.pid), day: String(d.day).replace(/(\d{4})(\d{2})(\d{2})/, "$1-$2-$3"),
-          nick: d.nick, alliance: d.gnick, power: d.power, max_power: d.maxpower, kills: d.sumkill, deaths: d.die, score: d.score }));
-        if (rows.length) { const s2 = await sb.rpc("admin_store_stats", { p_token: tok, p_rows: rows }); if (!s2.error) ok++; }
-      } catch (err) {}
-      await new Promise(res => setTimeout(res, 700));
-    }
-    btn.disabled = false; st.textContent = t("adm_sync_done", { ok, n: ids.length });
-  };
-  app.querySelector("#alogout").onclick = () => { store.del("w220_admin"); applyStatic(); location.hash = "#/"; };
+
+  if (adminTab === "overview") {
+    const bl = (await sb.rpc("admin_blacklist_list", { p_token: tok })).data || [];
+    const admins = list.filter(p => p.admin_role).length;
+    const inc = players.filter(p => !p.game_id || !p.units.length);
+    app.innerHTML = `${head}
+      <div class="kpis">
+        <div class="kpi"><small>${t("k_players")}</small><b>${players.length} / ${maxPlayers}</b></div>
+        <div class="kpi"><small>${t("k_admins")}</small><b>${admins}</b></div>
+        <div class="kpi"><small>${t("k_black")}</small><b>${bl.length}</b></div>
+        <div class="kpi"><small>${t("k_sync")}</small><b style="font-size:17px">${statsSyncedAt ? new Date(statsSyncedAt).toLocaleString(LOCALES[LANG] || "en-US", { dateStyle: "short", timeStyle: "short" }) : "—"}</b></div>
+      </div>
+      <div class="panel"><button class="btn gold" id="async">${t("adm_sync")}</button><span id="async_s" class="note" style="margin-left:12px"></span></div>
+      <div class="panel"><h2>${t("k_incomplete")} · ${inc.length}</h2>
+        ${inc.length ? inc.map(p => `<div class="listrow"><a href="#/player/${esc(p.id)}" style="color:inherit;font-weight:600;text-decoration:none">${esc(p.name)}</a><span class="note">${[!p.game_id ? t("no_id") : "", !p.units.length ? t("no_units") : ""].filter(Boolean).join(" · ")}</span></div>`).join("") : `<p class="note" style="margin:0">${t("all_good")}</p>`}
+      </div>
+      <button class="btn ghost" id="alogout">${t("adm_logout_s")}</button>`;
+    bindTabs();
+    app.querySelector("#alogout").onclick = () => { store.del("w220_admin"); applyStatic(); location.hash = "#/"; };
+    app.querySelector("#async").onclick = async e => {
+      const btn = e.target, st = app.querySelector("#async_s");
+      const ids = [...new Set(players.map(p => (p.game_id || "").trim()).filter(g => /^\d{5,12}$/.test(g)))];
+      btn.disabled = true; let ok = 0;
+      for (let i = 0; i < ids.length; i++) {
+        st.textContent = t("adm_sync_run", { i: i + 1, n: ids.length });
+        try {
+          const r = await fetch("/api/afuns?pid=" + encodeURIComponent(ids[i])).then(x => x.json());
+          const rows = (r && r.Data || []).map(d => ({ game_id: String(d.pid), day: String(d.day).replace(/(\d{4})(\d{2})(\d{2})/, "$1-$2-$3"),
+            nick: d.nick, alliance: d.gnick, power: d.power, max_power: d.maxpower, kills: d.sumkill, deaths: d.die, score: d.score }));
+          if (rows.length) { const s2 = await sb.rpc("admin_store_stats", { p_token: tok, p_rows: rows }); if (!s2.error) ok++; }
+        } catch (err) {}
+        await new Promise(res => setTimeout(res, 700));
+      }
+      btn.disabled = false; st.textContent = t("adm_sync_done", { ok, n: ids.length });
+    };
+    return;
+  }
+
+  // players tab
+  const pBy = {}; players.forEach(x => pBy[x.id] = x);
+  app.innerHTML = `${head}
+    <div id="amsg"></div>
+    <div class="panel" style="padding:8px 12px;overflow-x:visible"><table>
+      <thead><tr><th>${t("th_player")}</th><th class="num">${t("th_kills")}</th><th class="num">${t("th_total")}</th><th></th></tr></thead>
+      <tbody>${list.length ? list.map(p => `<tr data-id="${esc(p.id)}">
+        <td class="name"><a href="#/player/${esc(p.id)}">${esc(p.name)}</a>${p.admin_role ? `<span class="badge ${p.admin_role === "super" ? "super" : ""}">${t(p.admin_role === "super" ? "adm_super" : "adm_admin")}</span>` : ""}${p.blacklisted ? `<span class="badge red">${t("bl_flag")}</span>` : ""}</td>
+        <td class="num">${fmt(pBy[p.id] && pBy[p.id].latest ? pBy[p.id].latest.kills : null)}</td>
+        <td class="num">${fmt(p.total_power)}</td>
+        <td style="width:50px;text-align:right"><details class="menu"><summary>⋯</summary><div class="mlist">
+          <button data-a="link">${t("copy_link")}</button>
+          <button data-a="reset">${t("new_link")}</button>
+          ${p.admin_role === "super" ? "" : isSuper ? (p.admin_role ? `<button data-a="alink">${t("admin_link")}</button><button data-a="unadmin">${t("remove_admin")}</button>`
+                                    : `<button data-a="admin">${t("make_admin")}</button>`) : ""}
+          ${p.admin_role === "super" ? "" : `<button class="danger" data-a="del">${t("remove")}</button>`}
+        </div></details></td></tr>`).join("") : `<tr><td colspan="4" class="empty">${t("no_players")}</td></tr>`}</tbody>
+    </table></div>`;
+  bindTabs();
+  document.addEventListener("click", e => { app.querySelectorAll("details.menu[open]").forEach(d => { if (!d.contains(e.target)) d.open = false; }); }, { once: true });
   app.querySelectorAll("[data-a]").forEach(b => b.onclick = async () => {
     const id = b.closest("tr").dataset.id, p = list.find(x => x.id === id), a = b.dataset.a;
     if ((a === "del" || a === "reset" || a === "unadmin") && b.dataset.confirm !== "1") { b.dataset.confirm = "1"; b.textContent = t("confirm_click"); return; }
+    b.closest("details").open = false;
     if (a === "link") return show(t("link_ready", { n: p.name }), base + "#/edit/" + p.edit_token);
     if (a === "alink") return show(t("admin_ready", { n: p.name }), base + "#/admin/" + p.admin_token);
     const call = { reset: ["admin_reset_link", { p_token: tok, p_player: id }],
                    del: ["admin_delete_player", { p_token: tok, p_player: id }],
                    admin: ["admin_set_admin", { p_token: tok, p_player: id, p_admin: true }],
                    unadmin: ["admin_set_admin", { p_token: tok, p_player: id, p_admin: false }] }[a];
-    b.disabled = true;
     const r = await sb.rpc(call[0], call[1]);
-    if (r.error) { b.disabled = false; return show(trErr(r.error.message), null, "err"); }
+    if (r.error) return show(trErr(r.error.message), null, "err");
+    if (a === "del") await loadAll();
     await renderAdmin();
     if (a === "reset") show(t("new_link_ready", { n: p.name }), base + "#/edit/" + r.data);
     if (a === "del") show(t("removed", { n: p.name }));
     if (a === "admin") show(t("admin_ready", { n: p.name }), base + "#/admin/" + r.data);
     if (a === "unadmin") show(t("admin_removed", { n: p.name }));
   });
+}
+
+function renderKillsTool(el){
+  const nowD = new Date(), to = new Date(nowD.getTime() - nowD.getTimezoneOffset() * 6e4).toISOString().slice(0, 10), fd = new Date(to + "T12:00:00"); fd.setDate(fd.getDate() - 7);
+  el.innerHTML = `<h2>${t("kb_title")}</h2>
+    <div class="tools" style="margin:14px 0 18px"><label style="margin:0">${t("kb_from")}<input type="date" id="kbf"></label><label style="margin:0">${t("kb_to")}<input type="date" id="kbt"></label></div>
+    <div id="kbr" style="overflow-x:auto"></div>`;
+  const f = el.querySelector("#kbf"), tt = el.querySelector("#kbt");
+  f.value = fd.toISOString().slice(0, 10); tt.value = to;
+  const run = async () => {
+    const box = el.querySelector("#kbr");
+    const { data, error } = await sb.rpc("kills_between", { p_from: f.value, p_to: tt.value });
+    if (error) { box.innerHTML = `<div class="msg err">${esc(error.message)}</div>`; return; }
+    const byGid = {}; players.forEach(p => { if (p.game_id) byGid[p.game_id] = p; });
+    const rows = (data || []).filter(r => byGid[r.game_id]).sort((a, b) => b.delta - a.delta);
+    const tot = rows.reduce((a, r) => a + Number(r.delta), 0);
+    box.innerHTML = rows.length ? `<div class="kpis" style="grid-template-columns:repeat(auto-fit,minmax(160px,220px))"><div class="kpi"><small>${t("kb_gain")}</small><b>+${fmt(tot)}</b></div></div>
+      <table><thead><tr><th>#</th><th>${t("th_player")}</th><th class="num">${t("kb_from")}</th><th class="num">${t("kb_to")}</th><th class="num">${t("kb_gain")}</th></tr></thead><tbody>${rows.map((r, i) => `<tr class="${i === 0 ? "top1" : ""}">
+      <td class="rank">${i + 1}</td><td class="name">${esc(byGid[r.game_id].name)}</td>
+      <td class="num">${fmt(r.kills_from)}<div class="note">${fmtDate(r.day_from)} · ${t(r.src_from === "self" ? "src_self" : "src_afuns")}</div></td>
+      <td class="num">${fmt(r.kills_to)}<div class="note">${fmtDate(r.day_to)} · ${t(r.src_to === "self" ? "src_self" : "src_afuns")}</div></td>
+      <td class="num"><b>+${fmt(r.delta)}</b></td></tr>`).join("")}</tbody></table>` : `<p class="empty">${t("kb_none")}</p>`;
+  };
+  f.onchange = run; tt.onchange = run; run();
 }
 
 async function renderBlacklist(tok, isSuper, head, bindTabs, notice){
