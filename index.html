@@ -249,6 +249,45 @@
   .chip.hl{outline:2px solid var(--teal);outline-offset:-1px}
   .urow.f-Liberty{background:#f3f7fc}.urow.f-Vanguard{background:#f6f7f7}.urow.f-Martyrs{background:#fcf2f0}
   .urow{padding-left:10px;padding-right:10px;border-radius:8px}
+
+  .ptitle{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:26px;flex-wrap:wrap}
+  .ptitle h1{margin:0 !important}
+  .af-hint{display:block;margin-top:6px;font-size:12.5px;font-weight:600;text-transform:none;letter-spacing:0;min-height:16px}
+  .af-hint.ok{color:var(--teal2)} .af-hint.none{color:var(--muted);font-weight:500}
+  .ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px}
+  .gcard2 h2{margin:0 0 6px}
+  .gh2{display:flex;justify-content:space-between;gap:12px;margin-bottom:12px}
+  .gtot{text-align:right}.gtot small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.8px;font-weight:600}.gtot b{font-size:22px}
+  .gm{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+  .gm a{font-weight:600;color:inherit;text-decoration:none;min-width:110px}
+  .gm .chips{flex:1}
+  .gm .btn.x{width:28px;height:28px;font-size:15px}
+  .gadmin{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.gadmin select{flex:1;min-width:160px}
+  .tlist{display:flex;flex-direction:column;gap:16px}
+  .tcard{display:flex;justify-content:space-between;gap:16px;text-decoration:none;color:inherit;margin:0 !important;transition:border-color .15s}
+  .tcard:hover{border-color:var(--teal)}
+  .tcard h2{margin:6px 0 4px;font-size:18px}
+  .tnums{display:flex;gap:22px;align-items:center}.tnums small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.8px;font-weight:600}.tnums b{font-size:22px}
+  .st{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;padding:3px 8px;border-radius:5px}
+  .st-upcoming{background:#e8eefc;color:#2f5fb5}.st-live{background:var(--tealbg);color:var(--teal2)}.st-done{background:#eceeef;color:#5d6869}
+  .crits{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .crit{background:var(--panel2);border-radius:8px;padding:5px 10px;font-size:12.5px;color:#3d4a4b}
+  .thead2{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
+  .elig{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;font-size:13px;font-weight:800}
+  .elig.ok{background:var(--tealbg);color:var(--teal2)}.elig.no{background:#fdecea;color:var(--red)}
+  .tog{position:relative;display:inline-block;width:42px;height:24px}
+  .tog input{opacity:0;width:0;height:0}
+  .tog span{position:absolute;inset:0;background:#d5dcdc;border-radius:24px;transition:.15s;cursor:pointer}
+  .tog span:before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.15s}
+  .tog input:checked+span{background:var(--teal)}.tog input:checked+span:before{transform:translateX(18px)}
+  .kbig{font-size:30px;font-weight:800;color:var(--teal2);margin:4px 0 10px}
+  @media (max-width:860px){
+    #side .cta.has-profile{display:none}
+    #side nav a,#side .cta{padding:6px 4px;font-size:10px}
+    .ggrid{grid-template-columns:1fr}
+    .tcard{flex-direction:column}
+    .gm a{min-width:90px}
+  }
 </style>
 </head>
 <body>
@@ -256,6 +295,8 @@
   <a class="brand" href="#/"><div class="mark">W</div><div><b>[W] W220</b><small>Warpath · S220</small></div></a>
   <nav>
     <a href="#/" data-nav="roster"><svg viewBox="0 0 24 24"><path d="M16 19v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1"/><circle cx="9" cy="7" r="3.5"/><path d="M22 19v-1a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span data-i18n="nav_roster">Roster</span></a>
+    <a href="#/toc" data-nav="toc"><svg viewBox="0 0 24 24"><path d="M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2"/></svg><span data-i18n="nav_toc">ToC</span></a>
+    <a href="#/groups" data-nav="groups"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span data-i18n="nav_groups">Groups</span></a>
     <a href="#/stats" data-nav="stats"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span data-i18n="nav_stats">Stats</span></a>
     <a href="#/me" data-nav="me" id="nav-me"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span data-i18n="nav_me">My profile</span></a>
     <a href="#/admin" data-nav="admin" id="nav-admin" hidden><svg viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/></svg><span data-i18n="nav_admin">Admin</span></a>
@@ -276,6 +317,7 @@ const SUPABASE_ANON_KEY = "sb_publishable_hYMFA9kbn0HPd6CYlnkGUA_bCyyi-zn";
 /* ========================================================= */
 const I18N = {
 en: { name:"English",
+  nav_toc:"ToC", nav_groups:"Groups", toc_title:"Theatre of Conquest", toc_upcoming:"Upcoming", toc_live:"In progress", toc_done:"Finished", toc_none:"No ToC yet.", crit:"Requirements", crit_power:"Min. historical power", crit_kills:"Min. kills", crit_unit:"Unit", crit_unit_power:"Min. unit power", join_toc:"I'm in", leave_toc:"Withdraw", need_profile:"Create your profile to sign up.", signed:"Signed up", lineup:"Line-up", eligible:"OK", not_eligible:"Below requirements", toc_kills:"Kills during the ToC", opponent:"Opponent", result:"Result", grp_title:"Groups", grp_none:"No groups yet.", players_n:"{n} players", af_found:"Found in game:", af_none:"Not found on afuns.cc yet — check your ID.", candidates:"Sign-ups", toc_new:"New ToC", f_title:"Title", f_start:"Start", f_end:"End", f_note:"Note", del_btn:"Delete", grp_new:"New group", grp_focus:"Main unit (optional)", grp_add:"Add a player…", tab_log:"Log", al_title:"To check", al_stale:"not updated for {n} days", al_alliance:"in-game alliance: {a}", al_power:"declared {a} · game {b}", toc_add:"Add a player…", none_opt:"—", log_empty:"No action yet.", edit_btn:"Edit", log_remove_player:"removed player", log_new_link:"new edit link", log_make_admin:"made admin", log_remove_admin:"removed admin", log_blacklist_add:"blacklisted", log_blacklist_remove:"removed from blacklist", log_edit_profile:"edited profile", log_group_create:"created group", log_group_edit:"edited group", log_group_delete:"deleted group", log_group_add:"added to group", log_group_remove:"removed from group", log_toc_create:"created ToC", log_toc_edit:"edited ToC", log_toc_delete:"deleted ToC", log_toc_select:"selected for ToC", log_toc_unselect:"unselected from ToC",
   upd_by:"updated {d} by {n}",
   upd_on:"updated {d}",
   gs_prog:"Progress · 30 days", gs_week:"This week", gs_units:"Units",
@@ -312,6 +354,7 @@ en: { name:"English",
   me_note:"Not on the roster yet? <a href=\"#/join\">Join here</a>. Lost your link? Ask the admin.",
   err_name_len:"Name must be 2 to 30 characters.", err_name_taken:"This name is already taken.", err_full:"The roster is full.", err_link:"Invalid edit link.", err_too_many:"Too many units (max 30)." },
 fr: { name:"Français",
+  nav_toc:"ToC", nav_groups:"Groupes", toc_title:"Théâtre de Conquête", toc_upcoming:"À venir", toc_live:"En cours", toc_done:"Terminée", toc_none:"Aucune ToC pour l'instant.", crit:"Critères", crit_power:"Puissance historique min.", crit_kills:"Kills min.", crit_unit:"Unité", crit_unit_power:"Puissance d'unité min.", join_toc:"Je participe", leave_toc:"Me retirer", need_profile:"Crée ton profil pour t'inscrire.", signed:"Inscrit", lineup:"Composition", eligible:"OK", not_eligible:"Sous les critères", toc_kills:"Kills pendant la ToC", opponent:"Adversaire", result:"Résultat", grp_title:"Groupes", grp_none:"Aucun groupe pour l'instant.", players_n:"{n} joueurs", af_found:"Trouvé en jeu :", af_none:"Pas encore trouvé sur afuns.cc — vérifie ton ID.", candidates:"Inscriptions", toc_new:"Nouvelle ToC", f_title:"Titre", f_start:"Début", f_end:"Fin", f_note:"Note", del_btn:"Supprimer", grp_new:"Nouveau groupe", grp_focus:"Unité principale (facultatif)", grp_add:"Ajouter un joueur…", tab_log:"Journal", al_title:"À vérifier", al_stale:"pas mis à jour depuis {n} jours", al_alliance:"alliance en jeu : {a}", al_power:"déclaré {a} · jeu {b}", toc_add:"Ajouter un joueur…", none_opt:"—", log_empty:"Aucune action pour l'instant.", edit_btn:"Modifier", log_remove_player:"a retiré le joueur", log_new_link:"nouveau lien profil", log_make_admin:"a nommé admin", log_remove_admin:"a retiré l'admin", log_blacklist_add:"a mis en liste noire", log_blacklist_remove:"a retiré de la liste noire", log_edit_profile:"a modifié le profil", log_group_create:"a créé le groupe", log_group_edit:"a modifié le groupe", log_group_delete:"a supprimé le groupe", log_group_add:"a ajouté au groupe", log_group_remove:"a retiré du groupe", log_toc_create:"a créé la ToC", log_toc_edit:"a modifié la ToC", log_toc_delete:"a supprimé la ToC", log_toc_select:"a sélectionné pour la ToC", log_toc_unselect:"a retiré de la ToC",
   upd_by:"mis à jour le {d} par {n}",
   upd_on:"mis à jour le {d}",
   gs_prog:"Progression · 30 jours", gs_week:"Cette semaine", gs_units:"Unités",
@@ -348,6 +391,7 @@ fr: { name:"Français",
   me_note:"Pas encore inscrit ? <a href=\"#/join\">Rejoins ici</a>. Lien perdu ? Demande à l'admin.",
   err_name_len:"Le pseudo doit faire entre 2 et 30 caractères.", err_name_taken:"Ce pseudo est déjà pris.", err_full:"L'alliance est complète.", err_link:"Lien invalide.", err_too_many:"Trop d'unités (30 max)." },
 es: { name:"Español",
+  nav_toc:"ToC", nav_groups:"Grupos", toc_title:"Teatro de Conquista", toc_upcoming:"Próxima", toc_live:"En curso", toc_done:"Terminada", toc_none:"Aún no hay ToC.", crit:"Requisitos", crit_power:"Poder histórico mín.", crit_kills:"Kills mín.", crit_unit:"Unidad", crit_unit_power:"Poder de unidad mín.", join_toc:"Participo", leave_toc:"Retirarme", need_profile:"Crea tu perfil para inscribirte.", signed:"Inscrito", lineup:"Alineación", eligible:"OK", not_eligible:"No cumple", toc_kills:"Kills durante la ToC", opponent:"Rival", result:"Resultado", grp_title:"Grupos", grp_none:"Aún no hay grupos.", players_n:"{n} jugadores", af_found:"Encontrado en el juego:", af_none:"Aún no está en afuns.cc — revisa tu ID.", candidates:"Inscripciones",
   upd_by:"actualizado el {d} por {n}",
   upd_on:"actualizado el {d}",
   gs_prog:"Progreso · 30 días", gs_week:"Esta semana", gs_units:"Unidades",
@@ -377,6 +421,7 @@ es: { name:"Español",
   me_note:"¿Aún no estás en la lista? <a href=\"#/join\">Únete aquí</a>. ¿Perdiste tu enlace? Pregunta al admin.",
   err_name_len:"El nombre debe tener entre 2 y 30 caracteres.", err_name_taken:"Este nombre ya está en uso.", err_full:"La alianza está completa.", err_link:"Enlace no válido.", err_too_many:"Demasiadas unidades (máx. 30)." },
 pl: { name:"Polski",
+  nav_toc:"ToC", nav_groups:"Grupy", toc_title:"Teatr Podboju", toc_upcoming:"Nadchodząca", toc_live:"W trakcie", toc_done:"Zakończona", toc_none:"Brak ToC.", crit:"Wymagania", crit_power:"Min. moc historyczna", crit_kills:"Min. killi", crit_unit:"Jednostka", crit_unit_power:"Min. moc jednostki", join_toc:"Biorę udział", leave_toc:"Wypisz mnie", need_profile:"Utwórz profil, aby się zapisać.", signed:"Zapisany", lineup:"Skład", eligible:"OK", not_eligible:"Poniżej wymagań", toc_kills:"Killi podczas ToC", opponent:"Przeciwnik", result:"Wynik", grp_title:"Grupy", grp_none:"Brak grup.", players_n:"{n} graczy", af_found:"Znaleziono w grze:", af_none:"Jeszcze nie ma na afuns.cc — sprawdź ID.", candidates:"Zapisy",
   upd_by:"aktualizacja {d} · {n}",
   upd_on:"aktualizacja {d}",
   gs_prog:"Postęp · 30 dni", gs_week:"W tym tygodniu", gs_units:"Jednostki",
@@ -406,6 +451,7 @@ pl: { name:"Polski",
   me_note:"Nie ma Cię jeszcze na liście? <a href=\"#/join\">Dołącz tutaj</a>. Zgubiłeś link? Zapytaj admina.",
   err_name_len:"Nazwa musi mieć od 2 do 30 znaków.", err_name_taken:"Ta nazwa jest już zajęta.", err_full:"Sojusz jest pełny.", err_link:"Nieprawidłowy link.", err_too_many:"Za dużo jednostek (maks. 30)." },
 ru: { name:"Русский",
+  nav_toc:"ToC", nav_groups:"Группы", toc_title:"Театр завоеваний", toc_upcoming:"Скоро", toc_live:"Идёт", toc_done:"Завершена", toc_none:"Пока нет ToC.", crit:"Требования", crit_power:"Мин. историческая мощь", crit_kills:"Мин. киллов", crit_unit:"Отряд", crit_unit_power:"Мин. мощь отряда", join_toc:"Участвую", leave_toc:"Отказаться", need_profile:"Создай профиль, чтобы записаться.", signed:"Записан", lineup:"Состав", eligible:"OK", not_eligible:"Ниже требований", toc_kills:"Киллы во время ToC", opponent:"Противник", result:"Результат", grp_title:"Группы", grp_none:"Пока нет групп.", players_n:"{n} игроков", af_found:"Найдено в игре:", af_none:"Пока нет на afuns.cc — проверь ID.", candidates:"Заявки",
   upd_by:"обновлено {d} · {n}",
   upd_on:"обновлено {d}",
   gs_prog:"Прогресс · 30 дней", gs_week:"За неделю", gs_units:"Отряды",
@@ -435,6 +481,7 @@ ru: { name:"Русский",
   me_note:"Ещё не в списке? <a href=\"#/join\">Вступить</a>. Потерял ссылку? Напиши админу.",
   err_name_len:"Имя должно содержать от 2 до 30 символов.", err_name_taken:"Это имя уже занято.", err_full:"Альянс заполнен.", err_link:"Недействительная ссылка.", err_too_many:"Слишком много отрядов (макс. 30)." },
 de: { name:"Deutsch",
+  nav_toc:"ToC", nav_groups:"Gruppen", toc_title:"Eroberungstheater", toc_upcoming:"Demnächst", toc_live:"Läuft", toc_done:"Beendet", toc_none:"Noch keine ToC.", crit:"Anforderungen", crit_power:"Min. historische Stärke", crit_kills:"Min. Kills", crit_unit:"Einheit", crit_unit_power:"Min. Einheitenstärke", join_toc:"Ich bin dabei", leave_toc:"Abmelden", need_profile:"Erstelle dein Profil, um dich anzumelden.", signed:"Angemeldet", lineup:"Aufstellung", eligible:"OK", not_eligible:"Unter den Anforderungen", toc_kills:"Kills während der ToC", opponent:"Gegner", result:"Ergebnis", grp_title:"Gruppen", grp_none:"Noch keine Gruppen.", players_n:"{n} Spieler", af_found:"Im Spiel gefunden:", af_none:"Noch nicht auf afuns.cc — prüfe deine ID.", candidates:"Anmeldungen",
   upd_by:"aktualisiert am {d} von {n}",
   upd_on:"aktualisiert am {d}",
   gs_prog:"Verlauf · 30 Tage", gs_week:"Diese Woche", gs_units:"Einheiten",
@@ -464,6 +511,7 @@ de: { name:"Deutsch",
   me_note:"Noch nicht auf der Liste? <a href=\"#/join\">Hier beitreten</a>. Link verloren? Frag den Admin.",
   err_name_len:"Der Name muss 2 bis 30 Zeichen lang sein.", err_name_taken:"Dieser Name ist bereits vergeben.", err_full:"Die Allianz ist voll.", err_link:"Ungültiger Link.", err_too_many:"Zu viele Einheiten (max. 30)." },
 tr: { name:"Türkçe",
+  nav_toc:"ToC", nav_groups:"Gruplar", toc_title:"Fetih Tiyatrosu", toc_upcoming:"Yakında", toc_live:"Devam ediyor", toc_done:"Bitti", toc_none:"Henüz ToC yok.", crit:"Şartlar", crit_power:"Min. tarihi güç", crit_kills:"Min. kill", crit_unit:"Birlik", crit_unit_power:"Min. birlik gücü", join_toc:"Katılıyorum", leave_toc:"Çekil", need_profile:"Kaydolmak için profilini oluştur.", signed:"Kayıtlı", lineup:"Kadro", eligible:"Tamam", not_eligible:"Şartların altında", toc_kills:"ToC sırasında kill", opponent:"Rakip", result:"Sonuç", grp_title:"Gruplar", grp_none:"Henüz grup yok.", players_n:"{n} oyuncu", af_found:"Oyunda bulundu:", af_none:"afuns.cc'de henüz yok — ID'ni kontrol et.", candidates:"Kayıtlar",
   upd_by:"{d} tarihinde {n} güncelledi",
   upd_on:"güncelleme {d}",
   gs_prog:"İlerleme · 30 gün", gs_week:"Bu hafta", gs_units:"Birlikler",
@@ -493,6 +541,7 @@ tr: { name:"Türkçe",
   me_note:"Henüz listede değil misin? <a href=\"#/join\">Buradan katıl</a>. Bağlantını mı kaybettin? Yöneticiye sor.",
   err_name_len:"İsim 2 ile 30 karakter arasında olmalı.", err_name_taken:"Bu isim zaten alınmış.", err_full:"İttifak dolu.", err_link:"Geçersiz bağlantı.", err_too_many:"Çok fazla birlik (en fazla 30)." },
 ar: { name:"العربية",
+  nav_toc:"ToC", nav_groups:"المجموعات", toc_title:"مسرح الغزو", toc_upcoming:"قادم", toc_live:"جارٍ", toc_done:"انتهى", toc_none:"لا يوجد ToC بعد.", crit:"الشروط", crit_power:"الحد الأدنى للقوة التاريخية", crit_kills:"الحد الأدنى للقتلات", crit_unit:"الوحدة", crit_unit_power:"الحد الأدنى لقوة الوحدة", join_toc:"أشارك", leave_toc:"انسحاب", need_profile:"أنشئ ملفك للتسجيل.", signed:"مسجّل", lineup:"التشكيلة", eligible:"مقبول", not_eligible:"أقل من الشروط", toc_kills:"القتلات أثناء ToC", opponent:"الخصم", result:"النتيجة", grp_title:"المجموعات", grp_none:"لا توجد مجموعات بعد.", players_n:"{n} لاعب", af_found:"تم العثور عليه في اللعبة:", af_none:"غير موجود على afuns.cc بعد — تحقّق من معرّفك.", candidates:"التسجيلات",
   upd_by:"تم التحديث {d} بواسطة {n}",
   upd_on:"تم التحديث {d}",
   gs_prog:"التقدّم · 30 يوماً", gs_week:"هذا الأسبوع", gs_units:"الوحدات",
@@ -522,6 +571,7 @@ ar: { name:"العربية",
   me_note:"لست في القائمة بعد؟ <a href=\"#/join\">انضم من هنا</a>. فقدت رابطك؟ اسأل المشرف.",
   err_name_len:"يجب أن يتكون الاسم من 2 إلى 30 حرفاً.", err_name_taken:"هذا الاسم مستخدم بالفعل.", err_full:"التحالف ممتلئ.", err_link:"رابط غير صالح.", err_too_many:"عدد كبير جداً من الوحدات (30 كحد أقصى)." },
 vi: { name:"Tiếng Việt",
+  nav_toc:"ToC", nav_groups:"Nhóm", toc_title:"Chiến trường Chinh phục", toc_upcoming:"Sắp diễn ra", toc_live:"Đang diễn ra", toc_done:"Đã kết thúc", toc_none:"Chưa có ToC.", crit:"Điều kiện", crit_power:"Lực chiến lịch sử tối thiểu", crit_kills:"Kill tối thiểu", crit_unit:"Đơn vị", crit_unit_power:"Lực chiến đơn vị tối thiểu", join_toc:"Tôi tham gia", leave_toc:"Rút lui", need_profile:"Hãy tạo hồ sơ để đăng ký.", signed:"Đã đăng ký", lineup:"Đội hình", eligible:"OK", not_eligible:"Chưa đạt điều kiện", toc_kills:"Kill trong ToC", opponent:"Đối thủ", result:"Kết quả", grp_title:"Nhóm", grp_none:"Chưa có nhóm.", players_n:"{n} người chơi", af_found:"Tìm thấy trong game:", af_none:"Chưa có trên afuns.cc — hãy kiểm tra ID.", candidates:"Đăng ký",
   upd_by:"cập nhật {d} bởi {n}",
   upd_on:"cập nhật {d}",
   gs_prog:"Tiến độ · 30 ngày", gs_week:"Tuần này", gs_units:"Đơn vị",
@@ -569,6 +619,7 @@ function applyStatic(){
   document.documentElement.dir = LANG === "ar" ? "rtl" : "ltr";
   document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = t(el.dataset.i18n));
   document.getElementById("nav-admin").hidden = !store0("w220_admin");
+  document.querySelector("#side .cta").classList.toggle("has-profile", !!store0("warpath_token"));
   document.querySelectorAll(".lang-sel").forEach(ls => ls.innerHTML = Object.keys(I18N).map(l => `<option value="${l}" ${l === LANG ? "selected" : ""}>${l.toUpperCase()} · ${I18N[l].name}</option>`).join(""));
 }
 document.querySelectorAll(".lang-sel").forEach(x => x.onchange = e => { LANG = e.target.value; try { localStorage.setItem("w220_lang", LANG); } catch(_){} applyStatic(); route(); });
@@ -705,6 +756,154 @@ async function renderGameCard(el, gid, pid, title){
   draw("k");
 }
 
+/* ---------------- GROUPS ---------------- */
+const isAdmin = () => !!store.get("w220_admin");
+function unitPowerOfType(p, typeId){ return p.units.filter(u => u.unit_type_id === typeId).reduce((a, u) => a + (Number(u.power) || 0), 0); }
+async function renderGroups(){
+  const [g, gm] = await Promise.all([sb.from("groups").select("*").order("position"), sb.from("group_members").select("*")]);
+  const groups = g.data || [], mem = gm.data || [], adm = isAdmin(), tok = store.get("w220_admin");
+  const byId = {}; players.forEach(p => byId[p.id] = p);
+  const memberVal = (p, gr) => gr.focus_unit ? unitPowerOfType(p, gr.focus_unit) : Number(histPower(p).v) || 0;
+  app.innerHTML = `<div class="ptitle"><h1>${t("grp_title")}</h1>${adm ? `<button class="btn gold" id="gnew">+ ${t("grp_new")}</button>` : ""}</div>
+    <div id="gform"></div>
+    ${groups.length ? `<div class="ggrid">${groups.map(gr => {
+      const ms = mem.filter(m => m.group_id === gr.id).map(m => byId[m.player_id]).filter(Boolean).sort((a, b) => memberVal(b, gr) - memberVal(a, gr));
+      const tot = ms.reduce((a, p) => a + memberVal(p, gr), 0);
+      return `<div class="panel gcard2" data-g="${gr.id}">
+        <div class="gh2"><div><h2>${esc(gr.name)}</h2>${gr.focus_unit ? `<span class="chip">${esc(unitName(gr.focus_unit))}</span>` : ""}${gr.note ? `<div class="note" style="margin-top:6px">${esc(gr.note)}</div>` : ""}</div>
+          <div class="gtot"><small>${t("players_n", { n: ms.length })}</small><b>${compact(tot)}</b></div></div>
+        ${ms.map(p => `<div class="gm"><a href="#/player/${esc(p.id)}">${esc(p.name)}</a>
+          <span class="chips">${p.units.filter(u => !gr.focus_unit || u.unit_type_id === gr.focus_unit).map(u => `<span class="chip f-${esc(u.faction || "")}">${gr.focus_unit ? "" : esc(unitName(u.unit_type_id))}${facTag(u.faction)}<em>${compact(u.power)}</em></span>`).join("")}</span>
+          ${adm ? `<button class="btn x sm" data-rm="${esc(p.id)}">×</button>` : ""}</div>`).join("")}
+        ${adm ? `<div class="gadmin"><select data-add><option value="">${t("grp_add")}</option>${players.filter(p => !ms.includes(p)).sort((a, b) => memberVal(b, gr) - memberVal(a, gr)).map(p => `<option value="${esc(p.id)}">${esc(p.name)} · ${compact(memberVal(p, gr))}</option>`).join("")}</select>
+          <button class="btn sm" data-edit>${t("edit_btn")}</button><button class="btn sm danger" data-del>${t("del_btn")}</button></div>` : ""}
+      </div>`; }).join("")}</div>` : `<div class="panel empty">${t("grp_none")}</div>`}`;
+  if (!adm) return;
+  const form = (gr) => {
+    const f = app.querySelector("#gform");
+    f.innerHTML = `<form class="panel" id="gf"><div class="row">
+      <label>${t("bl_name")}<input id="gn" maxlength="40" required value="${esc(gr ? gr.name : "")}"></label>
+      <label>${t("grp_focus")}<select id="gu"><option value="">${t("none_opt")}</option>${unitOptions(gr && gr.focus_unit)}</select></label></div>
+      <label>${t("f_note")}<input id="gno" maxlength="200" value="${esc(gr && gr.note || "")}"></label>
+      <div class="actions" style="justify-content:flex-end"><button class="btn gold">${t("save")}</button></div></form>`;
+    f.querySelector("#gf").onsubmit = async e => { e.preventDefault();
+      const r = await sb.rpc("admin_group_save", { p_token: tok, p_id: gr ? gr.id : null, p_name: f.querySelector("#gn").value, p_focus: Number(f.querySelector("#gu").value) || null, p_note: f.querySelector("#gno").value });
+      if (r.error) return alertMsg(f, r.error.message); renderGroups(); };
+    f.scrollIntoView({ behavior: "smooth" });
+  };
+  app.querySelector("#gnew").onclick = () => form(null);
+  app.querySelectorAll(".gcard2").forEach(c => {
+    const gr = groups.find(x => x.id === Number(c.dataset.g));
+    c.querySelector("[data-add]").onchange = async e => { if (!e.target.value) return; await sb.rpc("admin_group_member", { p_token: tok, p_group: gr.id, p_player: e.target.value, p_add: true }); renderGroups(); };
+    c.querySelectorAll("[data-rm]").forEach(b => b.onclick = async () => { await sb.rpc("admin_group_member", { p_token: tok, p_group: gr.id, p_player: b.dataset.rm, p_add: false }); renderGroups(); });
+    c.querySelector("[data-edit]").onclick = () => form(gr);
+    c.querySelector("[data-del]").onclick = async e => { const b = e.target; if (b.dataset.confirm !== "1") { b.dataset.confirm = "1"; b.textContent = t("confirm_click"); return; }
+      await sb.rpc("admin_group_delete", { p_token: tok, p_id: gr.id }); renderGroups(); };
+  });
+}
+function alertMsg(el, m){ const d = document.createElement("div"); d.className = "msg err"; d.textContent = trErr(m); el.prepend(d); }
+
+/* ---------------- TOC ---------------- */
+const todayStr = () => { const n = new Date(); return new Date(n.getTime() - n.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
+const tocStatus = c => { const d = todayStr(); return c.end_date < d ? "done" : c.start_date > d ? "upcoming" : "live"; };
+function eligibility(p, c){
+  const fails = [];
+  if (c.min_power && !(Number(histPower(p).v) >= c.min_power)) fails.push("p");
+  if (c.min_kills && !(p.latest && Number(p.latest.kills) >= c.min_kills)) fails.push("k");
+  if (c.unit_type_id) { const best = Math.max(0, ...p.units.filter(u => u.unit_type_id === c.unit_type_id).map(u => Number(u.power) || 0));
+    if (!best || (c.min_unit_power && best < c.min_unit_power)) fails.push("u"); }
+  return fails;
+}
+const critChips = c => [c.min_power ? `${t("crit_power")} <b>${compact(c.min_power)}</b>` : "", c.min_kills ? `${t("crit_kills")} <b>${fmt(c.min_kills)}</b>` : "",
+  c.unit_type_id ? `${t("crit_unit")} <b>${esc(unitName(c.unit_type_id))}</b>${c.min_unit_power ? " ≥ <b>" + compact(c.min_unit_power) + "</b>" : ""}` : ""].filter(Boolean).map(x => `<span class="crit">${x}</span>`).join("");
+function tocForm(el, c, done){
+  const tok = store.get("w220_admin");
+  el.innerHTML = `<form class="panel" id="tf">
+    <div class="row"><label>${t("f_title")}<input id="tt" maxlength="60" required value="${esc(c ? c.title : "")}"></label>
+      <div class="row" style="margin:0"><label>${t("f_start")}<input type="date" id="ts" required value="${c ? c.start_date : todayStr()}"></label><label>${t("f_end")}<input type="date" id="te" required value="${c ? c.end_date : todayStr()}"></label></div></div>
+    <div class="row"><label>${t("crit_power")}<div class="pw"><input id="tp" inputmode="decimal" value="${c && c.min_power ? toM(c.min_power) : ""}"><span class="pw-m">M</span></div></label>
+      <label>${t("crit_kills")}<input id="tk" inputmode="numeric" value="${c && c.min_kills ? c.min_kills : ""}"></label></div>
+    <div class="row"><label>${t("crit_unit")}<select id="tu"><option value="">${t("none_opt")}</option>${unitOptions(c && c.unit_type_id)}</select></label>
+      <label>${t("crit_unit_power")}<div class="pw"><input id="tup" inputmode="decimal" value="${c && c.min_unit_power ? toM(c.min_unit_power) : ""}"><span class="pw-m">M</span></div></label></div>
+    ${c ? `<div class="row"><label>${t("opponent")}<input id="to" maxlength="60" value="${esc(c.opponent || "")}"></label><label>${t("result")}<input id="tr" maxlength="60" value="${esc(c.result || "")}"></label></div>` : ""}
+    <label>${t("f_note")}<input id="tn" maxlength="300" value="${esc(c && c.note || "")}"></label>
+    <div class="actions">${c ? `<button type="button" class="btn danger" id="tdel">${t("del_btn")}</button>` : "<span></span>"}<button class="btn gold">${t("save")}</button></div></form>`;
+  const q = id => el.querySelector(id);
+  q("#tf").onsubmit = async e => { e.preventDefault();
+    const r = await sb.rpc("admin_toc_save", { p_token: tok, p_id: c ? c.id : null, p_title: q("#tt").value, p_start: q("#ts").value, p_end: q("#te").value,
+      p_min_power: parsePower(q("#tp").value), p_min_kills: Number(String(q("#tk").value).replace(/[^\d]/g, "")) || null,
+      p_unit: Number(q("#tu").value) || null, p_min_unit_power: parsePower(q("#tup").value), p_note: q("#tn").value,
+      p_opponent: c ? q("#to").value : null, p_result: c ? q("#tr").value : null });
+    if (r.error) return alertMsg(q("#tf"), r.error.message); done(r.data); };
+  if (c) q("#tdel").onclick = async e => { const b = e.target; if (b.dataset.confirm !== "1") { b.dataset.confirm = "1"; b.textContent = t("confirm_click"); return; }
+    await sb.rpc("admin_toc_delete", { p_token: tok, p_id: c.id }); location.hash = "#/toc"; };
+  el.scrollIntoView({ behavior: "smooth" });
+}
+async function renderTocList(){
+  const [{ data: tocs }, { data: ent }] = await Promise.all([sb.from("tocs").select("*").order("start_date", { ascending: false }), sb.from("toc_entries").select("toc_id,signed,selected")]);
+  const list = tocs || [], E = ent || [];
+  app.innerHTML = `<div class="ptitle"><h1>${t("toc_title")}</h1>${isAdmin() ? `<button class="btn gold" id="tnew">+ ${t("toc_new")}</button>` : ""}</div>
+    <div id="tform"></div>
+    ${list.length ? `<div class="tlist">${list.map(c => { const st = tocStatus(c);
+      return `<a class="panel tcard" href="#/toc/${c.id}"><div><span class="st st-${st}">${t("toc_" + st)}</span><h2>${esc(c.title)}</h2>
+        <div class="note">${fmtDate(c.start_date)} → ${fmtDate(c.end_date)}${c.opponent ? " · " + t("opponent") + " : " + esc(c.opponent) : ""}${c.result ? " · " + esc(c.result) : ""}</div>
+        <div class="crits">${critChips(c)}</div></div>
+        <div class="tnums"><div><small>${t("candidates")}</small><b>${E.filter(e => e.toc_id === c.id && e.signed).length}</b></div><div><small>${t("lineup")}</small><b>${E.filter(e => e.toc_id === c.id && e.selected).length}</b></div></div></a>`; }).join("")}</div>`
+      : `<div class="panel empty">${t("toc_none")}</div>`}`;
+  const nb = app.querySelector("#tnew"); if (nb) nb.onclick = () => tocForm(app.querySelector("#tform"), null, id => location.hash = "#/toc/" + id);
+}
+async function renderToc(id){
+  const [{ data: c }, { data: ent }] = await Promise.all([sb.from("tocs").select("*").eq("id", id).maybeSingle(), sb.from("toc_entries").select("*").eq("toc_id", id)]);
+  if (!c) { location.hash = "#/toc"; return; }
+  const E = ent || [], st = tocStatus(c), adm = isAdmin(), atok = store.get("w220_admin"), mtok = store.get("warpath_token");
+  const byId = {}; players.forEach(p => byId[p.id] = p);
+  let meId = null;
+  if (mtok) { const pr = (await sb.rpc("get_my_profile", { p_token: mtok })).data; meId = pr && pr.id; }
+  const mine = E.find(e => e.player_id === meId);
+  const rows = E.map(e => ({ e, p: byId[e.player_id] })).filter(x => x.p)
+    .sort((a, b) => (b.e.selected - a.e.selected) || ((Number(histPower(b.p).v) || 0) - (Number(histPower(a.p).v) || 0)));
+  const sel = rows.filter(x => x.e.selected);
+  const unitCol = !!c.unit_type_id;
+  const row = ({ e, p }) => { const f = eligibility(p, c);
+    return `<tr data-p="${esc(p.id)}"><td class="name"><a href="#/player/${esc(p.id)}">${esc(p.name)}</a>${e.signed ? "" : ` <span class="note">(admin)</span>`}</td>
+      <td class="num hide-sm">${compact(histPower(p).v)}</td><td class="num hide-sm">${fmt(p.latest ? p.latest.kills : null)}</td>
+      ${unitCol ? `<td class="num">${compact(unitPowerOfType(p, c.unit_type_id)) || "—"}</td>` : ""}
+      <td><span class="elig ${f.length ? "no" : "ok"}">${f.length ? "✗" : "✓"}</span></td>
+      <td style="text-align:right">${adm ? `<label class="tog"><input type="checkbox" data-sel ${e.selected ? "checked" : ""}><span></span></label>` : (e.selected ? "★" : "")}</td></tr>`; };
+  app.innerHTML = `<p style="margin:0 0 14px;display:flex;justify-content:space-between"><a href="#/toc" class="note">${t("back")}</a>${adm ? `<button class="btn sm" id="tedit">✎ ${t("edit_btn")}</button>` : ""}</p>
+    <div class="panel thead2"><div><span class="st st-${st}">${t("toc_" + st)}</span><h1 style="margin:6px 0 4px">${esc(c.title)}</h1>
+      <div class="note">${fmtDate(c.start_date)} → ${fmtDate(c.end_date)}${c.opponent ? " · " + t("opponent") + " : <b>" + esc(c.opponent) + "</b>" : ""}${c.result ? " · " + t("result") + " : <b>" + esc(c.result) + "</b>" : ""}</div>
+      ${critChips(c) ? `<div class="crits">${critChips(c)}</div>` : ""}${c.note ? `<p class="note" style="margin:10px 0 0">${esc(c.note)}</p>` : ""}</div>
+      <div class="tact">${st === "done" ? "" : mtok ? (mine && mine.signed ? `<button class="btn ghost" id="tleave">${t("leave_toc")}</button>` : `<button class="btn gold" id="tjoin">${t("join_toc")}</button>`) : `<a class="note" href="#/join">${t("need_profile")}</a>`}</div></div>
+    <div id="tform"></div>
+    ${sel.length || st === "done" ? `<div class="panel" id="tk"><h2>${t("toc_kills")}</h2><div id="tkr"></div></div>` : ""}
+    <div class="panel" style="padding:12px 16px"><h2 style="padding:8px 4px 0">${t("candidates")} · ${rows.filter(x => x.e.signed).length} &nbsp;·&nbsp; ${t("lineup")} · ${sel.length}</h2>
+      <table><thead><tr><th>${t("th_player")}</th><th class="num hide-sm">${t("th_total")}</th><th class="num hide-sm">${t("th_kills")}</th>${unitCol ? `<th class="num">${esc(unitName(c.unit_type_id))}</th>` : ""}<th></th><th style="text-align:right">${t("lineup")}</th></tr></thead>
+      <tbody>${rows.length ? rows.map(row).join("") : `<tr><td colspan="6" class="empty">—</td></tr>`}</tbody></table>
+      ${adm ? `<select id="tadd" style="margin-top:12px;width:100%"><option value="">${t("toc_add")}</option>${players.filter(p => !E.some(e => e.player_id === p.id)).sort((a, b) => (Number(histPower(b).v) || 0) - (Number(histPower(a).v) || 0)).map(p => `<option value="${esc(p.id)}">${esc(p.name)} · ${compact(histPower(p).v)}${eligibility(p, c).length ? " ✗" : " ✓"}</option>`).join("")}</select>` : ""}
+    </div>`;
+  const j = app.querySelector("#tjoin"), l = app.querySelector("#tleave");
+  if (j) j.onclick = async () => { const r = await sb.rpc("toc_signup", { p_token: mtok, p_toc: id, p_join: true }); if (r.error) alertMsg(app.querySelector(".thead2"), r.error.message); else renderToc(id); };
+  if (l) l.onclick = async () => { await sb.rpc("toc_signup", { p_token: mtok, p_toc: id, p_join: false }); renderToc(id); };
+  if (adm) {
+    app.querySelector("#tedit").onclick = () => tocForm(app.querySelector("#tform"), c, () => renderToc(id));
+    app.querySelectorAll("[data-sel]").forEach(cb => cb.onchange = async () => { await sb.rpc("admin_toc_select", { p_token: atok, p_toc: id, p_player: cb.closest("tr").dataset.p, p_selected: cb.checked }); renderToc(id); });
+    app.querySelector("#tadd").onchange = async e => { if (!e.target.value) return; await sb.rpc("admin_toc_select", { p_token: atok, p_toc: id, p_player: e.target.value, p_selected: true }); renderToc(id); };
+  }
+  const box = app.querySelector("#tkr");
+  if (box) {
+    const d0 = new Date(c.start_date + "T12:00:00"); d0.setDate(d0.getDate() - 1);
+    const d1 = new Date(c.end_date + "T12:00:00"); d1.setDate(d1.getDate() + 1);
+    const { data } = await sb.rpc("kills_between", { p_from: d0.toISOString().slice(0, 10), p_to: d1.toISOString().slice(0, 10) });
+    const who = new Set((sel.length ? sel : rows).map(x => x.p.game_id));
+    const byG = {}; players.forEach(p => { if (p.game_id) byG[p.game_id] = p; });
+    const kr = (data || []).filter(r => who.has(r.game_id) && byG[r.game_id]).sort((a, b) => b.delta - a.delta);
+    const tot = kr.reduce((a, r) => a + Number(r.delta), 0);
+    box.innerHTML = kr.length ? `<div class="kbig">+${fmt(tot)}</div><table><tbody>${kr.map((r, i) => `<tr class="${i === 0 ? "top1" : ""}"><td class="rank">${i + 1}</td><td class="name">${esc(byG[r.game_id].name)}</td><td class="num"><b>+${fmt(r.delta)}</b></td></tr>`).join("")}</tbody></table>`
+      : `<p class="note" style="margin:0">${t("kb_none")}</p>`;
+  }
+}
+
 /* ---------------- PLAYER PAGE ---------------- */
 async function renderPlayer(id){
   const p = players.find(x => x.id === id);
@@ -743,6 +942,8 @@ async function route(){
   if (view === "me") return renderMe();
   if (view === "admin") return renderAdmin(parts[1]);
   if (view === "player") return renderPlayer(parts[1]);
+  if (view === "groups") return renderGroups();
+  if (view === "toc") return parts[1] ? renderToc(Number(parts[1])) : renderTocList();
   return renderRoster();
 }
 window.addEventListener("hashchange", route);
@@ -929,6 +1130,27 @@ function renderForm(profile, token, asAdmin){
         <button class="btn gold" id="save">${editing ? t("save") : t("join_btn")}</button>
       </div>
     </form>`;
+  const gidEl = app.querySelector("#gid");
+  gidEl.insertAdjacentHTML("afterend", `<small class="af-hint" id="afh"></small>`);
+  let afT, afLast = "";
+  const lookup = async () => {
+    const v = gidEl.value.trim(), h = app.querySelector("#afh");
+    if (!/^\d{7,12}$/.test(v) || v === afLast) { if (!/^\d{7,12}$/.test(v)) { h.textContent = ""; afLast = ""; } return; }
+    afLast = v; h.textContent = "…";
+    try {
+      const j = await fetch("/api/afuns?pid=" + v).then(r => r.json());
+      const d = j && j.Data && j.Data[0];
+      if (gidEl.value.trim() !== v) return;
+      if (!d) { h.className = "af-hint none"; h.textContent = t("af_none"); return; }
+      h.className = "af-hint ok";
+      h.textContent = `✓ ${t("af_found")} ${d.nick}${d.gnick ? " · [" + d.gnick + "]" : ""} · ${compact(d.maxpower || d.power)}`;
+      const nm = app.querySelector("#name"), tp = app.querySelector("#total");
+      if (!nm.value.trim()) nm.value = d.nick || "";
+      if (!tp.value.trim() && (d.maxpower || d.power)) { tp.value = toM(d.maxpower || d.power); tp.dispatchEvent(new Event("input", { bubbles: true })); }
+    } catch (e) { h.textContent = ""; afLast = ""; }
+  };
+  gidEl.addEventListener("input", () => { clearTimeout(afT); afT = setTimeout(lookup, 500); });
+  if (!editing) gidEl.closest(".row").parentElement.insertBefore(gidEl.closest(".row"), gidEl.closest("form").firstElementChild);
   const unitsEl = app.querySelector("#units");
   const bindRows = () => unitsEl.querySelectorAll(".btn.x").forEach(b => b.onclick = () => {
     if (unitsEl.children.length > 1) b.parentElement.remove(); else b.parentElement.querySelectorAll("select,input").forEach(i => i.value = "");
@@ -1046,6 +1268,7 @@ function renderMe(){
 
 /* ---------------- ADMIN ---------------- */
 let adminTab = "overview";
+const ALLIANCE_TAG = "W";
 async function renderAdmin(tokenFromUrl){
   const UUID = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i;
   if (tokenFromUrl && UUID.test(decodeURIComponent(tokenFromUrl))) tokenFromUrl = decodeURIComponent(tokenFromUrl).match(UUID)[0];
@@ -1066,13 +1289,18 @@ async function renderAdmin(tokenFromUrl){
     return;
   }
   const isSuper = who.role === "super";
-  const TABS = [["overview", "tab_overview"], ["kills", "tab_kills"], ["players", "tab_players"], ["black", "tab_black"]];
+  const TABS = [["overview", "tab_overview"], ["kills", "tab_kills"], ["players", "tab_players"], ["black", "tab_black"], ["log", "tab_log"]];
   if (!TABS.some(x => x[0] === adminTab)) adminTab = "overview";
   const head = `<h1>${t("adm_title")}<span class="badge ${isSuper ? "super" : ""}">${t(isSuper ? "adm_super" : "adm_admin")}</span></h1>
     <div style="height:18px"></div>
     <div class="seg2">${TABS.map(([k, l]) => `<button data-tab="${k}" class="${adminTab === k ? "on" : ""}">${t(l)}</button>`).join("")}</div>`;
   const bindTabs = () => app.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { adminTab = b.dataset.tab; renderAdmin(); });
   if (adminTab === "black") return renderBlacklist(tok, isSuper, head, bindTabs);
+  if (adminTab === "log") {
+    const { data } = await sb.rpc("admin_log_list", { p_token: tok });
+    app.innerHTML = `${head}<div class="panel">${(data || []).length ? data.map(l => `<div class="listrow"><span><b>${esc(l.by)}</b> ${esc(t("log_" + l.action))} <b>${esc(l.target || "")}</b>${l.detail ? ` <span class="note">· ${esc(l.detail)}</span>` : ""}</span><span class="note" style="white-space:nowrap;margin-left:10px">${new Date(l.created_at).toLocaleString(LOCALES[LANG] || "en-US", { dateStyle: "short", timeStyle: "short" })}</span></div>`).join("") : `<p class="note" style="margin:0">${t("log_empty")}</p>`}</div>`;
+    bindTabs(); return;
+  }
   if (adminTab === "kills") {
     app.innerHTML = `${head}<div class="panel" id="kt"></div>`;
     bindTabs(); renderKillsTool(app.querySelector("#kt")); return;
@@ -1102,6 +1330,17 @@ async function renderAdmin(tokenFromUrl){
         <div class="kpi"><small>${t("k_sync")}</small><b style="font-size:17px">${statsSyncedAt ? new Date(statsSyncedAt).toLocaleString(LOCALES[LANG] || "en-US", { dateStyle: "short", timeStyle: "short" }) : "—"}</b></div>
       </div>
       <div class="panel"><button class="btn gold" id="async">${t("adm_sync")}</button><span id="async_s" class="note" style="margin-left:12px"></span></div>
+      ${(() => {
+        const now = Date.now(), al = [];
+        players.forEach(p => {
+          const why = [];
+          if (p.updated_at) { const dd = Math.floor((now - new Date(p.updated_at)) / 864e5); if (dd > 14) why.push(t("al_stale", { n: dd })); }
+          if (p.stat && p.stat.alliance && p.stat.alliance.toUpperCase() !== ALLIANCE_TAG) why.push(t("al_alliance", { a: esc(p.stat.alliance) }));
+          if (p.stat && p.stat.max_power && p.total_power && Math.abs(p.total_power - p.stat.max_power) / p.stat.max_power > .2) why.push(t("al_power", { a: compact(p.total_power), b: compact(p.stat.max_power) }));
+          if (why.length) al.push({ p, why });
+        });
+        return al.length ? `<div class="panel"><h2>${t("al_title")} · ${al.length}</h2>${al.map(x => `<div class="listrow"><a href="#/player/${esc(x.p.id)}" style="color:inherit;font-weight:600;text-decoration:none">${esc(x.p.name)}</a><span class="note" style="text-align:right">${x.why.join(" · ")}</span></div>`).join("")}</div>` : "";
+      })()}
       <div class="panel"><h2>${t("k_incomplete")} · ${inc.length}</h2>
         ${inc.length ? inc.map(p => `<div class="listrow"><a href="#/player/${esc(p.id)}" style="color:inherit;font-weight:600;text-decoration:none">${esc(p.name)}</a><span class="note">${[!p.game_id ? t("no_id") : "", !p.units.length ? t("no_units") : ""].filter(Boolean).join(" · ")}</span></div>`).join("") : `<p class="note" style="margin:0">${t("all_good")}</p>`}
       </div>
