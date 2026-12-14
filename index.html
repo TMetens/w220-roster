@@ -27,6 +27,7 @@
   nav a.active,nav a:hover{color:#fff;background:#1c2324}
   nav a.cta{background:var(--teal);color:#fff}
   nav a.cta:hover{background:var(--teal2)}
+  #lang{background:#1c2324;color:#fff;border:1px solid #2c3536;padding:7px 8px;font-size:13px;margin-left:6px}
   main{max-width:1100px;margin:0 auto;padding:28px 20px 60px}
   h1{font-weight:700;margin:0 0 4px;font-size:26px}
   .sub{color:var(--muted);margin:0 0 22px}
@@ -63,7 +64,10 @@
   form .row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
   label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:6px}
   label input{width:100%;margin-top:6px}
-  .unitrow{display:grid;grid-template-columns:1fr 150px 160px 42px;gap:10px;margin-bottom:10px}
+  .pw{position:relative}
+  .pw input{width:100%}
+  .pw-hint{display:block;font-size:11.5px;color:var(--teal2);font-weight:600;min-height:15px;margin-top:3px;text-transform:none;letter-spacing:0}
+  .unitrow{display:grid;grid-template-columns:1fr 150px 170px 42px;gap:10px;margin-bottom:6px;align-items:start}
   .unitrow select:disabled{background:var(--panel2);color:var(--muted);opacity:1}
   .fac{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.5px;border-radius:4px;padding:1px 5px;margin-left:6px;color:#fff;vertical-align:1px}
   .fac.Liberty{background:#2f6fb5}.fac.Vanguard{background:#4f7d3a}.fac.Martyrs{background:#b03a2e}
@@ -73,7 +77,7 @@
   .btn.ghost{background:#fff;border:1px dashed #c5cfcf;color:var(--text)}
   .btn.ghost:hover{border-color:var(--teal);color:var(--teal2)}
   .btn.danger{background:#fff;color:var(--red);border:1px solid #f0d0cb}
-  .btn.x{background:#fff;color:var(--muted);border:1px solid var(--line);padding:0;font-size:18px}
+  .btn.x{background:#fff;color:var(--muted);border:1px solid var(--line);padding:0;font-size:18px;height:42px}
   .btn.x:hover{color:var(--red)}
   .btn:disabled{opacity:.5;cursor:wait}
   .actions{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-top:20px}
@@ -97,14 +101,15 @@
   <div class="bar">
     <div class="logo"><div class="mark">W</div><div>[W] W220<small>Warpath · Server 220</small></div></div>
     <nav>
-      <a href="#/" data-nav="roster">Roster</a>
-      <a href="#/stats" data-nav="stats">Stats</a>
-      <a href="#/me" data-nav="me" id="nav-me">My profile</a>
-      <a href="#/join" data-nav="join" class="cta">Join</a>
+      <a href="#/" data-nav="roster" data-i18n="nav_roster">Roster</a>
+      <a href="#/stats" data-nav="stats" data-i18n="nav_stats">Stats</a>
+      <a href="#/me" data-nav="me" id="nav-me" data-i18n="nav_me">My profile</a>
+      <a href="#/join" data-nav="join" class="cta" data-i18n="nav_join">Join</a>
+      <select id="lang" aria-label="Language"></select>
     </nav>
   </div>
 </header>
-<main id="app"><p class="note">Loading…</p></main>
+<main id="app"><p class="note">…</p></main>
 
 <script>
 /* =========================================================
@@ -114,10 +119,165 @@ const SUPABASE_URL = "https://eexnvvkafteqemezhjpw.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_hYMFA9kbn0HPd6CYlnkGUA_bCyyi-zn";
 
 /* ========================================================= */
+const I18N = {
+en: { name:"English",
+  nav_roster:"Roster", nav_stats:"Stats", nav_me:"My profile", nav_join:"Join", loading:"Loading…", load_error:"Could not load data:",
+  roster_title:"Roster", roster_sub:"{n} / {max} players · {left} spots left", search_ph:"Search a player…", all_units:"All unit types", all_factions:"All factions",
+  sort_total:"Sort: total power", sort_unit:"Sort: unit power", sort_name:"Sort: name", sort_count:"Sort: number of units",
+  th_player:"Player", th_units:"Units", th_total:"Total power", best_unit:"Best unit", x_power:"{x} power",
+  no_match:"No player matches.", no_players:"No players yet — be the first to join!",
+  stats_title:"Stats", stats_sub:"Unit types played across the roster", k_players:"Players", k_spots:"Spots left", k_total:"Total power", k_avg:"Average power",
+  c_players_type:"Players per unit type", c_power_type:"Unit power per type", c_units_faction:"Units per faction",
+  th_unit_type:"Unit type", th_players:"Players", th_pct:"% of roster", th_total_unit:"Total unit power", th_best:"Best", no_data:"No data yet.",
+  cat_Land:"Land", cat_Air:"Air", cat_Naval:"Naval",
+  unit_ph:"Choose a unit type…", faction_ph:"Faction…", power_ph:"e.g. 2.1M", power_tip:"Tip: you can type 6.5M (millions) or 650K (thousands).",
+  me_title:"My profile", join_title:"Join the roster", edit_sub:"Update your units and power whenever you want.", join_sub:"No account needed. You'll get a personal link to edit your profile later.",
+  f_name:"Player name", f_total:"Total power", f_total_ph:"e.g. 6.5M or 6,500,000", f_gid:"In-game ID", optional:"(optional)", f_units:"Units",
+  add_unit:"+ Add a unit", del_profile:"Delete my profile", save:"Save changes", join_btn:"Join",
+  e_no_unit:"Add at least one unit.", e_faction:"Choose a faction for {u}.", saved:"Saved ✔", confirm_del:"Click again to confirm",
+  welcome_title:"You're in!", welcome_link:"<b>This is your personal edit link.</b> Save it (bookmark it or send it to yourself): it's the only way to edit your profile later.",
+  copy:"Copy", copied:"Copied ✔", dont_share:"Don't share it — anyone with this link can edit your profile.", see_roster:"See the roster", edit_profile:"Edit my profile",
+  bad_link:"This edit link is not valid. Ask the admin for a new one.", me_sub:"Open your personal edit link, or paste it here.", paste_ph:"Paste your edit link…", open:"Open",
+  me_note:"Not on the roster yet? <a href=\"#/join\">Join here</a>. Lost your link? Ask the admin.",
+  err_name_len:"Name must be 2 to 30 characters.", err_name_taken:"This name is already taken.", err_full:"The roster is full.", err_link:"Invalid edit link.", err_too_many:"Too many units (max 30)." },
+fr: { name:"Français",
+  nav_roster:"Membres", nav_stats:"Stats", nav_me:"Mon profil", nav_join:"Rejoindre", loading:"Chargement…", load_error:"Impossible de charger les données :",
+  roster_title:"Membres", roster_sub:"{n} / {max} joueurs · {left} places restantes", search_ph:"Rechercher un joueur…", all_units:"Tous les types d'unités", all_factions:"Tous les camps",
+  sort_total:"Tri : puissance totale", sort_unit:"Tri : puissance de l'unité", sort_name:"Tri : nom", sort_count:"Tri : nombre d'unités",
+  th_player:"Joueur", th_units:"Unités", th_total:"Puissance totale", best_unit:"Meilleure unité", x_power:"Puissance {x}",
+  no_match:"Aucun joueur trouvé.", no_players:"Aucun joueur pour l'instant — sois le premier !",
+  stats_title:"Stats", stats_sub:"Types d'unités jouées dans l'alliance", k_players:"Joueurs", k_spots:"Places restantes", k_total:"Puissance totale", k_avg:"Puissance moyenne",
+  c_players_type:"Joueurs par type d'unité", c_power_type:"Puissance par type d'unité", c_units_faction:"Unités par camp",
+  th_unit_type:"Type d'unité", th_players:"Joueurs", th_pct:"% des joueurs", th_total_unit:"Puissance totale des unités", th_best:"Meilleure", no_data:"Pas encore de données.",
+  cat_Land:"Terre", cat_Air:"Air", cat_Naval:"Mer",
+  unit_ph:"Choisis un type d'unité…", faction_ph:"Camp…", power_ph:"ex. 2,1M", power_tip:"Astuce : tu peux écrire 6,5M (millions) ou 650K (milliers).",
+  me_title:"Mon profil", join_title:"Rejoindre la liste", edit_sub:"Mets à jour tes unités et ta puissance quand tu veux.", join_sub:"Pas besoin de compte. Tu recevras un lien perso pour modifier ton profil plus tard.",
+  f_name:"Pseudo", f_total:"Puissance totale", f_total_ph:"ex. 6,5M ou 6 500 000", f_gid:"ID en jeu", optional:"(facultatif)", f_units:"Unités",
+  add_unit:"+ Ajouter une unité", del_profile:"Supprimer mon profil", save:"Enregistrer", join_btn:"Rejoindre",
+  e_no_unit:"Ajoute au moins une unité.", e_faction:"Choisis un camp pour {u}.", saved:"Enregistré ✔", confirm_del:"Clique encore pour confirmer",
+  welcome_title:"Tu es inscrit !", welcome_link:"<b>Voici ton lien perso pour modifier ton profil.</b> Garde-le (en favori ou envoie-le-toi) : c'est le seul moyen de modifier ton profil plus tard.",
+  copy:"Copier", copied:"Copié ✔", dont_share:"Ne le partage pas : toute personne qui a ce lien peut modifier ton profil.", see_roster:"Voir les membres", edit_profile:"Modifier mon profil",
+  bad_link:"Ce lien n'est pas valide. Demande un nouveau lien à l'admin.", me_sub:"Ouvre ton lien perso, ou colle-le ici.", paste_ph:"Colle ton lien…", open:"Ouvrir",
+  me_note:"Pas encore inscrit ? <a href=\"#/join\">Rejoins ici</a>. Lien perdu ? Demande à l'admin.",
+  err_name_len:"Le pseudo doit faire entre 2 et 30 caractères.", err_name_taken:"Ce pseudo est déjà pris.", err_full:"L'alliance est complète.", err_link:"Lien invalide.", err_too_many:"Trop d'unités (30 max)." },
+es: { name:"Español",
+  nav_roster:"Miembros", nav_stats:"Estadísticas", nav_me:"Mi perfil", nav_join:"Unirse", loading:"Cargando…", load_error:"No se pudieron cargar los datos:",
+  roster_title:"Miembros", roster_sub:"{n} / {max} jugadores · {left} plazas libres", search_ph:"Buscar un jugador…", all_units:"Todos los tipos de unidad", all_factions:"Todas las facciones",
+  sort_total:"Ordenar: poder total", sort_unit:"Ordenar: poder de unidad", sort_name:"Ordenar: nombre", sort_count:"Ordenar: número de unidades",
+  th_player:"Jugador", th_units:"Unidades", th_total:"Poder total", best_unit:"Mejor unidad", x_power:"Poder {x}",
+  no_match:"Ningún jugador coincide.", no_players:"Aún no hay jugadores. ¡Sé el primero!",
+  stats_title:"Estadísticas", stats_sub:"Tipos de unidad usados en la alianza", k_players:"Jugadores", k_spots:"Plazas libres", k_total:"Poder total", k_avg:"Poder medio",
+  c_players_type:"Jugadores por tipo de unidad", c_power_type:"Poder por tipo de unidad", c_units_faction:"Unidades por facción",
+  th_unit_type:"Tipo de unidad", th_players:"Jugadores", th_pct:"% de jugadores", th_total_unit:"Poder total de unidades", th_best:"Mejor", no_data:"Aún no hay datos.",
+  cat_Land:"Tierra", cat_Air:"Aire", cat_Naval:"Mar",
+  unit_ph:"Elige un tipo de unidad…", faction_ph:"Facción…", power_ph:"ej. 2,1M", power_tip:"Consejo: puedes escribir 6,5M (millones) o 650K (miles).",
+  me_title:"Mi perfil", join_title:"Unirse a la lista", edit_sub:"Actualiza tus unidades y tu poder cuando quieras.", join_sub:"No necesitas cuenta. Recibirás un enlace personal para editar tu perfil más tarde.",
+  f_name:"Nombre de jugador", f_total:"Poder total", f_total_ph:"ej. 6,5M o 6.500.000", f_gid:"ID del juego", optional:"(opcional)", f_units:"Unidades",
+  add_unit:"+ Añadir unidad", del_profile:"Eliminar mi perfil", save:"Guardar cambios", join_btn:"Unirse",
+  e_no_unit:"Añade al menos una unidad.", e_faction:"Elige una facción para {u}.", saved:"Guardado ✔", confirm_del:"Haz clic otra vez para confirmar",
+  welcome_title:"¡Ya estás dentro!", welcome_link:"<b>Este es tu enlace personal de edición.</b> Guárdalo (en marcadores o envíatelo): es la única forma de editar tu perfil más tarde.",
+  copy:"Copiar", copied:"Copiado ✔", dont_share:"No lo compartas: cualquiera con este enlace puede editar tu perfil.", see_roster:"Ver miembros", edit_profile:"Editar mi perfil",
+  bad_link:"Este enlace no es válido. Pide uno nuevo al admin.", me_sub:"Abre tu enlace personal o pégalo aquí.", paste_ph:"Pega tu enlace…", open:"Abrir",
+  me_note:"¿Aún no estás en la lista? <a href=\"#/join\">Únete aquí</a>. ¿Perdiste tu enlace? Pregunta al admin.",
+  err_name_len:"El nombre debe tener entre 2 y 30 caracteres.", err_name_taken:"Este nombre ya está en uso.", err_full:"La alianza está completa.", err_link:"Enlace no válido.", err_too_many:"Demasiadas unidades (máx. 30)." },
+pl: { name:"Polski",
+  nav_roster:"Członkowie", nav_stats:"Statystyki", nav_me:"Mój profil", nav_join:"Dołącz", loading:"Ładowanie…", load_error:"Nie udało się wczytać danych:",
+  roster_title:"Członkowie", roster_sub:"{n} / {max} graczy · wolnych miejsc: {left}", search_ph:"Szukaj gracza…", all_units:"Wszystkie typy jednostek", all_factions:"Wszystkie frakcje",
+  sort_total:"Sortuj: moc całkowita", sort_unit:"Sortuj: moc jednostki", sort_name:"Sortuj: nazwa", sort_count:"Sortuj: liczba jednostek",
+  th_player:"Gracz", th_units:"Jednostki", th_total:"Moc całkowita", best_unit:"Najlepsza jednostka", x_power:"Moc: {x}",
+  no_match:"Brak pasujących graczy.", no_players:"Brak graczy — dołącz jako pierwszy!",
+  stats_title:"Statystyki", stats_sub:"Typy jednostek w sojuszu", k_players:"Gracze", k_spots:"Wolne miejsca", k_total:"Moc całkowita", k_avg:"Średnia moc",
+  c_players_type:"Gracze według typu jednostki", c_power_type:"Moc według typu jednostki", c_units_faction:"Jednostki według frakcji",
+  th_unit_type:"Typ jednostki", th_players:"Gracze", th_pct:"% graczy", th_total_unit:"Łączna moc jednostek", th_best:"Najlepsza", no_data:"Brak danych.",
+  cat_Land:"Ląd", cat_Air:"Powietrze", cat_Naval:"Morze",
+  unit_ph:"Wybierz typ jednostki…", faction_ph:"Frakcja…", power_ph:"np. 2,1M", power_tip:"Wskazówka: możesz wpisać 6,5M (miliony) lub 650K (tysiące).",
+  me_title:"Mój profil", join_title:"Dołącz do listy", edit_sub:"Aktualizuj swoje jednostki i moc, kiedy chcesz.", join_sub:"Nie potrzebujesz konta. Dostaniesz osobisty link do późniejszej edycji profilu.",
+  f_name:"Nazwa gracza", f_total:"Moc całkowita", f_total_ph:"np. 6,5M lub 6 500 000", f_gid:"ID w grze", optional:"(opcjonalnie)", f_units:"Jednostki",
+  add_unit:"+ Dodaj jednostkę", del_profile:"Usuń mój profil", save:"Zapisz zmiany", join_btn:"Dołącz",
+  e_no_unit:"Dodaj co najmniej jedną jednostkę.", e_faction:"Wybierz frakcję dla: {u}.", saved:"Zapisano ✔", confirm_del:"Kliknij ponownie, aby potwierdzić",
+  welcome_title:"Jesteś na liście!", welcome_link:"<b>To jest Twój osobisty link do edycji.</b> Zapisz go (w zakładkach lub wyślij sobie): to jedyny sposób, aby później edytować profil.",
+  copy:"Kopiuj", copied:"Skopiowano ✔", dont_share:"Nie udostępniaj go — każdy, kto ma ten link, może edytować Twój profil.", see_roster:"Zobacz członków", edit_profile:"Edytuj profil",
+  bad_link:"Ten link jest nieprawidłowy. Poproś admina o nowy.", me_sub:"Otwórz swój osobisty link lub wklej go tutaj.", paste_ph:"Wklej swój link…", open:"Otwórz",
+  me_note:"Nie ma Cię jeszcze na liście? <a href=\"#/join\">Dołącz tutaj</a>. Zgubiłeś link? Zapytaj admina.",
+  err_name_len:"Nazwa musi mieć od 2 do 30 znaków.", err_name_taken:"Ta nazwa jest już zajęta.", err_full:"Sojusz jest pełny.", err_link:"Nieprawidłowy link.", err_too_many:"Za dużo jednostek (maks. 30)." },
+ru: { name:"Русский",
+  nav_roster:"Участники", nav_stats:"Статистика", nav_me:"Мой профиль", nav_join:"Вступить", loading:"Загрузка…", load_error:"Не удалось загрузить данные:",
+  roster_title:"Участники", roster_sub:"{n} / {max} игроков · свободно мест: {left}", search_ph:"Найти игрока…", all_units:"Все типы войск", all_factions:"Все фракции",
+  sort_total:"Сортировка: общая мощь", sort_unit:"Сортировка: мощь отряда", sort_name:"Сортировка: имя", sort_count:"Сортировка: число отрядов",
+  th_player:"Игрок", th_units:"Отряды", th_total:"Общая мощь", best_unit:"Лучший отряд", x_power:"Мощь: {x}",
+  no_match:"Игроки не найдены.", no_players:"Пока нет игроков — будь первым!",
+  stats_title:"Статистика", stats_sub:"Типы войск в альянсе", k_players:"Игроки", k_spots:"Свободно мест", k_total:"Общая мощь", k_avg:"Средняя мощь",
+  c_players_type:"Игроки по типу войск", c_power_type:"Мощь по типу войск", c_units_faction:"Отряды по фракциям",
+  th_unit_type:"Тип войск", th_players:"Игроки", th_pct:"% игроков", th_total_unit:"Общая мощь отрядов", th_best:"Лучший", no_data:"Пока нет данных.",
+  cat_Land:"Суша", cat_Air:"Воздух", cat_Naval:"Флот",
+  unit_ph:"Выбери тип войск…", faction_ph:"Фракция…", power_ph:"напр. 2.1M", power_tip:"Подсказка: можно писать 6.5M (миллионы) или 650K (тысячи).",
+  me_title:"Мой профиль", join_title:"Вступить в список", edit_sub:"Обновляй свои отряды и мощь в любое время.", join_sub:"Аккаунт не нужен. Ты получишь личную ссылку для редактирования профиля.",
+  f_name:"Имя игрока", f_total:"Общая мощь", f_total_ph:"напр. 6.5M или 6 500 000", f_gid:"ID в игре", optional:"(необязательно)", f_units:"Отряды",
+  add_unit:"+ Добавить отряд", del_profile:"Удалить мой профиль", save:"Сохранить", join_btn:"Вступить",
+  e_no_unit:"Добавь хотя бы один отряд.", e_faction:"Выбери фракцию для {u}.", saved:"Сохранено ✔", confirm_del:"Нажми ещё раз для подтверждения",
+  welcome_title:"Ты в списке!", welcome_link:"<b>Это твоя личная ссылка для редактирования.</b> Сохрани её (в закладки или отправь себе): только по ней можно потом изменить профиль.",
+  copy:"Копировать", copied:"Скопировано ✔", dont_share:"Никому её не давай — любой с этой ссылкой может изменить твой профиль.", see_roster:"К участникам", edit_profile:"Изменить профиль",
+  bad_link:"Ссылка недействительна. Попроси новую у админа.", me_sub:"Открой свою личную ссылку или вставь её сюда.", paste_ph:"Вставь ссылку…", open:"Открыть",
+  me_note:"Ещё не в списке? <a href=\"#/join\">Вступить</a>. Потерял ссылку? Напиши админу.",
+  err_name_len:"Имя должно содержать от 2 до 30 символов.", err_name_taken:"Это имя уже занято.", err_full:"Альянс заполнен.", err_link:"Недействительная ссылка.", err_too_many:"Слишком много отрядов (макс. 30)." },
+vi: { name:"Tiếng Việt",
+  nav_roster:"Thành viên", nav_stats:"Thống kê", nav_me:"Hồ sơ của tôi", nav_join:"Tham gia", loading:"Đang tải…", load_error:"Không thể tải dữ liệu:",
+  roster_title:"Thành viên", roster_sub:"{n} / {max} người chơi · còn {left} chỗ", search_ph:"Tìm người chơi…", all_units:"Tất cả loại quân", all_factions:"Tất cả phe",
+  sort_total:"Sắp xếp: tổng lực chiến", sort_unit:"Sắp xếp: lực chiến đơn vị", sort_name:"Sắp xếp: tên", sort_count:"Sắp xếp: số đơn vị",
+  th_player:"Người chơi", th_units:"Đơn vị", th_total:"Tổng lực chiến", best_unit:"Đơn vị mạnh nhất", x_power:"Lực chiến {x}",
+  no_match:"Không tìm thấy người chơi.", no_players:"Chưa có ai — hãy là người đầu tiên!",
+  stats_title:"Thống kê", stats_sub:"Các loại quân trong liên minh", k_players:"Người chơi", k_spots:"Chỗ trống", k_total:"Tổng lực chiến", k_avg:"Lực chiến trung bình",
+  c_players_type:"Người chơi theo loại quân", c_power_type:"Lực chiến theo loại quân", c_units_faction:"Đơn vị theo phe",
+  th_unit_type:"Loại quân", th_players:"Người chơi", th_pct:"% người chơi", th_total_unit:"Tổng lực chiến đơn vị", th_best:"Cao nhất", no_data:"Chưa có dữ liệu.",
+  cat_Land:"Mặt đất", cat_Air:"Trên không", cat_Naval:"Hải quân",
+  unit_ph:"Chọn loại quân…", faction_ph:"Phe…", power_ph:"vd. 2.1M", power_tip:"Mẹo: bạn có thể nhập 6.5M (triệu) hoặc 650K (nghìn).",
+  me_title:"Hồ sơ của tôi", join_title:"Tham gia danh sách", edit_sub:"Cập nhật đơn vị và lực chiến bất cứ lúc nào.", join_sub:"Không cần tài khoản. Bạn sẽ nhận một liên kết riêng để sửa hồ sơ sau này.",
+  f_name:"Tên người chơi", f_total:"Tổng lực chiến", f_total_ph:"vd. 6.5M hoặc 6.500.000", f_gid:"ID trong game", optional:"(không bắt buộc)", f_units:"Đơn vị",
+  add_unit:"+ Thêm đơn vị", del_profile:"Xóa hồ sơ của tôi", save:"Lưu thay đổi", join_btn:"Tham gia",
+  e_no_unit:"Hãy thêm ít nhất một đơn vị.", e_faction:"Hãy chọn phe cho {u}.", saved:"Đã lưu ✔", confirm_del:"Nhấn lần nữa để xác nhận",
+  welcome_title:"Bạn đã tham gia!", welcome_link:"<b>Đây là liên kết riêng để sửa hồ sơ của bạn.</b> Hãy lưu lại (đánh dấu trang hoặc gửi cho chính mình): đây là cách duy nhất để sửa hồ sơ sau này.",
+  copy:"Sao chép", copied:"Đã sao chép ✔", dont_share:"Đừng chia sẻ — ai có liên kết này đều có thể sửa hồ sơ của bạn.", see_roster:"Xem thành viên", edit_profile:"Sửa hồ sơ",
+  bad_link:"Liên kết không hợp lệ. Hãy xin admin liên kết mới.", me_sub:"Mở liên kết riêng của bạn hoặc dán vào đây.", paste_ph:"Dán liên kết của bạn…", open:"Mở",
+  me_note:"Chưa có trong danh sách? <a href=\"#/join\">Tham gia tại đây</a>. Mất liên kết? Hãy hỏi admin.",
+  err_name_len:"Tên phải từ 2 đến 30 ký tự.", err_name_taken:"Tên này đã có người dùng.", err_full:"Liên minh đã đủ người.", err_link:"Liên kết không hợp lệ.", err_too_many:"Quá nhiều đơn vị (tối đa 30)." }
+};
+const LOCALES = { en:"en-US", fr:"fr-FR", es:"es-ES", pl:"pl-PL", ru:"ru-RU", vi:"vi-VN" };
+
+const store0 = k => { try { return localStorage.getItem(k); } catch(e){ return null; } };
+let LANG = store0("w220_lang") || ((navigator.language || "en").slice(0,2).toLowerCase());
+if (!I18N[LANG]) LANG = "en";
+function t(k, v = {}){ let s = (I18N[LANG] && I18N[LANG][k]) ?? I18N.en[k] ?? k; for (const x in v) s = s.split("{" + x + "}").join(v[x]); return s; }
+function trErr(m){
+  m = String(m || "");
+  const f = m.match(/^Choose a faction for (.+)$/); if (f) return t("e_faction", { u: f[1] });
+  const map = { "Name must be 2 to 30 characters":"err_name_len", "This name is already taken":"err_name_taken", "The roster is full":"err_full",
+                "Invalid edit link":"err_link", "Too many units (max 30)":"err_too_many", "Add at least one unit":"e_no_unit" };
+  return map[m] ? t(map[m]) : m;
+}
+function applyStatic(){
+  document.documentElement.lang = LANG;
+  document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = t(el.dataset.i18n));
+  const ls = document.getElementById("lang");
+  ls.innerHTML = Object.keys(I18N).map(l => `<option value="${l}" ${l === LANG ? "selected" : ""}>${l.toUpperCase()} · ${I18N[l].name}</option>`).join("");
+}
+document.getElementById("lang").onchange = e => { LANG = e.target.value; try { localStorage.setItem("w220_lang", LANG); } catch(_){} applyStatic(); route(); };
+applyStatic();
 const app = document.getElementById("app");
-const fmt = n => (n === null || n === undefined || n === "") ? "—" : Number(n).toLocaleString("en-US");
+const fmt = n => (n === null || n === undefined || n === "") ? "—" : Number(n).toLocaleString(LOCALES[LANG] || "en-US");
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const parsePower = v => { const d = String(v ?? "").replace(/[^\d]/g, ""); return d === "" ? null : Number(d); };
+// Accepts 6500000, 6,500,000, 6 500 000, 6.5M, 6,5m, 650K, 1.2B (also Cyrillic К/М)
+const parsePower = v => {
+  let s = String(v ?? "").trim().toLowerCase().replace(/[\s\u00a0\u202f']/g, "");
+  if (!s) return null;
+  const m = s.match(/^(\d+(?:[.,]\d+)?)(k|m|b|к|м|тыс|млн|млрд)$/);
+  if (m) {
+    const mult = { k:1e3, "к":1e3, "тыс":1e3, m:1e6, "м":1e6, "млн":1e6, b:1e9, "млрд":1e9 }[m[2]];
+    return Math.round(parseFloat(m[1].replace(",", ".")) * mult);
+  }
+  const d = s.replace(/[^\d]/g, "");
+  return d === "" ? null : Number(d);
+};
+const compact = n => n == null ? "" : new Intl.NumberFormat(LOCALES[LANG] || "en-US", { notation: "compact", maximumFractionDigits: 2 }).format(n);
 const store = {
   get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
   set(k,v){ try { localStorage.setItem(k,v); } catch(e){} },
@@ -154,7 +314,7 @@ const unitType = id => unitTypes.find(u => u.id === Number(id));
 const FACTIONS = ["Liberty", "Vanguard", "Martyrs"];
 const facTag = f => f ? `<span class="fac ${esc(f)}" title="${esc(f)}">${esc(f[0])}</span>` : "";
 const unitOptions = sel => ["Land","Air","Naval"].concat([...new Set(unitTypes.map(t => t.category))].filter(c => !["Land","Air","Naval"].includes(c)))
-  .map(c => { const ts = unitTypes.filter(t => t.category === c); return ts.length ? `<optgroup label="${esc(c)}">${ts.map(t =>
+  .map(c => { const ts = unitTypes.filter(t => t.category === c); return ts.length ? `<optgroup label="${esc(t("cat_" + c) === "cat_" + c ? c : t("cat_" + c))}">${ts.map(t =>
     `<option value="${t.id}" ${sel === t.id ? "selected" : ""}>${esc(t.name)}</option>`).join("")}</optgroup>` : ""; }).join("");
 
 /* ---------------- ROUTER ---------------- */
@@ -167,7 +327,7 @@ async function route(){
     a.dataset.nav === view || (view === "edit" && a.dataset.nav === "me")));
   if (!configured) return renderSetup();
   try { await loadAll(); }
-  catch(e){ app.innerHTML = `<div class="msg err">Could not load data: ${esc(e.message)}</div>`; return; }
+  catch(e){ app.innerHTML = `<div class="msg err">${t("load_error")} ${esc(e.message)}</div>`; return; }
   if (view === "stats") return renderStats();
   if (view === "join") return renderForm(null);
   if (view === "edit") return renderEdit(parts[1]);
@@ -180,26 +340,26 @@ window.addEventListener("hashchange", route);
 let sortKey = "total", sortDir = -1, filterUnit = "", filterFac = "", search = "";
 function renderRoster(){
   app.innerHTML = `
-    <h1>Roster</h1>
-    <p class="sub">${players.length} / ${maxPlayers} players · ${Math.max(0, maxPlayers - players.length)} spots left</p>
+    <h1>${t("roster_title")}</h1>
+    <p class="sub">${t("roster_sub", { n: players.length, max: maxPlayers, left: Math.max(0, maxPlayers - players.length) })}</p>
     <div class="tools">
-      <input id="q" placeholder="Search a player…" value="${esc(search)}">
-      <select id="unit"><option value="">All unit types</option>${unitOptions(Number(filterUnit))}</select>
-      <select id="fac"><option value="">All factions</option>${FACTIONS.map(f => `<option ${f === filterFac ? "selected" : ""}>${f}</option>`).join("")}</select>
+      <input id="q" placeholder="${t("search_ph")}" value="${esc(search)}">
+      <select id="unit"><option value="">${t("all_units")}</option>${unitOptions(Number(filterUnit))}</select>
+      <select id="fac"><option value="">${t("all_factions")}</option>${FACTIONS.map(f => `<option ${f === filterFac ? "selected" : ""}>${f}</option>`).join("")}</select>
       <select id="sort">
-        <option value="total">Sort: total power</option>
-        <option value="unit">Sort: unit power</option>
-        <option value="name">Sort: name</option>
-        <option value="count">Sort: number of units</option>
+        <option value="total">${t("sort_total")}</option>
+        <option value="unit">${t("sort_unit")}</option>
+        <option value="name">${t("sort_name")}</option>
+        <option value="count">${t("sort_count")}</option>
       </select>
     </div>
     <div class="panel" style="padding:6px 8px;overflow-x:auto"><table>
       <thead><tr>
         <th class="hide-sm">#</th>
-        <th data-k="name">Player</th>
-        <th class="units-h" data-k="count">Units</th>
-        <th class="num" data-k="unit" id="unit-th">Unit power</th>
-        <th class="num" data-k="total">Total power</th>
+        <th data-k="name">${t("th_player")}</th>
+        <th class="units-h" data-k="count">${t("th_units")}</th>
+        <th class="num" data-k="unit" id="unit-th"></th>
+        <th class="num" data-k="total">${t("th_total")}</th>
       </tr></thead>
       <tbody id="tb"></tbody>
     </table></div>`;
@@ -238,7 +398,7 @@ function drawRows(){
     if (vb === null || vb === undefined) return -1;
     return (va > vb ? 1 : va < vb ? -1 : 0) * sortDir;
   });
-  document.getElementById("unit-th").textContent = (filterUnit || filterFac) ? [filterFac, filterUnit && unitName(Number(filterUnit))].filter(Boolean).join(" ") + " power" : "Best unit";
+  document.getElementById("unit-th").textContent = (filterUnit || filterFac) ? t("x_power", { x: [filterFac, filterUnit && unitName(Number(filterUnit))].filter(Boolean).join(" ") }) : t("best_unit");
   app.querySelectorAll("th[data-k]").forEach(th => {
     const on = th.dataset.k === sortKey;
     th.classList.toggle("sorted", on);
@@ -246,7 +406,7 @@ function drawRows(){
     if (on) th.insertAdjacentHTML("beforeend", `<span class="arrow">${sortDir > 0 ? "▲" : "▼"}</span>`);
   });
   const tb = document.getElementById("tb");
-  if (!rows.length) { tb.innerHTML = `<tr><td colspan="5" class="empty">${players.length ? "No player matches." : "No players yet — be the first to join!"}</td></tr>`; return; }
+  if (!rows.length) { tb.innerHTML = `<tr><td colspan="5" class="empty">${players.length ? t("no_match") : t("no_players")}</td></tr>`; return; }
   tb.innerHTML = rows.map((p, i) => `
     <tr class="${i === 0 ? "top1" : ""}">
       <td class="rank hide-sm">${i + 1}</td>
@@ -272,25 +432,25 @@ function renderStats(){
   const allUnits = players.flatMap(p => p.units);
   const facStats = FACTIONS.map(f => ({ name: f, n: allUnits.filter(u => u.faction === f).length })).filter(x => x.n > 0);
   app.innerHTML = `
-    <h1>Stats</h1><p class="sub">Unit types played across the roster</p>
+    <h1>${t("stats_title")}</h1><p class="sub">${t("stats_sub")}</p>
     <div class="kpis">
-      <div class="kpi"><small>Players</small><b>${players.length} / ${maxPlayers}</b></div>
-      <div class="kpi"><small>Spots left</small><b>${Math.max(0, maxPlayers - players.length)}</b></div>
-      <div class="kpi"><small>Total power</small><b>${fmt(total)}</b></div>
-      <div class="kpi"><small>Average power</small><b>${fmt(avg)}</b></div>
+      <div class="kpi"><small>${t("k_players")}</small><b>${players.length} / ${maxPlayers}</b></div>
+      <div class="kpi"><small>${t("k_spots")}</small><b>${Math.max(0, maxPlayers - players.length)}</b></div>
+      <div class="kpi"><small>${t("k_total")}</small><b>${fmt(total)}</b></div>
+      <div class="kpi"><small>${t("k_avg")}</small><b>${fmt(avg)}</b></div>
     </div>
     ${stats.length ? `
     <div class="grid2">
-      <div class="panel"><h2>Players per unit type</h2><div class="chartbox"><canvas id="c1"></canvas></div></div>
-      <div class="panel"><h2>Unit power per type</h2><div class="chartbox"><canvas id="c2"></canvas></div></div>
-      <div class="panel"><h2>Units per faction</h2><div class="chartbox"><canvas id="c3"></canvas></div></div>
+      <div class="panel"><h2>${t("c_players_type")}</h2><div class="chartbox"><canvas id="c1"></canvas></div></div>
+      <div class="panel"><h2>${t("c_power_type")}</h2><div class="chartbox"><canvas id="c2"></canvas></div></div>
+      <div class="panel"><h2>${t("c_units_faction")}</h2><div class="chartbox"><canvas id="c3"></canvas></div></div>
     </div>
     <div class="panel" style="margin-top:16px;overflow-x:auto"><table>
-      <thead><tr><th>Unit type</th><th class="num">Players</th><th class="num">% of roster</th><th class="num">Total unit power</th><th class="num">Best</th></tr></thead>
+      <thead><tr><th>${t("th_unit_type")}</th><th class="num">${t("th_players")}</th><th class="num">${t("th_pct")}</th><th class="num">${t("th_total_unit")}</th><th class="num">${t("th_best")}</th></tr></thead>
       <tbody>${stats.map(s => `<tr><td class="name">${esc(s.name)}</td><td class="num">${s.players}</td>
         <td class="num">${players.length ? Math.round(s.players / players.length * 100) : 0}%</td>
         <td class="num">${fmt(s.power || null)}</td><td class="num">${fmt(s.best)}</td></tr>`).join("")}</tbody>
-    </table></div>` : `<div class="panel empty">No data yet.</div>`}`;
+    </table></div>` : `<div class="panel empty">${t("no_data")}</div>`}`;
   if (!stats.length || !window.Chart) return;
   Chart.defaults.color = "#33403f"; Chart.defaults.font.family = "Inter";
   const pie = (id, data, labels = stats.map(s => s.name), colors = stats.map((_, i) => PALETTE[i % PALETTE.length])) => charts.push(new Chart(document.getElementById(id), {
@@ -309,42 +469,43 @@ function renderStats(){
 
 /* ---------------- FORM (join / edit) ---------------- */
 function factionOptions(typeId, sel){
-  const t = unitType(typeId);
-  if (!t) return `<option value="">Faction</option>`;
-  const fs = t.factions || FACTIONS;
+  const ut = unitType(typeId);
+  if (!ut) return `<option value="">${t("faction_ph")}</option>`;
+  const fs = ut.factions || FACTIONS;
   if (fs.length === 1) return `<option value="${esc(fs[0])}" selected>${esc(fs[0])}</option>`;
-  return `<option value="">Faction…</option>` + fs.map(f => `<option ${f === sel ? "selected" : ""}>${esc(f)}</option>`).join("");
+  return `<option value="">${t("faction_ph")}</option>` + fs.map(f => `<option ${f === sel ? "selected" : ""}>${esc(f)}</option>`).join("");
 }
 function unitRowHTML(u){
-  const t = u && unitType(u.unit_type_id);
+  const ut = u && unitType(u.unit_type_id);
   return `<div class="unitrow">
-    <select class="u-type" required><option value="">Choose a unit type…</option>${unitOptions(u && u.unit_type_id)}</select>
-    <select class="u-fac" ${!t || (t.factions || []).length === 1 ? "disabled" : ""}>${factionOptions(u && u.unit_type_id, u && u.faction)}</select>
-    <input class="u-power" inputmode="numeric" placeholder="Power" value="${u && u.power != null ? fmt(u.power) : ""}">
+    <select class="u-type" required><option value="">${t("unit_ph")}</option>${unitOptions(u && u.unit_type_id)}</select>
+    <select class="u-fac" ${!ut || (ut.factions || []).length === 1 ? "disabled" : ""}>${factionOptions(u && u.unit_type_id, u && u.faction)}</select>
+    <div class="pw"><input class="u-power" inputmode="decimal" placeholder="${t("power_ph")}" value="${u && u.power != null ? fmt(u.power) : ""}"><small class="pw-hint">${u && u.power != null ? compact(u.power) : ""}</small></div>
     <button type="button" class="btn x" title="Remove">×</button>
   </div>`;
 }
 function renderForm(profile, token){
   const editing = !!profile;
   app.innerHTML = `
-    <h1>${editing ? "My profile" : "Join the roster"}</h1>
-    <p class="sub">${editing ? "Update your units and power whenever you want." : "No account needed. You'll get a personal link to edit your profile later."}</p>
+    <h1>${editing ? t("me_title") : t("join_title")}</h1>
+    <p class="sub">${editing ? t("edit_sub") : t("join_sub")}</p>
     <div id="msg"></div>
     <form class="panel" id="f" autocomplete="off">
       <div class="row">
-        <label>Player name<input id="name" maxlength="30" required value="${esc(profile?.name || "")}"></label>
-        <label>Total power<input id="total" inputmode="numeric" placeholder="e.g. 12,500,000" value="${profile?.total_power != null ? fmt(profile.total_power) : ""}"></label>
+        <label>${t("f_name")}<input id="name" maxlength="30" required value="${esc(profile?.name || "")}"></label>
+        <label>${t("f_total")}<div class="pw"><input id="total" inputmode="decimal" placeholder="${t("f_total_ph")}" value="${profile?.total_power != null ? fmt(profile.total_power) : ""}"><small class="pw-hint">${profile?.total_power != null ? compact(profile.total_power) : ""}</small></div></label>
       </div>
       <div class="row">
-        <label>In-game ID <span style="text-transform:none">(optional)</span><input id="gid" maxlength="40" value="${esc(profile?.game_id || "")}"></label>
+        <label>${t("f_gid")} <span style="text-transform:none">${t("optional")}</span><input id="gid" maxlength="40" value="${esc(profile?.game_id || "")}"></label>
         <div></div>
       </div>
-      <label>Units</label>
+      <label>${t("f_units")}</label>
+      <p class="note" style="margin:-2px 0 10px">${t("power_tip")}</p>
       <div id="units">${(profile?.units?.length ? profile.units : [null]).map(unitRowHTML).join("")}</div>
-      <button type="button" class="btn ghost" id="add">+ Add a unit</button>
+      <button type="button" class="btn ghost" id="add">${t("add_unit")}</button>
       <div class="actions">
-        ${editing ? `<button type="button" class="btn danger" id="del">Delete my profile</button>` : `<span></span>`}
-        <button class="btn gold" id="save">${editing ? "Save changes" : "Join"}</button>
+        ${editing ? `<button type="button" class="btn danger" id="del">${t("del_profile")}</button>` : `<span></span>`}
+        <button class="btn gold" id="save">${editing ? t("save") : t("join_btn")}</button>
       </div>
     </form>`;
   const unitsEl = app.querySelector("#units");
@@ -353,14 +514,25 @@ function renderForm(profile, token){
   });
   bindRows();
   app.querySelector("#add").onclick = () => { unitsEl.insertAdjacentHTML("beforeend", unitRowHTML(null)); bindRows(); unitsEl.lastElementChild.querySelector("select").focus(); };
-  app.querySelectorAll("#total, .u-power").forEach(fmtOnBlur);
+  const isPw = el => el.id === "total" || el.classList.contains("u-power");
+  const hintOf = el => el.parentElement.querySelector(".pw-hint");
+  app.querySelector("#f").addEventListener("input", e => {
+    if (!isPw(e.target)) return;
+    const n = parsePower(e.target.value);
+    hintOf(e.target).textContent = n == null ? "" : "= " + fmt(n) + "  (" + compact(n) + ")";
+  });
+  app.querySelector("#f").addEventListener("focusout", e => {
+    if (!isPw(e.target)) return;
+    const n = parsePower(e.target.value);
+    e.target.value = n == null ? "" : fmt(n);
+    hintOf(e.target).textContent = n == null ? "" : compact(n);
+  });
   unitsEl.addEventListener("change", e => {
     if (!e.target.classList.contains("u-type")) return;
-    const fsel = e.target.parentElement.querySelector(".u-fac"), t = unitType(e.target.value);
+    const fsel = e.target.parentElement.querySelector(".u-fac"), ut = unitType(e.target.value);
     fsel.innerHTML = factionOptions(e.target.value);
-    fsel.disabled = !t || (t.factions || []).length === 1;
+    fsel.disabled = !ut || (ut.factions || []).length === 1;
   });
-  unitsEl.addEventListener("focusout", e => { if (e.target.classList.contains("u-power")) e.target.value = e.target.value ? fmt(parsePower(e.target.value)) : ""; });
 
   const msg = (t, kind = "err") => { app.querySelector("#msg").innerHTML = `<div class="msg ${kind}">${esc(t)}</div>`; window.scrollTo({ top: 0, behavior: "smooth" }); };
   app.querySelector("#f").onsubmit = async e => {
@@ -370,62 +542,61 @@ function renderForm(profile, token){
       faction: r.querySelector(".u-fac").value || null,
       power: parsePower(r.querySelector(".u-power").value)
     })).filter(u => u.unit_type_id);
-    if (!units.length) return msg("Add at least one unit.");
+    if (!units.length) return msg(t("e_no_unit"));
     const missing = units.find(u => !u.faction);
-    if (missing) return msg("Choose a faction for " + unitName(missing.unit_type_id) + ".");
+    if (missing) return msg(t("e_faction", { u: unitName(missing.unit_type_id) }));
     const args = { p_name: app.querySelector("#name").value.trim(), p_game_id: app.querySelector("#gid").value.trim(),
                    p_total_power: parsePower(app.querySelector("#total").value), p_units: units };
     const btn = app.querySelector("#save"); btn.disabled = true;
     const res = editing ? await sb.rpc("update_player", { p_token: token, ...args }) : await sb.rpc("create_player", args);
     btn.disabled = false;
-    if (res.error) return msg(res.error.message);
-    if (editing) return msg("Saved ✔", "ok");
+    if (res.error) return msg(trErr(res.error.message));
+    if (editing) return msg(t("saved"), "ok");
     store.set("warpath_token", res.data);
     renderWelcome(res.data);
   };
   if (editing) app.querySelector("#del").onclick = async () => {
     const b = app.querySelector("#del");
-    if (b.dataset.confirm !== "1") { b.dataset.confirm = "1"; b.textContent = "Click again to confirm"; return; }
+    if (b.dataset.confirm !== "1") { b.dataset.confirm = "1"; b.textContent = t("confirm_del"); return; }
     const r = await sb.rpc("delete_my_profile", { p_token: token });
-    if (r.error) return msg(r.error.message);
+    if (r.error) return msg(trErr(r.error.message));
     store.del("warpath_token"); location.hash = "#/";
   };
 }
-function fmtOnBlur(el){ el.addEventListener("blur", () => { el.value = el.value ? fmt(parsePower(el.value)) : ""; }); }
 function editLink(token){ return location.href.split("#")[0] + "#/edit/" + token; }
 function renderWelcome(token){
   const link = editLink(token);
   app.innerHTML = `
-    <h1>You're in!</h1>
+    <h1>${t("welcome_title")}</h1>
     <div class="panel">
-      <p><b>This is your personal edit link.</b> Save it (bookmark it or send it to yourself): it's the only way to edit your profile later.</p>
-      <div class="link-box"><input id="lk" readonly value="${esc(link)}"><button class="btn gold" id="cp">Copy</button></div>
-      <p class="note">Don't share it — anyone with this link can edit your profile.</p>
-      <div class="actions"><a class="btn ghost" href="#/" style="text-decoration:none">See the roster</a><a class="btn gold" href="#/edit/${esc(token)}" style="text-decoration:none">Edit my profile</a></div>
+      <p>${t("welcome_link")}</p>
+      <div class="link-box"><input id="lk" readonly value="${esc(link)}"><button class="btn gold" id="cp">${t("copy")}</button></div>
+      <p class="note">${t("dont_share")}</p>
+      <div class="actions"><a class="btn ghost" href="#/" style="text-decoration:none">${t("see_roster")}</a><a class="btn gold" href="#/edit/${esc(token)}" style="text-decoration:none">${t("edit_profile")}</a></div>
     </div>`;
   app.querySelector("#cp").onclick = async () => {
     const i = app.querySelector("#lk"); i.select();
-    try { await navigator.clipboard.writeText(i.value); app.querySelector("#cp").textContent = "Copied ✔"; } catch(e) { document.execCommand && document.execCommand("copy"); }
+    try { await navigator.clipboard.writeText(i.value); app.querySelector("#cp").textContent = t("copied"); } catch(e) { document.execCommand && document.execCommand("copy"); }
   };
 }
 async function renderEdit(token){
   if (!token) return renderMe();
   const { data, error } = await sb.rpc("get_my_profile", { p_token: token });
   if (error || !data) {
-    app.innerHTML = `<div class="msg err">This edit link is not valid. Ask the admin for a new one.</div>`;
+    app.innerHTML = `<div class="msg err">${t("bad_link")}</div>`;
     return;
   }
   store.set("warpath_token", token);
   renderForm(data, token);
 }
 function renderMe(){
-  const t = store.get("warpath_token");
-  if (t) { location.replace("#/edit/" + t); return; }
+  const tok = store.get("warpath_token");
+  if (tok) { location.replace("#/edit/" + tok); return; }
   app.innerHTML = `
-    <h1>My profile</h1><p class="sub">Open your personal edit link, or paste it here.</p>
+    <h1>${t("me_title")}</h1><p class="sub">${t("me_sub")}</p>
     <div class="panel">
-      <div class="link-box"><input id="pl" placeholder="Paste your edit link…"><button class="btn gold" id="go">Open</button></div>
-      <p class="note">Not on the roster yet? <a href="#/join">Join here</a>. Lost your link? Ask the admin.</p>
+      <div class="link-box"><input id="pl" placeholder="${t("paste_ph")}"><button class="btn gold" id="go">${t("open")}</button></div>
+      <p class="note">${t("me_note")}</p>
     </div>`;
   app.querySelector("#go").onclick = () => {
     const m = app.querySelector("#pl").value.match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i);
