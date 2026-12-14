@@ -71,7 +71,9 @@
   .pw-m{position:absolute;right:11px;top:11px;font-weight:700;color:var(--muted);pointer-events:none;font-size:14px}
   label .pw-m{top:17px}
   .pw-hint{display:block;font-size:12px;color:var(--teal2);font-weight:700;min-height:15px;margin-top:3px;text-transform:none;letter-spacing:0}
-  .unitrow{display:grid;grid-template-columns:1fr 150px 170px 42px;gap:10px;margin-bottom:6px;align-items:start}
+  .unitrow{display:grid;grid-template-columns:1fr 140px 104px 160px 42px;gap:10px;margin-bottom:6px;align-items:start}
+  .stars{display:inline-flex;align-items:center;gap:1px;margin-left:5px;font-size:11px;font-weight:700;color:#9a6b00;background:#fff4d6;border-radius:6px;padding:1px 5px;line-height:16px}
+  .stars i{font-style:normal;color:#e0a400;font-size:11px}
   .unitrow select:disabled{background:var(--panel2);color:var(--muted);opacity:1}
   .fac{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.5px;border-radius:4px;padding:1px 5px;margin-left:6px;color:#fff;vertical-align:1px}
   .fac.Liberty{background:#2f6fb5}.fac.Vanguard{background:#7a8587}.fac.Martyrs{background:#b03a2e}
@@ -148,8 +150,8 @@
   [dir=rtl] td.name{text-align:right}
   @media (max-width:640px){
     form .row{grid-template-columns:1fr}
-    .unitrow{grid-template-columns:1fr 1fr 42px}
-    .unitrow .u-type{grid-column:1 / -1}
+    .unitrow{grid-template-columns:1fr 104px 42px;grid-template-areas:"type type type" "fac stars x" "pw pw pw"}
+    .unitrow .u-type{grid-area:type}.unitrow .u-fac{grid-area:fac}.unitrow .u-stars{grid-area:stars}.unitrow .pw{grid-area:pw}.unitrow .btn.x{grid-area:x}
     td.units,.units-h{display:none}
     .hide-sm{display:none}
   }
@@ -333,6 +335,7 @@ const SUPABASE_ANON_KEY = "sb_publishable_hYMFA9kbn0HPd6CYlnkGUA_bCyyi-zn";
 /* ========================================================= */
 const I18N = {
 en: { name:"English",
+  stars:"Stars",
   city:"City",
   nav_toc:"ToC", nav_groups:"Groups", toc_title:"Theatre of Conquest", toc_upcoming:"Upcoming", toc_live:"In progress", toc_done:"Finished", toc_none:"No ToC yet.", crit:"Requirements", crit_power:"Min. historical power", crit_kills:"Min. kills", crit_unit:"Unit", crit_unit_power:"Min. unit power", join_toc:"I'm in", leave_toc:"Withdraw", need_profile:"Create your profile to sign up.", signed:"Signed up", lineup:"Line-up", eligible:"OK", not_eligible:"Below requirements", toc_kills:"Kills during the ToC", opponent:"Opponent", result:"Result", grp_title:"Groups", grp_none:"No groups yet.", players_n:"{n} players", af_found:"Found in game:", af_none:"Not found on afuns.cc yet — check your ID.", candidates:"Sign-ups", toc_new:"New ToC", f_title:"Title", f_start:"Start", f_end:"End", f_note:"Note", del_btn:"Delete", grp_new:"New group", grp_focus:"Units", grp_name:"Group name", grp_units_hint:"Pick one or more units: the site suggests the players who have them.", grp_sugg:"Suggestions", grp_sugg_none:"No other player has these units.", grp_in:"already in {g}", grp_any:"All units", grp_add:"Add a player…", tab_log:"Log", al_title:"To check", al_stale:"not updated for {n} days", al_alliance:"in-game alliance: {a}", al_power:"declared {a} · game {b}", toc_add:"Add a player…", none_opt:"—", log_empty:"No action yet.", edit_btn:"Edit", log_remove_player:"removed player", log_new_link:"new edit link", log_make_admin:"made admin", log_remove_admin:"removed admin", log_blacklist_add:"blacklisted", log_blacklist_remove:"removed from blacklist", log_edit_profile:"edited profile", log_group_create:"created group", log_group_edit:"edited group", log_group_delete:"deleted group", log_group_add:"added to group", log_group_remove:"removed from group", log_toc_create:"created ToC", log_toc_edit:"edited ToC", log_toc_delete:"deleted ToC", log_toc_select:"selected for ToC", log_toc_unselect:"unselected from ToC",
   upd_by:"updated {d} by {n}",
@@ -371,6 +374,7 @@ en: { name:"English",
   me_note:"Not on the roster yet? <a href=\"#/join\">Join here</a>. Lost your link? Ask the admin.",
   err_name_len:"Name must be 2 to 30 characters.", err_name_taken:"This name is already taken.", err_full:"The roster is full.", err_link:"Invalid edit link.", err_too_many:"Too many units (max 30)." },
 fr: { name:"Français",
+  stars:"Étoiles",
   city:"Ville",
   nav_toc:"ToC", nav_groups:"Groupes", toc_title:"Théâtre de Conquête", toc_upcoming:"À venir", toc_live:"En cours", toc_done:"Terminée", toc_none:"Aucune ToC pour l'instant.", crit:"Critères", crit_power:"Puissance historique min.", crit_kills:"Kills min.", crit_unit:"Unité", crit_unit_power:"Puissance d'unité min.", join_toc:"Je participe", leave_toc:"Me retirer", need_profile:"Crée ton profil pour t'inscrire.", signed:"Inscrit", lineup:"Composition", eligible:"OK", not_eligible:"Sous les critères", toc_kills:"Kills pendant la ToC", opponent:"Adversaire", result:"Résultat", grp_title:"Groupes", grp_none:"Aucun groupe pour l'instant.", players_n:"{n} joueurs", af_found:"Trouvé en jeu :", af_none:"Pas encore trouvé sur afuns.cc — vérifie ton ID.", candidates:"Inscriptions", toc_new:"Nouvelle ToC", f_title:"Titre", f_start:"Début", f_end:"Fin", f_note:"Note", del_btn:"Supprimer", grp_new:"Nouveau groupe", grp_focus:"Unités", grp_name:"Nom du groupe", grp_units_hint:"Choisis une ou plusieurs unités : le site propose les joueurs qui les jouent.", grp_sugg:"Suggestions", grp_sugg_none:"Aucun autre joueur ne joue ces unités.", grp_in:"déjà dans {g}", grp_any:"Toutes unités", grp_add:"Ajouter un joueur…", tab_log:"Journal", al_title:"À vérifier", al_stale:"pas mis à jour depuis {n} jours", al_alliance:"alliance en jeu : {a}", al_power:"déclaré {a} · jeu {b}", toc_add:"Ajouter un joueur…", none_opt:"—", log_empty:"Aucune action pour l'instant.", edit_btn:"Modifier", log_remove_player:"a retiré le joueur", log_new_link:"nouveau lien profil", log_make_admin:"a nommé admin", log_remove_admin:"a retiré l'admin", log_blacklist_add:"a mis en liste noire", log_blacklist_remove:"a retiré de la liste noire", log_edit_profile:"a modifié le profil", log_group_create:"a créé le groupe", log_group_edit:"a modifié le groupe", log_group_delete:"a supprimé le groupe", log_group_add:"a ajouté au groupe", log_group_remove:"a retiré du groupe", log_toc_create:"a créé la ToC", log_toc_edit:"a modifié la ToC", log_toc_delete:"a supprimé la ToC", log_toc_select:"a sélectionné pour la ToC", log_toc_unselect:"a retiré de la ToC",
   upd_by:"mis à jour le {d} par {n}",
@@ -409,6 +413,7 @@ fr: { name:"Français",
   me_note:"Pas encore inscrit ? <a href=\"#/join\">Rejoins ici</a>. Lien perdu ? Demande à l'admin.",
   err_name_len:"Le pseudo doit faire entre 2 et 30 caractères.", err_name_taken:"Ce pseudo est déjà pris.", err_full:"L'alliance est complète.", err_link:"Lien invalide.", err_too_many:"Trop d'unités (30 max)." },
 es: { name:"Español",
+  stars:"Estrellas",
   city:"Ciudad",
   nav_toc:"ToC", nav_groups:"Grupos", toc_title:"Teatro de Conquista", toc_upcoming:"Próxima", toc_live:"En curso", toc_done:"Terminada", toc_none:"Aún no hay ToC.", crit:"Requisitos", crit_power:"Poder histórico mín.", crit_kills:"Kills mín.", crit_unit:"Unidad", crit_unit_power:"Poder de unidad mín.", join_toc:"Participo", leave_toc:"Retirarme", need_profile:"Crea tu perfil para inscribirte.", signed:"Inscrito", lineup:"Alineación", eligible:"OK", not_eligible:"No cumple", toc_kills:"Kills durante la ToC", opponent:"Rival", result:"Resultado", grp_title:"Grupos", grp_none:"Aún no hay grupos.", players_n:"{n} jugadores", af_found:"Encontrado en el juego:", af_none:"Aún no está en afuns.cc — revisa tu ID.", candidates:"Inscripciones",
   upd_by:"actualizado el {d} por {n}",
@@ -440,6 +445,7 @@ es: { name:"Español",
   me_note:"¿Aún no estás en la lista? <a href=\"#/join\">Únete aquí</a>. ¿Perdiste tu enlace? Pregunta al admin.",
   err_name_len:"El nombre debe tener entre 2 y 30 caracteres.", err_name_taken:"Este nombre ya está en uso.", err_full:"La alianza está completa.", err_link:"Enlace no válido.", err_too_many:"Demasiadas unidades (máx. 30)." },
 pl: { name:"Polski",
+  stars:"Gwiazdki",
   city:"Miasto",
   nav_toc:"ToC", nav_groups:"Grupy", toc_title:"Teatr Podboju", toc_upcoming:"Nadchodząca", toc_live:"W trakcie", toc_done:"Zakończona", toc_none:"Brak ToC.", crit:"Wymagania", crit_power:"Min. moc historyczna", crit_kills:"Min. killi", crit_unit:"Jednostka", crit_unit_power:"Min. moc jednostki", join_toc:"Biorę udział", leave_toc:"Wypisz mnie", need_profile:"Utwórz profil, aby się zapisać.", signed:"Zapisany", lineup:"Skład", eligible:"OK", not_eligible:"Poniżej wymagań", toc_kills:"Killi podczas ToC", opponent:"Przeciwnik", result:"Wynik", grp_title:"Grupy", grp_none:"Brak grup.", players_n:"{n} graczy", af_found:"Znaleziono w grze:", af_none:"Jeszcze nie ma na afuns.cc — sprawdź ID.", candidates:"Zapisy",
   upd_by:"aktualizacja {d} · {n}",
@@ -471,6 +477,7 @@ pl: { name:"Polski",
   me_note:"Nie ma Cię jeszcze na liście? <a href=\"#/join\">Dołącz tutaj</a>. Zgubiłeś link? Zapytaj admina.",
   err_name_len:"Nazwa musi mieć od 2 do 30 znaków.", err_name_taken:"Ta nazwa jest już zajęta.", err_full:"Sojusz jest pełny.", err_link:"Nieprawidłowy link.", err_too_many:"Za dużo jednostek (maks. 30)." },
 ru: { name:"Русский",
+  stars:"Звёзды",
   city:"Город",
   nav_toc:"ToC", nav_groups:"Группы", toc_title:"Театр завоеваний", toc_upcoming:"Скоро", toc_live:"Идёт", toc_done:"Завершена", toc_none:"Пока нет ToC.", crit:"Требования", crit_power:"Мин. историческая мощь", crit_kills:"Мин. киллов", crit_unit:"Отряд", crit_unit_power:"Мин. мощь отряда", join_toc:"Участвую", leave_toc:"Отказаться", need_profile:"Создай профиль, чтобы записаться.", signed:"Записан", lineup:"Состав", eligible:"OK", not_eligible:"Ниже требований", toc_kills:"Киллы во время ToC", opponent:"Противник", result:"Результат", grp_title:"Группы", grp_none:"Пока нет групп.", players_n:"{n} игроков", af_found:"Найдено в игре:", af_none:"Пока нет на afuns.cc — проверь ID.", candidates:"Заявки",
   upd_by:"обновлено {d} · {n}",
@@ -502,6 +509,7 @@ ru: { name:"Русский",
   me_note:"Ещё не в списке? <a href=\"#/join\">Вступить</a>. Потерял ссылку? Напиши админу.",
   err_name_len:"Имя должно содержать от 2 до 30 символов.", err_name_taken:"Это имя уже занято.", err_full:"Альянс заполнен.", err_link:"Недействительная ссылка.", err_too_many:"Слишком много отрядов (макс. 30)." },
 de: { name:"Deutsch",
+  stars:"Sterne",
   city:"Stadt",
   nav_toc:"ToC", nav_groups:"Gruppen", toc_title:"Eroberungstheater", toc_upcoming:"Demnächst", toc_live:"Läuft", toc_done:"Beendet", toc_none:"Noch keine ToC.", crit:"Anforderungen", crit_power:"Min. historische Stärke", crit_kills:"Min. Kills", crit_unit:"Einheit", crit_unit_power:"Min. Einheitenstärke", join_toc:"Ich bin dabei", leave_toc:"Abmelden", need_profile:"Erstelle dein Profil, um dich anzumelden.", signed:"Angemeldet", lineup:"Aufstellung", eligible:"OK", not_eligible:"Unter den Anforderungen", toc_kills:"Kills während der ToC", opponent:"Gegner", result:"Ergebnis", grp_title:"Gruppen", grp_none:"Noch keine Gruppen.", players_n:"{n} Spieler", af_found:"Im Spiel gefunden:", af_none:"Noch nicht auf afuns.cc — prüfe deine ID.", candidates:"Anmeldungen",
   upd_by:"aktualisiert am {d} von {n}",
@@ -533,6 +541,7 @@ de: { name:"Deutsch",
   me_note:"Noch nicht auf der Liste? <a href=\"#/join\">Hier beitreten</a>. Link verloren? Frag den Admin.",
   err_name_len:"Der Name muss 2 bis 30 Zeichen lang sein.", err_name_taken:"Dieser Name ist bereits vergeben.", err_full:"Die Allianz ist voll.", err_link:"Ungültiger Link.", err_too_many:"Zu viele Einheiten (max. 30)." },
 tr: { name:"Türkçe",
+  stars:"Yıldız",
   city:"Şehir",
   nav_toc:"ToC", nav_groups:"Gruplar", toc_title:"Fetih Tiyatrosu", toc_upcoming:"Yakında", toc_live:"Devam ediyor", toc_done:"Bitti", toc_none:"Henüz ToC yok.", crit:"Şartlar", crit_power:"Min. tarihi güç", crit_kills:"Min. kill", crit_unit:"Birlik", crit_unit_power:"Min. birlik gücü", join_toc:"Katılıyorum", leave_toc:"Çekil", need_profile:"Kaydolmak için profilini oluştur.", signed:"Kayıtlı", lineup:"Kadro", eligible:"Tamam", not_eligible:"Şartların altında", toc_kills:"ToC sırasında kill", opponent:"Rakip", result:"Sonuç", grp_title:"Gruplar", grp_none:"Henüz grup yok.", players_n:"{n} oyuncu", af_found:"Oyunda bulundu:", af_none:"afuns.cc'de henüz yok — ID'ni kontrol et.", candidates:"Kayıtlar",
   upd_by:"{d} tarihinde {n} güncelledi",
@@ -564,6 +573,7 @@ tr: { name:"Türkçe",
   me_note:"Henüz listede değil misin? <a href=\"#/join\">Buradan katıl</a>. Bağlantını mı kaybettin? Yöneticiye sor.",
   err_name_len:"İsim 2 ile 30 karakter arasında olmalı.", err_name_taken:"Bu isim zaten alınmış.", err_full:"İttifak dolu.", err_link:"Geçersiz bağlantı.", err_too_many:"Çok fazla birlik (en fazla 30)." },
 ar: { name:"العربية",
+  stars:"النجوم",
   city:"المدينة",
   nav_toc:"ToC", nav_groups:"المجموعات", toc_title:"مسرح الغزو", toc_upcoming:"قادم", toc_live:"جارٍ", toc_done:"انتهى", toc_none:"لا يوجد ToC بعد.", crit:"الشروط", crit_power:"الحد الأدنى للقوة التاريخية", crit_kills:"الحد الأدنى للقتلات", crit_unit:"الوحدة", crit_unit_power:"الحد الأدنى لقوة الوحدة", join_toc:"أشارك", leave_toc:"انسحاب", need_profile:"أنشئ ملفك للتسجيل.", signed:"مسجّل", lineup:"التشكيلة", eligible:"مقبول", not_eligible:"أقل من الشروط", toc_kills:"القتلات أثناء ToC", opponent:"الخصم", result:"النتيجة", grp_title:"المجموعات", grp_none:"لا توجد مجموعات بعد.", players_n:"{n} لاعب", af_found:"تم العثور عليه في اللعبة:", af_none:"غير موجود على afuns.cc بعد — تحقّق من معرّفك.", candidates:"التسجيلات",
   upd_by:"تم التحديث {d} بواسطة {n}",
@@ -595,6 +605,7 @@ ar: { name:"العربية",
   me_note:"لست في القائمة بعد؟ <a href=\"#/join\">انضم من هنا</a>. فقدت رابطك؟ اسأل المشرف.",
   err_name_len:"يجب أن يتكون الاسم من 2 إلى 30 حرفاً.", err_name_taken:"هذا الاسم مستخدم بالفعل.", err_full:"التحالف ممتلئ.", err_link:"رابط غير صالح.", err_too_many:"عدد كبير جداً من الوحدات (30 كحد أقصى)." },
 vi: { name:"Tiếng Việt",
+  stars:"Sao",
   city:"Thành phố",
   nav_toc:"ToC", nav_groups:"Nhóm", toc_title:"Chiến trường Chinh phục", toc_upcoming:"Sắp diễn ra", toc_live:"Đang diễn ra", toc_done:"Đã kết thúc", toc_none:"Chưa có ToC.", crit:"Điều kiện", crit_power:"Lực chiến lịch sử tối thiểu", crit_kills:"Kill tối thiểu", crit_unit:"Đơn vị", crit_unit_power:"Lực chiến đơn vị tối thiểu", join_toc:"Tôi tham gia", leave_toc:"Rút lui", need_profile:"Hãy tạo hồ sơ để đăng ký.", signed:"Đã đăng ký", lineup:"Đội hình", eligible:"OK", not_eligible:"Chưa đạt điều kiện", toc_kills:"Kill trong ToC", opponent:"Đối thủ", result:"Kết quả", grp_title:"Nhóm", grp_none:"Chưa có nhóm.", players_n:"{n} người chơi", af_found:"Tìm thấy trong game:", af_none:"Chưa có trên afuns.cc — hãy kiểm tra ID.", candidates:"Đăng ký",
   upd_by:"cập nhật {d} bởi {n}",
@@ -691,7 +702,7 @@ async function loadAll(){
   const [u, p, pu, s, st, lc] = await Promise.all([
     sb.from("unit_types").select("*").order("sort_order").order("name"),
     sb.from("players").select("id,name,game_id,total_power,updated_at,updated_by"),
-    sb.from("player_units").select("player_id,unit_type_id,faction,power,position").order("position"),
+    sb.from("player_units").select("player_id,unit_type_id,faction,power,stars,position").order("position"),
     sb.from("settings").select("*"),
     sb.from("latest_stats").select("*"),
     sb.from("latest_combined").select("*")
@@ -720,6 +731,7 @@ const srcTitle = h => h && h.d ? esc(fmtDate(h.d) + " · " + t(h.src === "self" 
 const unitName = id => (unitTypes.find(u => u.id === id) || {}).name || "?";
 const unitType = id => unitTypes.find(u => u.id === Number(id));
 const FACTIONS = ["Liberty", "Vanguard", "Martyrs"];
+const starTag = n => n ? `<span class="stars" title="${n}★">${n}<i>★</i></span>` : "";
 const facTag = f => f ? `<span class="fac ${esc(f)}" title="${esc(f)}">${esc(f[0])}</span>` : "";
 const unitOptions = sel => ["Land","Air","Naval"].concat([...new Set(unitTypes.map(t => t.category))].filter(c => !["Land","Air","Naval"].includes(c)))
   .map(c => { const ts = unitTypes.filter(t => t.category === c); return ts.length ? `<optgroup label="${esc(t("cat_" + c) === "cat_" + c ? c : t("cat_" + c))}">${ts.map(t =>
@@ -793,7 +805,7 @@ async function renderGroups(){
   const byId = {}; players.forEach(p => byId[p.id] = p);
   const inGroups = pid => mem.filter(m => m.player_id === pid).map(m => (groups.find(x => x.id === m.group_id) || {}).name).filter(Boolean);
   const chipsOf = (p, gr) => { const one = grUnits(gr).length === 1; return grMatch(p, gr).sort((a, b) => (Number(b.power) || 0) - (Number(a.power) || 0))
-    .map(u => `<span class="chip f-${esc(u.faction || "")}">${one ? "" : esc(unitName(u.unit_type_id))}${facTag(u.faction)}<em>${compact(u.power)}</em></span>`).join(""); };
+    .map(u => `<span class="chip f-${esc(u.faction || "")}">${one ? "" : esc(unitName(u.unit_type_id))}${facTag(u.faction)}${starTag(u.stars)}<em>${compact(u.power)}</em></span>`).join(""); };
   const row = (p, gr, side, extra) => `<div class="gm"><a href="#/player/${esc(p.id)}">${esc(p.name)}</a><span class="gv">${compact(grVal(p, gr))}</span>${side || ""}
     <div class="chips">${chipsOf(p, gr)}</div>${extra ? `<div class="gx">${extra}</div>` : ""}</div>`;
   app.innerHTML = `<div class="ptitle"><h1>${t("grp_title")}</h1>${adm ? `<button class="btn gold" id="gnew">+ ${t("grp_new")}</button>` : ""}</div>
@@ -960,7 +972,7 @@ async function renderPlayer(id){
   app.innerHTML = `<p style="margin:0 0 14px;display:flex;justify-content:space-between;align-items:center"><a href="#/" class="note">${t("back")}</a>${atok ? `<button class="btn sm" id="aedit">✎ ${t("adm_edit")}</button>` : ""}</p>
     <div id="gcard"></div>
     <div class="panel ulist"><h2>${t("gs_units")}${p.updated_at ? ` <span class="note" style="font-weight:400">· ${t("upd_by", { d: fmtDate(p.updated_at.slice(0, 10)), n: esc(p.updated_by || p.name) })}</span>` : ""}</h2>
-      ${p.units.map(u => `<div class="urow f-${esc(u.faction || "")}"><span>${esc(unitName(u.unit_type_id))}${facTag(u.faction)}</span><b>${fmt(u.power)}</b></div>`).join("")}
+      ${p.units.map(u => `<div class="urow f-${esc(u.faction || "")}"><span>${esc(unitName(u.unit_type_id))}${facTag(u.faction)}${starTag(u.stars)}</span><b>${fmt(u.power)}</b></div>`).join("")}
       <div class="urow utot"><span>${t("th_total")} <span class="note">(${t("src_self")}${p.updated_at ? " · " + fmtDate(p.updated_at.slice(0, 10)) : ""})</span></span><b>${fmt(p.total_power)}</b></div>
     </div>`;
   renderGameCard(app.querySelector("#gcard"), p.game_id, p.id, p.name);
@@ -1080,7 +1092,7 @@ function drawRows(){
       <td class="rank hide-sm">${i + 1}</td>
       <td class="name"><a href="#/player/${esc(p.id)}">${esc(p.name)}</a></td>
       <td class="units"><div class="chips">${p.units.map(u =>
-        `<span class="chip f-${esc(u.faction || "")} ${(filterUnit || filterFac) && matchU(u) ? "hl" : ""}">${esc(unitName(u.unit_type_id))}${facTag(u.faction)}${u.power != null ? `<em>${fmt(u.power)}</em>` : ""}</span>`).join("")}</div></td>
+        `<span class="chip f-${esc(u.faction || "")} ${(filterUnit || filterFac) && matchU(u) ? "hl" : ""}">${esc(unitName(u.unit_type_id))}${facTag(u.faction)}${starTag(u.stars)}${u.power != null ? `<em>${fmt(u.power)}</em>` : ""}</span>`).join("")}</div></td>
       ${filterUnit || filterFac ? `<td class="num">${fmt(unitPowerOf(p))}</td>` : ""}
       <td class="num" title="${p.latest ? esc(fmtDate(p.latest.day) + " · " + t(p.latest.src === "self" ? "src_self" : "src_afuns")) : ""}">${fmt(p.latest ? p.latest.kills : null)}</td>
       <td class="num" title="${srcTitle(histPower(p))}">${fmt(histPower(p).v)}</td>
@@ -1149,6 +1161,7 @@ function unitRowHTML(u){
   return `<div class="unitrow">
     <select class="u-type" required><option value="">${t("unit_ph")}</option>${unitOptions(u && u.unit_type_id)}</select>
     <select class="u-fac" ${!ut || (ut.factions || []).length === 1 ? "disabled" : ""}>${factionOptions(u && u.unit_type_id, u && u.faction)}</select>
+    <select class="u-stars" title="${esc(t("stars"))}"><option value="">${esc(t("stars"))}</option>${[1,2,3,4,5,6,7].map(n => `<option value="${n}" ${u && Number(u.stars) === n ? "selected" : ""}>${n} ★</option>`).join("")}</select>
     <div class="pw"><input class="u-power" inputmode="decimal" placeholder="${t("power_ph")}" value="${u && u.power != null ? toM(u.power) : ""}"><span class="pw-m">M</span><small class="pw-hint">${u && u.power != null ? "= " + fmt(u.power) : ""}</small></div>
     <button type="button" class="btn x" title="Remove">×</button>
   </div>`;
@@ -1231,6 +1244,7 @@ function renderForm(profile, token, asAdmin){
     const units = [...unitsEl.querySelectorAll(".unitrow")].map(r => ({
       unit_type_id: Number(r.querySelector(".u-type").value) || null,
       faction: r.querySelector(".u-fac").value || null,
+      stars: Number(r.querySelector(".u-stars").value) || null,
       power: parsePower(r.querySelector(".u-power").value)
     })).filter(u => u.unit_type_id);
     if (!units.length) return msg(t("e_no_unit"));
