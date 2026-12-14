@@ -271,6 +271,27 @@ de: { name:"Deutsch",
   bad_link:"Dieser Link ist ungültig. Frag den Admin nach einem neuen.", me_sub:"Öffne deinen persönlichen Link oder füge ihn hier ein.", paste_ph:"Link einfügen…", open:"Öffnen",
   me_note:"Noch nicht auf der Liste? <a href=\"#/join\">Hier beitreten</a>. Link verloren? Frag den Admin.",
   err_name_len:"Der Name muss 2 bis 30 Zeichen lang sein.", err_name_taken:"Dieser Name ist bereits vergeben.", err_full:"Die Allianz ist voll.", err_link:"Ungültiger Link.", err_too_many:"Zu viele Einheiten (max. 30)." },
+tr: { name:"Türkçe",
+  units_rule:"<b>Sadece en güçlü birliklerini yaz.</b> Düşük güçlü birlikler savaşta uzun dayanmaz ve rakibe çoğunlukla bedava kill verir.",
+  nav_roster:"Üyeler", nav_stats:"İstatistikler", nav_me:"Profilim", nav_join:"Katıl", loading:"Yükleniyor…", load_error:"Veriler yüklenemedi:",
+  roster_title:"Üyeler", roster_sub:"{n} / {max} oyuncu · {left} boş yer", search_ph:"Oyuncu ara…", all_units:"Tüm birlik türleri", all_factions:"Tüm fraksiyonlar",
+  sort_total:"Sırala: toplam güç", sort_unit:"Sırala: birlik gücü", sort_name:"Sırala: isim", sort_count:"Sırala: birlik sayısı",
+  th_player:"Oyuncu", th_units:"Birlikler", th_total:"Toplam güç", best_unit:"En iyi birlik", x_power:"{x} gücü",
+  no_match:"Eşleşen oyuncu yok.", no_players:"Henüz oyuncu yok — ilk sen katıl!",
+  stats_title:"İstatistikler", stats_sub:"İttifakta oynanan birlik türleri", k_players:"Oyuncular", k_spots:"Boş yer", k_total:"Toplam güç", k_avg:"Ortalama güç",
+  c_players_type:"Birlik türüne göre oyuncular", c_power_type:"Birlik türüne göre güç", c_units_faction:"Fraksiyona göre birlikler",
+  th_unit_type:"Birlik türü", th_players:"Oyuncular", th_pct:"Oyuncu %", th_total_unit:"Toplam birlik gücü", th_best:"En iyi", no_data:"Henüz veri yok.",
+  cat_Land:"Kara", cat_Air:"Hava", cat_Naval:"Deniz",
+  unit_ph:"Birlik türü seç…", faction_ph:"Fraksiyon…", power_ph:"örn. 2.1M", power_tip:"İpucu: 6.5M (milyon) veya 650K (bin) yazabilirsin.",
+  me_title:"Profilim", join_title:"Listeye katıl", edit_sub:"Birliklerini ve gücünü istediğin zaman güncelle.", join_sub:"Hesap gerekmez. Profilini sonra düzenlemen için kişisel bir bağlantı alacaksın.",
+  f_name:"Oyuncu adı", f_total:"Toplam güç", f_total_ph:"örn. 6.5M veya 6.500.000", f_gid:"Oyun içi ID", optional:"(isteğe bağlı)", f_units:"Birlikler",
+  add_unit:"+ Birlik ekle", del_profile:"Profilimi sil", save:"Kaydet", join_btn:"Katıl",
+  e_no_unit:"En az bir birlik ekle.", e_faction:"{u} için bir fraksiyon seç.", saved:"Kaydedildi ✔", confirm_del:"Onaylamak için tekrar tıkla",
+  welcome_title:"Listeye katıldın!", welcome_link:"<b>Bu senin kişisel düzenleme bağlantın.</b> Kaydet (yer imlerine ekle veya kendine gönder): profilini daha sonra düzenlemenin tek yolu bu.",
+  copy:"Kopyala", copied:"Kopyalandı ✔", dont_share:"Kimseyle paylaşma — bu bağlantıya sahip herkes profilini düzenleyebilir.", see_roster:"Üyeleri gör", edit_profile:"Profilimi düzenle",
+  bad_link:"Bu bağlantı geçersiz. Yöneticiden yeni bir tane iste.", me_sub:"Kişisel bağlantını aç veya buraya yapıştır.", paste_ph:"Bağlantını yapıştır…", open:"Aç",
+  me_note:"Henüz listede değil misin? <a href=\"#/join\">Buradan katıl</a>. Bağlantını mı kaybettin? Yöneticiye sor.",
+  err_name_len:"İsim 2 ile 30 karakter arasında olmalı.", err_name_taken:"Bu isim zaten alınmış.", err_full:"İttifak dolu.", err_link:"Geçersiz bağlantı.", err_too_many:"Çok fazla birlik (en fazla 30)." },
 vi: { name:"Tiếng Việt",
   units_rule:"<b>Chỉ ghi những đơn vị mạnh nhất của bạn.</b> Đơn vị lực chiến thấp không trụ được lâu trong trận và chủ yếu tặng kill miễn phí cho đối thủ.",
   nav_roster:"Thành viên", nav_stats:"Thống kê", nav_me:"Hồ sơ của tôi", nav_join:"Tham gia", loading:"Đang tải…", load_error:"Không thể tải dữ liệu:",
@@ -293,7 +314,7 @@ vi: { name:"Tiếng Việt",
   me_note:"Chưa có trong danh sách? <a href=\"#/join\">Tham gia tại đây</a>. Mất liên kết? Hãy hỏi admin.",
   err_name_len:"Tên phải từ 2 đến 30 ký tự.", err_name_taken:"Tên này đã có người dùng.", err_full:"Liên minh đã đủ người.", err_link:"Liên kết không hợp lệ.", err_too_many:"Quá nhiều đơn vị (tối đa 30)." }
 };
-const LOCALES = { en:"en-US", fr:"fr-FR", es:"es-ES", de:"de-DE", pl:"pl-PL", ru:"ru-RU", vi:"vi-VN" };
+const LOCALES = { en:"en-US", fr:"fr-FR", es:"es-ES", de:"de-DE", tr:"tr-TR", pl:"pl-PL", ru:"ru-RU", vi:"vi-VN" };
 
 const store0 = k => { try { return localStorage.getItem(k); } catch(e){ return null; } };
 let LANG = store0("w220_lang") || ((navigator.language || "en").slice(0,2).toLowerCase());
