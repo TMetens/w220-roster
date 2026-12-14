@@ -154,9 +154,10 @@ const SUPABASE_ANON_KEY = "sb_publishable_hYMFA9kbn0HPd6CYlnkGUA_bCyyi-zn";
 /* ========================================================= */
 const I18N = {
 en: { name:"English",
+  th_kills:"Kills", sort_kills:"Sort: kills", stats_src:"Kills & in-game data from afuns.cc · updated {d}", kb_title:"Kills between two dates (ToC)", kb_from:"From", kb_to:"To", kb_none:"No game data for these dates yet.", kb_note:"Pick the day before and the day after the ToC. Data comes from afuns.cc and can be a few days late.", kb_gain:"Kills made",
   err_gid_taken:"This in-game ID is already registered.",
   units_rule:"<b>Only list your strongest units.</b> Low-power units don't last long in battle and mostly give the enemy free kills.",
-  nav_admin:"Admin", adm_title:"Admin", adm_super:"Super admin", adm_admin:"Admin", adm_paste:"Paste your admin link here:", tab_players:"Players", tab_black:"Blacklist", bl_sub:"Private list, visible to admins only.", bl_name:"Player name", bl_reason:"Reason", bl_add:"Add to blacklist", bl_by:"Added by", bl_date:"Date", bl_empty:"Nobody on the blacklist.", bl_added:"{n} added to the blacklist.", bl_flag:"Blacklisted",
+  nav_admin:"Admin", adm_title:"Admin", adm_super:"Super admin", adm_admin:"Admin", adm_paste:"Paste your admin link here:", adm_sync:"Sync game stats (afuns.cc)", adm_sync_run:"Syncing {i}/{n}…", adm_sync_done:"Game stats updated: {ok}/{n} players found on afuns.cc.", adm_sync_note:"Fetches kills, power and in-game name for every player with an in-game ID. Takes about a second per player.", tab_players:"Players", tab_black:"Blacklist", bl_sub:"Private list, visible to admins only.", bl_name:"Player name", bl_reason:"Reason", bl_add:"Add to blacklist", bl_by:"Added by", bl_date:"Date", bl_empty:"Nobody on the blacklist.", bl_added:"{n} added to the blacklist.", bl_flag:"Blacklisted",
   adm_sub:"Remove players, recover their edit link, and appoint admins.", th_actions:"Actions",
   copy_link:"Edit link", new_link:"New link", make_admin:"Make admin", remove_admin:"Remove admin", admin_link:"Admin link", remove:"Remove",
   link_ready:"Edit link of {n} — send it to this player:", new_link_ready:"New edit link of {n} (the old one no longer works):",
@@ -183,9 +184,10 @@ en: { name:"English",
   me_note:"Not on the roster yet? <a href=\"#/join\">Join here</a>. Lost your link? Ask the admin.",
   err_name_len:"Name must be 2 to 30 characters.", err_name_taken:"This name is already taken.", err_full:"The roster is full.", err_link:"Invalid edit link.", err_too_many:"Too many units (max 30)." },
 fr: { name:"Français",
+  th_kills:"Kills", sort_kills:"Tri : kills", stats_src:"Kills et données du jeu via afuns.cc · mis à jour le {d}", kb_title:"Kills entre deux dates (ToC)", kb_from:"Du", kb_to:"Au", kb_none:"Pas encore de données du jeu pour ces dates.", kb_note:"Choisis la veille et le lendemain de la ToC. Les données viennent d'afuns.cc et peuvent avoir quelques jours de retard.", kb_gain:"Kills faits",
   err_gid_taken:"Cet ID en jeu est déjà inscrit.",
   units_rule:"<b>Indique seulement tes unités les plus fortes.</b> Les unités à faible puissance tiennent peu en combat et offrent surtout des kills gratuits à l'adversaire.",
-  nav_admin:"Admin", adm_title:"Admin", adm_super:"Super admin", adm_admin:"Admin", adm_paste:"Colle ton lien admin ici :", tab_players:"Joueurs", tab_black:"Liste noire", bl_sub:"Liste privée, visible uniquement par les admins.", bl_name:"Pseudo", bl_reason:"Raison", bl_add:"Ajouter à la liste noire", bl_by:"Ajouté par", bl_date:"Date", bl_empty:"Personne sur la liste noire.", bl_added:"{n} ajouté à la liste noire.", bl_flag:"Liste noire",
+  nav_admin:"Admin", adm_title:"Admin", adm_super:"Super admin", adm_admin:"Admin", adm_paste:"Colle ton lien admin ici :", adm_sync:"Synchroniser les stats du jeu (afuns.cc)", adm_sync_run:"Synchronisation {i}/{n}…", adm_sync_done:"Stats du jeu mises à jour : {ok}/{n} joueurs trouvés sur afuns.cc.", adm_sync_note:"Récupère les kills, la puissance et le pseudo en jeu de chaque joueur qui a renseigné son ID. Compte environ une seconde par joueur.", tab_players:"Joueurs", tab_black:"Liste noire", bl_sub:"Liste privée, visible uniquement par les admins.", bl_name:"Pseudo", bl_reason:"Raison", bl_add:"Ajouter à la liste noire", bl_by:"Ajouté par", bl_date:"Date", bl_empty:"Personne sur la liste noire.", bl_added:"{n} ajouté à la liste noire.", bl_flag:"Liste noire",
   adm_sub:"Retire des joueurs, retrouve leur lien de modification et nomme des admins.", th_actions:"Actions",
   copy_link:"Lien profil", new_link:"Nouveau lien", make_admin:"Nommer admin", remove_admin:"Retirer admin", admin_link:"Lien admin", remove:"Retirer",
   link_ready:"Lien de modification de {n} — envoie-le à ce joueur :", new_link_ready:"Nouveau lien de {n} (l'ancien ne marche plus) :",
@@ -212,6 +214,7 @@ fr: { name:"Français",
   me_note:"Pas encore inscrit ? <a href=\"#/join\">Rejoins ici</a>. Lien perdu ? Demande à l'admin.",
   err_name_len:"Le pseudo doit faire entre 2 et 30 caractères.", err_name_taken:"Ce pseudo est déjà pris.", err_full:"L'alliance est complète.", err_link:"Lien invalide.", err_too_many:"Trop d'unités (30 max)." },
 es: { name:"Español",
+  th_kills:"Kills", sort_kills:"Ordenar: kills", stats_src:"Kills y datos del juego vía afuns.cc · actualizado el {d}", kb_title:"Kills entre dos fechas (ToC)", kb_from:"Desde", kb_to:"Hasta", kb_none:"Aún no hay datos del juego para estas fechas.", kb_note:"Elige el día antes y el día después de la ToC. Los datos vienen de afuns.cc y pueden tener unos días de retraso.", kb_gain:"Kills hechos",
   err_gid_taken:"Este ID del juego ya está registrado.",
   units_rule:"<b>Indica solo tus unidades más fuertes.</b> Las unidades de poco poder aguantan poco en combate y sobre todo le regalan kills al enemigo.",
   nav_roster:"Miembros", nav_stats:"Estadísticas", nav_me:"Mi perfil", nav_join:"Unirse", loading:"Cargando…", load_error:"No se pudieron cargar los datos:",
@@ -234,6 +237,7 @@ es: { name:"Español",
   me_note:"¿Aún no estás en la lista? <a href=\"#/join\">Únete aquí</a>. ¿Perdiste tu enlace? Pregunta al admin.",
   err_name_len:"El nombre debe tener entre 2 y 30 caracteres.", err_name_taken:"Este nombre ya está en uso.", err_full:"La alianza está completa.", err_link:"Enlace no válido.", err_too_many:"Demasiadas unidades (máx. 30)." },
 pl: { name:"Polski",
+  th_kills:"Killi", sort_kills:"Sortuj: killi", stats_src:"Killi i dane z gry z afuns.cc · aktualizacja {d}", kb_title:"Killi między dwiema datami (ToC)", kb_from:"Od", kb_to:"Do", kb_none:"Brak danych z gry dla tych dat.", kb_note:"Wybierz dzień przed i dzień po ToC. Dane pochodzą z afuns.cc i mogą być opóźnione o kilka dni.", kb_gain:"Zdobyte killi",
   err_gid_taken:"To ID z gry jest już zarejestrowane.",
   units_rule:"<b>Podawaj tylko swoje najsilniejsze jednostki.</b> Słabe jednostki krótko wytrzymują w walce i dają przeciwnikowi głównie darmowe killi.",
   nav_roster:"Członkowie", nav_stats:"Statystyki", nav_me:"Mój profil", nav_join:"Dołącz", loading:"Ładowanie…", load_error:"Nie udało się wczytać danych:",
@@ -256,6 +260,7 @@ pl: { name:"Polski",
   me_note:"Nie ma Cię jeszcze na liście? <a href=\"#/join\">Dołącz tutaj</a>. Zgubiłeś link? Zapytaj admina.",
   err_name_len:"Nazwa musi mieć od 2 do 30 znaków.", err_name_taken:"Ta nazwa jest już zajęta.", err_full:"Sojusz jest pełny.", err_link:"Nieprawidłowy link.", err_too_many:"Za dużo jednostek (maks. 30)." },
 ru: { name:"Русский",
+  th_kills:"Киллы", sort_kills:"Сортировка: киллы", stats_src:"Киллы и игровые данные с afuns.cc · обновлено {d}", kb_title:"Киллы между двумя датами (ToC)", kb_from:"С", kb_to:"По", kb_none:"Пока нет игровых данных за эти даты.", kb_note:"Выбери день до и день после ToC. Данные берутся с afuns.cc и могут отставать на несколько дней.", kb_gain:"Сделано киллов",
   err_gid_taken:"Этот ID уже зарегистрирован.",
   units_rule:"<b>Указывай только свои самые сильные отряды.</b> Слабые отряды недолго держатся в бою и в основном дарят врагу бесплатные киллы.",
   nav_roster:"Участники", nav_stats:"Статистика", nav_me:"Мой профиль", nav_join:"Вступить", loading:"Загрузка…", load_error:"Не удалось загрузить данные:",
@@ -278,6 +283,7 @@ ru: { name:"Русский",
   me_note:"Ещё не в списке? <a href=\"#/join\">Вступить</a>. Потерял ссылку? Напиши админу.",
   err_name_len:"Имя должно содержать от 2 до 30 символов.", err_name_taken:"Это имя уже занято.", err_full:"Альянс заполнен.", err_link:"Недействительная ссылка.", err_too_many:"Слишком много отрядов (макс. 30)." },
 de: { name:"Deutsch",
+  th_kills:"Kills", sort_kills:"Sortieren: Kills", stats_src:"Kills und Spieldaten über afuns.cc · aktualisiert am {d}", kb_title:"Kills zwischen zwei Daten (ToC)", kb_from:"Von", kb_to:"Bis", kb_none:"Noch keine Spieldaten für diese Daten.", kb_note:"Wähle den Tag vor und den Tag nach der ToC. Die Daten stammen von afuns.cc und können einige Tage alt sein.", kb_gain:"Erzielte Kills",
   err_gid_taken:"Diese Spiel-ID ist bereits registriert.",
   units_rule:"<b>Trage nur deine stärksten Einheiten ein.</b> Schwache Einheiten halten im Kampf nicht lange durch und schenken dem Gegner vor allem kostenlose Kills.",
   nav_roster:"Mitglieder", nav_stats:"Statistiken", nav_me:"Mein Profil", nav_join:"Beitreten", loading:"Wird geladen…", load_error:"Daten konnten nicht geladen werden:",
@@ -300,6 +306,7 @@ de: { name:"Deutsch",
   me_note:"Noch nicht auf der Liste? <a href=\"#/join\">Hier beitreten</a>. Link verloren? Frag den Admin.",
   err_name_len:"Der Name muss 2 bis 30 Zeichen lang sein.", err_name_taken:"Dieser Name ist bereits vergeben.", err_full:"Die Allianz ist voll.", err_link:"Ungültiger Link.", err_too_many:"Zu viele Einheiten (max. 30)." },
 tr: { name:"Türkçe",
+  th_kills:"Kill", sort_kills:"Sırala: kill", stats_src:"Kill ve oyun verileri afuns.cc'den · güncelleme {d}", kb_title:"İki tarih arası kill (ToC)", kb_from:"Başlangıç", kb_to:"Bitiş", kb_none:"Bu tarihler için henüz oyun verisi yok.", kb_note:"ToC'den önceki ve sonraki günü seç. Veriler afuns.cc'den gelir ve birkaç gün gecikmeli olabilir.", kb_gain:"Yapılan kill",
   err_gid_taken:"Bu oyun içi ID zaten kayıtlı.",
   units_rule:"<b>Sadece en güçlü birliklerini yaz.</b> Düşük güçlü birlikler savaşta uzun dayanmaz ve rakibe çoğunlukla bedava kill verir.",
   nav_roster:"Üyeler", nav_stats:"İstatistikler", nav_me:"Profilim", nav_join:"Katıl", loading:"Yükleniyor…", load_error:"Veriler yüklenemedi:",
@@ -322,6 +329,7 @@ tr: { name:"Türkçe",
   me_note:"Henüz listede değil misin? <a href=\"#/join\">Buradan katıl</a>. Bağlantını mı kaybettin? Yöneticiye sor.",
   err_name_len:"İsim 2 ile 30 karakter arasında olmalı.", err_name_taken:"Bu isim zaten alınmış.", err_full:"İttifak dolu.", err_link:"Geçersiz bağlantı.", err_too_many:"Çok fazla birlik (en fazla 30)." },
 ar: { name:"العربية",
+  th_kills:"القتلات", sort_kills:"ترتيب: القتلات", stats_src:"القتلات وبيانات اللعبة من afuns.cc · آخر تحديث {d}", kb_title:"القتلات بين تاريخين (ToC)", kb_from:"من", kb_to:"إلى", kb_none:"لا توجد بيانات للعبة لهذه التواريخ بعد.", kb_note:"اختر اليوم السابق واليوم التالي لـ ToC. البيانات من afuns.cc وقد تتأخر بضعة أيام.", kb_gain:"القتلات المحققة",
   err_gid_taken:"هذا المعرّف داخل اللعبة مسجّل بالفعل.",
   units_rule:"<b>أضف أقوى وحداتك فقط.</b> الوحدات ذات القوة المنخفضة لا تصمد طويلاً في المعركة وتمنح العدو غالباً قتلات مجانية.",
   nav_roster:"الأعضاء", nav_stats:"الإحصائيات", nav_me:"ملفي", nav_join:"انضم", loading:"جارٍ التحميل…", load_error:"تعذّر تحميل البيانات:",
@@ -344,6 +352,7 @@ ar: { name:"العربية",
   me_note:"لست في القائمة بعد؟ <a href=\"#/join\">انضم من هنا</a>. فقدت رابطك؟ اسأل المشرف.",
   err_name_len:"يجب أن يتكون الاسم من 2 إلى 30 حرفاً.", err_name_taken:"هذا الاسم مستخدم بالفعل.", err_full:"التحالف ممتلئ.", err_link:"رابط غير صالح.", err_too_many:"عدد كبير جداً من الوحدات (30 كحد أقصى)." },
 vi: { name:"Tiếng Việt",
+  th_kills:"Kill", sort_kills:"Sắp xếp: kill", stats_src:"Kill và dữ liệu game từ afuns.cc · cập nhật {d}", kb_title:"Kill giữa hai ngày (ToC)", kb_from:"Từ", kb_to:"Đến", kb_none:"Chưa có dữ liệu game cho những ngày này.", kb_note:"Chọn ngày trước và ngày sau ToC. Dữ liệu lấy từ afuns.cc và có thể trễ vài ngày.", kb_gain:"Kill đã làm",
   err_gid_taken:"ID trong game này đã được đăng ký.",
   units_rule:"<b>Chỉ ghi những đơn vị mạnh nhất của bạn.</b> Đơn vị lực chiến thấp không trụ được lâu trong trận và chủ yếu tặng kill miễn phí cho đối thủ.",
   nav_roster:"Thành viên", nav_stats:"Thống kê", nav_me:"Hồ sơ của tôi", nav_join:"Tham gia", loading:"Đang tải…", load_error:"Không thể tải dữ liệu:",
@@ -422,14 +431,18 @@ if (configured) sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KE
 let unitTypes = [];   // [{id,name,sort_order}]
 let players = [];     // [{id,name,game_id,total_power,units:[{unit_type_id,power}]}]
 let maxPlayers = 180;
+let statsByGid = {}, statsSyncedAt = null;
+const lastStatDay = () => Object.values(statsByGid).reduce((m, r) => r.day > m ? r.day : m, "");
+const fmtDate = d => d ? new Date(d + (String(d).length === 10 ? "T12:00:00" : "")).toLocaleDateString(LOCALES[LANG] || "en-US") : "";
 let charts = [];
 
 async function loadAll(){
-  const [u, p, pu, s] = await Promise.all([
+  const [u, p, pu, s, st] = await Promise.all([
     sb.from("unit_types").select("*").order("sort_order").order("name"),
     sb.from("players").select("id,name,game_id,total_power,updated_at"),
     sb.from("player_units").select("player_id,unit_type_id,faction,power,position").order("position"),
-    sb.from("settings").select("*")
+    sb.from("settings").select("*"),
+    sb.from("latest_stats").select("*")
   ]);
   const err = u.error || p.error || pu.error || s.error;
   if (err) throw err;
@@ -437,6 +450,9 @@ async function loadAll(){
   const byId = {};
   players = p.data.map(x => (byId[x.id] = {...x, units: []}));
   pu.data.forEach(r => byId[r.player_id] && byId[r.player_id].units.push(r));
+  statsByGid = {}; (st.data || []).forEach(r => statsByGid[r.game_id] = r);
+  players.forEach(x => x.stat = x.game_id ? statsByGid[x.game_id] || null : null);
+  const sy = s.data.find(r => r.key === "stats_synced_at"); statsSyncedAt = sy ? sy.value : null;
   const mp = s.data.find(r => r.key === "max_players");
   if (mp) maxPlayers = Number(mp.value) || 180;
 }
@@ -473,7 +489,7 @@ let sortKey = "total", sortDir = -1, filterUnit = "", filterFac = "", search = "
 function renderRoster(){
   app.innerHTML = `
     <h1>${t("roster_title")}</h1>
-    <p class="sub">${t("roster_sub", { n: players.length, max: maxPlayers, left: Math.max(0, maxPlayers - players.length) })}</p>
+    <p class="sub">${t("roster_sub", { n: players.length, max: maxPlayers, left: Math.max(0, maxPlayers - players.length) })}${lastStatDay() ? `<br><span class="note">${t("stats_src", { d: fmtDate(lastStatDay()) })}</span>` : ""}</p>
     <div class="tools">
       <input id="q" placeholder="${t("search_ph")}" value="${esc(search)}">
       <select id="unit"><option value="">${t("all_units")}</option>${unitOptions(Number(filterUnit))}</select>
@@ -483,6 +499,7 @@ function renderRoster(){
         <option value="unit">${t("sort_unit")}</option>
         <option value="name">${t("sort_name")}</option>
         <option value="count">${t("sort_count")}</option>
+        <option value="kills">${t("sort_kills")}</option>
       </select>
     </div>
     <div class="panel" style="padding:6px 8px;overflow-x:auto"><table>
@@ -491,6 +508,7 @@ function renderRoster(){
         <th data-k="name">${t("th_player")}</th>
         <th class="units-h" data-k="count">${t("th_units")}</th>
         <th class="num" data-k="unit" id="unit-th"></th>
+        <th class="num" data-k="kills">${t("th_kills")}</th>
         <th class="num" data-k="total">${t("th_total")}</th>
       </tr></thead>
       <tbody id="tb"></tbody>
@@ -523,6 +541,7 @@ function drawRows(){
   const val = p => sortKey === "name" ? p.name.toLowerCase()
                  : sortKey === "count" ? p.units.length
                  : sortKey === "unit" ? unitPowerOf(p)
+                 : sortKey === "kills" ? (p.stat ? Number(p.stat.kills) : null)
                  : p.total_power;
   rows.sort((a, b) => {
     const va = val(a), vb = val(b);
@@ -538,7 +557,7 @@ function drawRows(){
     if (on) th.insertAdjacentHTML("beforeend", `<span class="arrow">${sortDir > 0 ? "▲" : "▼"}</span>`);
   });
   const tb = document.getElementById("tb");
-  if (!rows.length) { tb.innerHTML = `<tr><td colspan="5" class="empty">${players.length ? t("no_match") : t("no_players")}</td></tr>`; return; }
+  if (!rows.length) { tb.innerHTML = `<tr><td colspan="6" class="empty">${players.length ? t("no_match") : t("no_players")}</td></tr>`; return; }
   tb.innerHTML = rows.map((p, i) => `
     <tr class="${i === 0 ? "top1" : ""}">
       <td class="rank hide-sm">${i + 1}</td>
@@ -546,6 +565,7 @@ function drawRows(){
       <td class="units"><div class="chips">${p.units.map(u =>
         `<span class="chip ${(filterUnit || filterFac) && matchU(u) ? "hl" : ""}">${esc(unitName(u.unit_type_id))}${facTag(u.faction)}${u.power != null ? `<em>${fmt(u.power)}</em>` : ""}</span>`).join("")}</div></td>
       <td class="num">${fmt(unitPowerOf(p))}</td>
+      <td class="num">${fmt(p.stat ? p.stat.kills : null)}</td>
       <td class="num">${fmt(p.total_power)}</td>
     </tr>`).join("");
 }
@@ -582,7 +602,30 @@ function renderStats(){
       <tbody>${stats.map(s => `<tr><td class="name">${esc(s.name)}</td><td class="num">${s.players}</td>
         <td class="num">${players.length ? Math.round(s.players / players.length * 100) : 0}%</td>
         <td class="num">${fmt(s.power || null)}</td><td class="num">${fmt(s.best)}</td></tr>`).join("")}</tbody>
-    </table></div>` : `<div class="panel empty">${t("no_data")}</div>`}`;
+    </table></div>` : `<div class="panel empty">${t("no_data")}</div>`}
+    ${lastStatDay() ? `<div class="panel" style="margin-top:16px">
+      <h2>${t("kb_title")}</h2>
+      <p class="note" style="margin-top:-6px">${t("kb_note")}</p>
+      <div class="tools"><label style="margin:0">${t("kb_from")}<input type="date" id="kbf"></label><label style="margin:0">${t("kb_to")}<input type="date" id="kbt"></label></div>
+      <div id="kbr" style="overflow-x:auto"></div></div>` : ""}`;
+  if (lastStatDay()) {
+    const to = lastStatDay(), fd = new Date(to + "T12:00:00"); fd.setDate(fd.getDate() - 7);
+    const f = app.querySelector("#kbf"), tt = app.querySelector("#kbt");
+    f.value = fd.toISOString().slice(0, 10); tt.value = to;
+    const run = async () => {
+      const box = app.querySelector("#kbr");
+      const { data, error } = await sb.rpc("kills_between", { p_from: f.value, p_to: tt.value });
+      if (error) { box.innerHTML = `<div class="msg err">${esc(error.message)}</div>`; return; }
+      const byGid = {}; players.forEach(p => { if (p.game_id) byGid[p.game_id] = p; });
+      const rows = (data || []).filter(r => byGid[r.game_id]).sort((a, b) => b.delta - a.delta);
+      box.innerHTML = rows.length ? `<table><thead><tr><th>#</th><th>${t("th_player")}</th><th class="num">${t("kb_from")}</th><th class="num">${t("kb_to")}</th><th class="num">${t("kb_gain")}</th></tr></thead><tbody>${rows.map((r, i) => `<tr class="${i === 0 ? "top1" : ""}">
+        <td class="rank">${i + 1}</td><td class="name">${esc(byGid[r.game_id].name)}</td>
+        <td class="num">${fmt(r.kills_from)}<div class="note">${fmtDate(r.day_from)}</div></td>
+        <td class="num">${fmt(r.kills_to)}<div class="note">${fmtDate(r.day_to)}</div></td>
+        <td class="num"><b>+${fmt(r.delta)}</b></td></tr>`).join("")}</tbody></table>` : `<p class="empty">${t("kb_none")}</p>`;
+    };
+    f.onchange = run; tt.onchange = run; run();
+  }
   if (!stats.length || !window.Chart) return;
   Chart.defaults.color = "#33403f"; Chart.defaults.font.family = "Inter";
   const pie = (id, data, labels = stats.map(s => s.name), colors = stats.map((_, i) => PALETTE[i % PALETTE.length])) => charts.push(new Chart(document.getElementById(id), {
@@ -784,6 +827,8 @@ async function renderAdmin(tokenFromUrl){
           ${p.admin_role === "super" ? "" : `<button class="btn sm danger" data-a="del">${t("remove")}</button>`}
         </div></td></tr>`).join("") : `<tr><td colspan="3" class="empty">${t("no_players")}</td></tr>`}</tbody>
     </table></div>
+    <div class="panel" style="margin-top:16px"><button class="btn gold" id="async">${t("adm_sync")}</button>
+      <span id="async_s" class="note" style="margin-left:10px"></span><p class="note" style="margin:8px 0 0">${t("adm_sync_note")}</p></div>
     <p class="note" style="margin-top:14px">${t("adm_note")}</p>
     <button class="btn ghost" id="alogout" style="margin-top:6px">${t("adm_logout")}</button>`;
   bindTabs();
@@ -795,6 +840,22 @@ async function renderAdmin(tokenFromUrl){
       b.onclick = async () => { i.select(); try { await navigator.clipboard.writeText(i.value); b.textContent = t("copied"); } catch(e){} };
       try { navigator.clipboard.writeText(link).catch(() => {}); } catch(e){} }
     window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+  app.querySelector("#async").onclick = async e => {
+    const btn = e.target, st = app.querySelector("#async_s");
+    const ids = [...new Set(players.map(p => (p.game_id || "").trim()).filter(g => /^\d{5,12}$/.test(g)))];
+    btn.disabled = true; let ok = 0;
+    for (let i = 0; i < ids.length; i++) {
+      st.textContent = t("adm_sync_run", { i: i + 1, n: ids.length });
+      try {
+        const r = await fetch("https://yx.dmzgame.com/intl_warpath/pid_detail?pid=" + encodeURIComponent(ids[i]) + "&page=1&perPage=60").then(x => x.json());
+        const rows = (r && r.Data || []).map(d => ({ game_id: String(d.pid), day: String(d.day).replace(/(\d{4})(\d{2})(\d{2})/, "$1-$2-$3"),
+          nick: d.nick, alliance: d.gnick, power: d.power, kills: d.sumkill, deaths: d.die, score: d.score }));
+        if (rows.length) { const s2 = await sb.rpc("admin_store_stats", { p_token: tok, p_rows: rows }); if (!s2.error) ok++; }
+      } catch (err) {}
+      await new Promise(res => setTimeout(res, 700));
+    }
+    btn.disabled = false; st.textContent = t("adm_sync_done", { ok, n: ids.length });
   };
   app.querySelector("#alogout").onclick = () => { store.del("w220_admin"); applyStatic(); location.hash = "#/"; };
   app.querySelectorAll("[data-a]").forEach(b => b.onclick = async () => {
